@@ -44,14 +44,14 @@ const upcomingSlides = [
 
 // Add your former event data here
 const formerSlides = [
-    // {
-    //     id: 4,
-    //     image: "/assets/images/eve-img3.jpg",
-    //     date: "Sat, 28 Nov • 06:30 PM",
-    //     title: "Former Event Title",
-    //     description: "Former event description.",
-    //     location: "Kolkata, West Bengal",
-    // },
+    {
+        id: 4,
+        image: "/assets/images/eve-img3.jpg",
+        date: "Sat, 28 Nov • 06:30 PM",
+        title: "Former Event Title",
+        description: "Former event description.",
+        location: "Kolkata, West Bengal",
+    },
 ];
 
 function Page() {
