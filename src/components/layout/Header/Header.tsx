@@ -1150,7 +1150,6 @@ export default function Header() {
   const toggleAccordion = (index: number) => {
     setMobileOpenIndex((previous) => (previous === index ? null : index));
   };
-  
   // For More Menu End
 
   return (
