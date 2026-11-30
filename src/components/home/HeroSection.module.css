@@ -81,3 +81,11 @@
 
   
 }
+
+@media screen and (max-width:767px){
+  .banner{ border-radius:15px; padding:0; }
+  .banner .bann_slide .item img{ border-radius:15px; }
+  .mob-show-act{ display:flex; align-items:center; gap:0 10px; margin-bottom:20px; }
+  .mob-show-act .upload_btn{ flex:1; height:65px; display:flex; align-items:center; justify-content:space-between; font-size:14px; line-height:1.2; color:var(--up-black); font-weight:700; text-align:left; border-radius:50px; border:0; background:url(/assets/images/uploadbg.jpg); padding:0 20px; }
+  .mob-show-act .report_btn{ flex:1; height:65px; display:flex; align-items:center; justify-content:space-between; font-size:14px; line-height:1.2; color:var(--up-black); font-weight:700; text-align:left; border-radius:50px; border:1px solid var(--up-white); background:url(/assets/images/reportbg.jpg); padding:0 20px; }
+}

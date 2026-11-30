@@ -315,7 +315,7 @@ export default function Header() {
       if (!header || !banner) return;
       setBannerTouched(
         banner.getBoundingClientRect().bottom <=
-          header.getBoundingClientRect().bottom,
+        header.getBoundingClientRect().bottom,
       );
     };
     window.addEventListener("scroll", handleScroll);
@@ -979,11 +979,11 @@ export default function Header() {
       const result =
         typeof response === "object" && response !== null
           ? (response as {
-              data?: unknown;
-              status?: number;
-              success?: boolean;
-              message?: string;
-            })
+            data?: unknown;
+            status?: number;
+            success?: boolean;
+            message?: string;
+          })
           : null;
 
       // SIGNUP SUCCESS
@@ -1150,6 +1150,7 @@ export default function Header() {
   const toggleAccordion = (index: number) => {
     setMobileOpenIndex((previous) => (previous === index ? null : index));
   };
+  
   // For More Menu End
 
   return (
@@ -1422,6 +1423,40 @@ export default function Header() {
             <img src="/assets/images/menu-icon.svg" alt="" />
           </button>
         </div>
+        <div className={`${styles["mob-show"]} d-block d-md-none`}>
+          <div className="d-flex align-items-center justify-content-between">
+            <div className={styles["location-mob"]} onClick={() => setIsLocation(true)}>
+              <div className={styles["loc_icon"]}>
+                <img src="/assets/images/location.png" alt="" />
+              </div>
+              <div className={styles["loc_text"]}>
+                {/* <h6>Current Location</h6> */}
+                <h4>
+                  {selectedState?.name || "Select Location"} ...
+                  <i className="fa-solid fa-chevron-down"></i>
+                </h4>
+              </div>
+            </div>
+            <Link href="#" className={styles['wp-btn-mob']}><i className="fa-brands fa-whatsapp"></i></Link>
+          </div>
+          <div className={styles["test-search-mob"]}>
+            <div
+              className="d-flex align-items-center flex-grow-1"
+              onClick={() => setIsSearch(true)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setIsSearch(true);
+                }
+              }}
+            >
+              <span className={styles["search-text"]}>Search for</span>
+            </div>
+            <button className={styles['mic-mob']}><i className="fa-solid fa-microphone"></i></button>
+          </div>
+        </div>
 
         <div
           ref={menuRef}
@@ -1507,9 +1542,8 @@ export default function Header() {
                       <div key={item.id} className={styles.accordionItem}>
                         <button
                           type="button"
-                          className={`${styles.accordionHeader} ${
-                            isOpen ? styles.activeHeader : ""
-                          }`}
+                          className={`${styles.accordionHeader} ${isOpen ? styles.activeHeader : ""
+                            }`}
                           onClick={() => toggleAccordion(index)}
                           aria-expanded={isOpen}
                         >
@@ -1517,17 +1551,15 @@ export default function Header() {
 
                           <span className={styles.accordionIcon}>
                             <i
-                              className={`fa-solid ${
-                                isOpen ? "fa-chevron-up" : "fa-chevron-down"
-                              }`}
+                              className={`fa-solid ${isOpen ? "fa-chevron-up" : "fa-chevron-down"
+                                }`}
                             />
                           </span>
                         </button>
 
                         <ul
-                          className={`${styles.linkList} ${
-                            isOpen ? styles.open : ""
-                          }`}
+                          className={`${styles.linkList} ${isOpen ? styles.open : ""
+                            }`}
                         >
                           {item.content.map((linkItem, i) => (
                             <li key={i} className={styles.mobileLinkRow}>

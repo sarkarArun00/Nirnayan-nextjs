@@ -139,6 +139,17 @@ export default function HeroSection() {
     <>
       <div className="container">
         <div className={`banner_wrap ${styles.banner}`}>
+          <div className={`${styles["mob-show-act"]} d-flex d-md-none`}>
+            <button type="button" className={styles.upload_btn}>
+              Upload Prescription
+              <img src="/assets/images/uppres.svg" alt="" />
+            </button>
+
+            <button type="button" className={styles.report_btn}>
+              Download Report
+              <img src="/assets/images/download.svg" alt="" />
+            </button>
+          </div>
           {/* ===========================
               BANNER SLIDER
           ============================ */}
