@@ -268,15 +268,18 @@
   .sub_menu .close_btn{ right:10px; top:10px; width:30px; height:30px; font-size:11px; }
 
   /*  */
-  .main-header{ box-shadow:none; border:0; }
-  .mob-show{ padding:0 20px 20px; }
+  .main-header{ box-shadow:none; border:0; transition: transform 0.3s ease; }
+  .main-header.banner-touched{ transform:translateY(-69px); }
+  .main-header .btm-wrap{ box-shadow: 0px 4px 4px 0px rgba(0,0,0,0.15); padding:12px 15px; }
+  .main-header.banner-touched .btm-wrap{ box-shadow:none; }
+  .mob-show{ padding:15px 15px 20px; }
   .location-mob{ display:flex; align-items:center; flex:1; }
   .location-mob .loc_icon{ width:25px; flex-shrink:0; }
   .location-mob .loc_text{ flex:1; padding-left:7px; }
   /* .location-mob .loc_text h6{ color:var(--up-black); font-size:13px; line-height:1; font-weight:700; margin:0 0 5px; } */
-  .location-mob .loc_text h4{ color:var(--up-black); font-size:15px; line-height:1; font-weight:500; margin:0; }
-  .location-mob .loc_text h4 i{ font-size:12px; padding-left:3px; }
-  .wp-btn-mob{ flex-shrink:0; width:32px; height:32px; background: linear-gradient(180deg, #00A651 0%, #000000 100%); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:16px; color:var(--up-white); padding:0; }
+  .location-mob .loc_text h4{ color:var(--up-black); font-size:13px; line-height:1; font-weight:500; margin:0; }
+  .location-mob .loc_text h4 i{ font-size:11px; padding-left:3px; }
+  .wp-btn-mob{ flex-shrink:0; width:30px; height:30px; background: linear-gradient(180deg, #00A651 0%, #000000 100%); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:16px; color:var(--up-white); padding:0; }
 
   .test-search-mob{ flex:1; display:flex; align-items:center; height:45px; border:1px solid #D9F3E5; border-radius:35px; padding:0 20px; margin-top:15px; }
   .test-search-mob .search-icon{ color:var(--up-gray); font-size:15px; margin-right:12px; }
