@@ -1,0 +1,50 @@
+.breadcrumb-wrap{ padding-top:var(--istop-gap); }
+
+.eve-avout{ padding:var(--cmngap-btm) 0; }
+.eve-avout .img-block img{ width:100%; height:auto; border-radius:25px; }
+.eve-avout .text-block h2{ font-weight:600; color:var(--up-black); }
+.eve-avout .text-block p{ font-weight:400; color:var(--up-gray); }
+.eve-avout .text-block p:last-child{ margin:0; }
+
+.our-eve{ padding-bottom:var(--cmngap-btm); }
+.our-eve .text-block{ margin-bottom:20px; }
+.our-eve .text-block h2{ font-weight:600; color:var(--up-black); }
+.our-eve .text-block p{ max-width:1000px; color:var(--up-gray); margin:0 auto; }
+
+.events-tabs{ display:flex; align-items:center; justify-content:center; margin:25px 0; }
+.events-tabs .tabs{ background:var(--up-gray3); border-radius:35px; padding:6px; }
+.events-tabs .tabs button{ font-size:20px; line-height:1.2; color:var(--up-black); font-weight:600; border:none; background:none; border-radius:35px; transition:all 0.4s; padding:13px 30px; }
+.events-tabs .tabs button.active{ background:var(--up-black); color:var(--up-white); }
+
+.eve-card{ box-shadow:0px 2px 10px 0px #D9D9D9; border-radius:25px; padding:20px; margin:5px 0 10px; }
+.eve-card .eve-img{ height:200px; border-radius:25px; overflow:hidden; margin-bottom:20px; }
+.eve-card .eve-img img{ width:100%; height:100%; object-fit:cover; transition:all 0.4s; }
+.eve-card .eve-img:hover img{ transform:scale(1.1); }
+.eve-card .eve-content h6.eve-date{ color:var(--up-gray); margin-bottom:10px; }
+.eve-card .eve-content h3{ font-weight:600; color:var(--up-black); margin-bottom:15px; }
+.eve-card .eve-content p{ color:var(--up-gray); }
+.eve-card .eve-footer .eve-loc i{ font-size:15px; color:var(--up-theme); }
+.eve-card .eve-footer .eve-loc h6{ color:var(--up-black); }
+
+/* Modal Css */
+.eve-dtl-img{ border-radius:25px; margin-bottom:25px; }
+.evee-content h3{ font-weight:600; color:var(--up-black); }
+.evee-content h6{ font-weight:500; color:var(--up-black); margin-bottom:15px; }
+.evee-content p{ font-weight:400; color:var(--up-gray); }
+.event-info-card{ position:relative; background:linear-gradient(180deg, #00A651 0%, #012A15 100%); border-radius:15px; overflow:hidden; padding:0; }
+.event-info-card .event-info-top{ padding:15px; }
+.event-info-card .event-info-top .event-duration{ position:absolute; right:15px; top:15px; border:1px solid rgba(255,255,255,.2); border-radius:25px; background:rgba(255,255,255,.13); font-size:13px;line-height:1.2; color:var(--up-white); padding:5px 14px; }
+.event-info-card .event-info-top .event-date{ display:flex; align-items:center; gap:0 6px; margin-bottom:10px; }
+.event-info-card .event-info-top .event-date i{ font-size:13px; color:var(--up-secondiary); }
+.event-info-card .event-info-top .event-date span{ font-size:13px; color:var(--up-white); }
+.event-info-card .event-info-top h3{ font-weight:600; color:var(--up-white); margin-bottom:10px; }
+.event-info-card .event-info-bottom{ position:relative; background:#065E32; padding:10px 15px; }
+.event-info-card .event-info-bottom:after{ position:absolute; content:""; width:100%; height:1px; left:0; top:0; background:linear-gradient(90deg, #07582F 0%, #D9F3E5 50%, #07582F 100%); }
+.event-info-card .event-info-bottom p{ color:var(--up-white); font-weight:300; margin:0; }
+
+.mul-eve h3{ font-weight:600; color:var(--up-black); margin-bottom:15px; }
+.mul-eve p{ font-weight:400; color:var(--up-gray); }
+
+/* Modal Css */
+
+
