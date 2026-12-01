@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" role="img" aria-labelledby="title desc">
+<title id="title">Falling laboratory test tube</title><desc id="desc">A glass tube falls, breaks into two pieces and spills green liquid. The animation repeats.</desc>
+<defs>
+<linearGradient id="glass" x2="0.2" y2="1"><stop stop-color="#fff" stop-opacity=".95"/><stop offset=".45" stop-color="#e8f4f2" stop-opacity=".65"/><stop offset="1" stop-color="#b4d2ce" stop-opacity=".85"/></linearGradient>
+<linearGradient id="liquid" x2=".3" y2="1"><stop stop-color="#35ce79"/><stop offset=".4" stop-color="#00a651"/><stop offset="1" stop-color="#007d42"/></linearGradient>
+<linearGradient id="cap" x2="0" y2="1"><stop stop-color="#36c77a"/><stop offset=".5" stop-color="#009a4a"/><stop offset="1" stop-color="#006d38"/></linearGradient>
+<radialGradient id="shadow"><stop stop-color="#26453a" stop-opacity=".18"/><stop offset="1" stop-color="#26453a" stop-opacity="0"/></radialGradient>
+<g id="lid"><rect x="0" y="-47" width="66" height="94" rx="12" fill="url(#cap)" stroke="#007a40" stroke-width="2"/><path d="M10 -39H48 M10 -29H48 M10 -19H48 M10 -9H48 M10 1H48 M10 11H48 M10 21H48 M10 31H48 M10 39H48" stroke="#006b39" stroke-width="3" stroke-linecap="round" opacity=".48"/><ellipse cx="57" cy="0" rx="12" ry="42" fill="#008344" stroke="#29bd71" stroke-width="2"/></g>
+</defs>
+<style>
+.intact{animation:fall 5s infinite;transform-origin:400px 300px}.broken{animation:reveal 5s infinite}.left{animation:left 5s infinite;transform-origin:400px 300px}.right{animation:right 5s infinite;transform-origin:400px 300px}.spill{animation:spill 5s infinite;transform-origin:400px 335px}.shards{animation:shards 5s infinite;transform-origin:400px 320px}.drops{animation:drops 5s infinite;transform-origin:400px 330px}.impact{animation:impact 5s infinite;transform-origin:400px 330px}
+@keyframes fall{0%{opacity:0;transform:translate(0,-270px) rotate(-35deg)} 7%{opacity:1} 12%{transform:translate(0,-230px) rotate(-28deg)} 30%{transform:translate(0,-12px) rotate(0deg);opacity:1} 30.5%,100%{opacity:0;transform:translate(0,-12px)}}
+@keyframes reveal{0%,30%{opacity:0}30.5%,90%{opacity:1}98%,100%{opacity:0}}
+@keyframes left{0%,30%{transform:translate(45px,-10px) rotate(0deg)}40%{transform:translate(-16px,-19px) rotate(-14deg)}54%,100%{transform:translate(0,0) rotate(-9deg)}}
+@keyframes right{0%,30%{transform:translate(-40px,-10px) rotate(0deg)}40%{transform:translate(18px,-23px) rotate(13deg)}54%,100%{transform:translate(0,0) rotate(7deg)}}
+@keyframes spill{0%,30%{transform:scale(.05);opacity:0}34%{opacity:1;transform:scale(.3,.65)}53%{transform:scale(1.04,.97)}65%,100%{transform:scale(1);opacity:1}}
+@keyframes shards{0%,30%{transform:scale(.1);opacity:0}35%{opacity:1;transform:translateY(-30px) scale(.65)}55%,100%{transform:scale(1);opacity:1}}
+@keyframes drops{0%,31%{opacity:0;transform:scale(.1)}38%{opacity:1;transform:translateY(-35px) scale(.7)}55%,100%{opacity:1;transform:scale(1)}}
+@keyframes impact{0%,30%,47%,100%{opacity:0;transform:scale(.5)}34%{opacity:.65;transform:scale(1)}46%{opacity:0;transform:scale(1.5)}}
+@media(prefers-reduced-motion:reduce){.intact,.impact{display:none}.broken,.left,.right,.spill,.shards,.drops{animation:none}.left{transform:rotate(-9deg)}.right{transform:rotate(7deg)}}
+</style>
+<ellipse cx="400" cy="352" rx="325" ry="48" fill="url(#shadow)"/>
+<g class="intact"><g transform="translate(145 300)"><path d="M42 -42H450V42H42A42 42 0 0 1 42 -42Z" fill="url(#glass)" stroke="#91b3ae" stroke-width="4"/><path d="M10 4Q120 -7 230 4T450 4V34H42Q12 34 10 4Z" fill="url(#liquid)"/><path d="M43 -31H440" stroke="white" stroke-width="8" stroke-linecap="round"/><use href="#lid" x="444"/></g></g>
+<g class="impact" fill="none" stroke="#00a651" stroke-width="3" stroke-linecap="round"><path d="M365 270l-15 -26M400 263v-32M435 270l15 -26"/></g>
+<g class="broken">
+<g class="spill"><path d="M312 308C282 298 283 279 329 278C367 272 382 289 411 286C456 281 476 296 455 307C433 322 491 318 518 331C545 344 516 355 488 353C453 350 476 375 436 379C403 384 390 368 362 377C321 389 285 374 305 360C326 346 288 345 276 334C264 320 292 316 312 308Z" fill="url(#liquid)" stroke="#008a48" stroke-width="3"/><path d="M286 332C300 344 330 338 327 350M317 368C337 380 360 369 377 369M445 365Q466 355 466 348" fill="none" stroke="#b5f4d2" stroke-width="4" stroke-linecap="round" opacity=".8"/><ellipse cx="360" cy="311" rx="20" ry="5" fill="#baf5d3" opacity=".8"/></g>
+<g class="left"><path d="M151 257H344L328 274 348 288 330 306 350 341H151A42 42 0 0 1 151 257Z" fill="url(#glass)" stroke="#94b4b1" stroke-width="4" stroke-linejoin="round"/><path d="M119 308Q202 290 330 306L345 334H151Q127 334 119 308Z" fill="url(#liquid)"/><path d="M147 267H326" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M135 326Q215 333 330 319" fill="none" stroke="#a9f2ca" stroke-width="4" stroke-linecap="round"/><path d="M344 257L328 274 348 288 330 306 350 341" fill="none" stroke="#eafff7" stroke-width="3"/></g>
+<g class="right"><path d="M448 257H650V341H443L462 322 446 305 464 285 445 273 459 266Z" fill="url(#glass)" stroke="#94b4b1" stroke-width="4" stroke-linejoin="round"/><path d="M451 308Q545 296 650 309V334H450L462 322Z" fill="url(#liquid)"/><path d="M465 268H642" stroke="white" stroke-width="7" stroke-linecap="round"/><path d="M462 326H638" stroke="#abf4ce" stroke-width="4" stroke-linecap="round"/><use href="#lid" transform="translate(641 299)"/></g>
+<g class="shards" fill="url(#glass)" stroke="#92b5b1" stroke-width="2" stroke-linejoin="round"><path d="M245 365l25 -7 12 12 -26 11Z"/><path d="M288 350l23 -9 16 6 -15 12Z"/><path d="M393 258l16 -11 18 7 -8 17 -18 -2Z"/><path d="M362 281l-17 -9 20 -7 11 9Z"/></g>
+<g class="drops" fill="url(#liquid)" stroke="#008d49" stroke-width="2"><ellipse cx="264" cy="392" rx="10" ry="5"/><ellipse cx="315" cy="401" rx="9" ry="4"/><ellipse cx="514" cy="382" rx="18" ry="8"/><ellipse cx="555" cy="351" rx="10" ry="5"/><ellipse cx="435" cy="400" rx="8" ry="4"/><g fill="#b5f4d2" stroke="none"><ellipse cx="510" cy="379" rx="8" ry="2"/><ellipse cx="262" cy="390" rx="4" ry="1.5"/></g></g>
+</g></svg>

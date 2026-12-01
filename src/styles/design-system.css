@@ -402,6 +402,14 @@ ol.breadcrumb li.active{ color:var(--up-black); }
 .empty-state{ text-align:center; padding:20px 0; }
 .empty-state h4{ font-weight:500; color:var(--up-black); margin-bottom:15px; }
 .empty-state p{ font-weight:400; color:var(--up-gray); margin-bottom:0; }
+
+.not-found-page{ min-height:100vh; display:flex; align-items:center; justify-content:center; padding:30px 15px; text-align:center; background:url(/assets/images/error-bg.jpg) no-repeat center center / cover; }
+.not-found-content{ max-width:550px; }
+.not-found-content .img-tube{ position:absolute; left:0; right:0; top:25px; margin:auto; }
+.not-found-content .inner-sec img{ max-width:130px; }
+.not-found-content .inner-sec span{ font-size:180px; line-height:1; font-weight:600; background:linear-gradient(180deg, #00A651 0%, #002512 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; }
+.not-found-content h2{ font-weight:500; color:var(--up-black); margin-bottom:10px; }
+.not-found-content p{ color:var(--up-gray); }
 /* ==== Empty State Css Start ==== */
 
 
