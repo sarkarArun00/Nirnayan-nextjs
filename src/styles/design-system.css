@@ -424,10 +424,18 @@ ol.breadcrumb li.active{ color:var(--up-black); }
 .order-status.ready{ background:#77ABB9; }
 /* ==== Order Status ==== */
 
-
-
-
-
+.privacy-wrap{ padding:var(--istop-gap) 0 var(--cmngap-btm); }
+.privacy-wrap h2{ font-weight:600; margin-bottom:45px; }
+.privacy-wrap .inn{ background:var(--up-white); box-shadow:0px 0px 16px 0px rgba(0,0,0,0.15); border-radius:25px; padding:30px; }
+.privacy-wrap .inn p{ color:var(--up-gray); }
+.privacy-wrap .inn p a{ color:var(--up-theme); font-weight:600; transition:all 0.4s; }
+.privacy-wrap .inn p a:hover{ color:var(--up-black); text-decoration:underline; }
+.privacy-wrap .inn h3,h4,h5,h6{ color:var(--up-theme); }
+.privacy-wrap .inn ol li,.privacy-wrap .inn ul li{ color:var(--up-gray); margin-bottom:15px; }
+.privacy-wrap .inn ol li{ list-style-type:decimal; }
+.privacy-wrap .inn ul li{ list-style-type:disc; }
+.privacy-wrap .inn ol li::marker,.privacy-wrap .inn ul li::marker{ color:var(--up-theme); }
+.privacy-wrap .inn ul,.privacy-wrap .inn ol{ padding-left:15px; padding-top:15px; }
 
 
 
