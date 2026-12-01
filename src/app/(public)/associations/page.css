@@ -1,0 +1,61 @@
+.breadcrumb-wrap{ padding-top:var(--istop-gap); }
+
+/* ==== Our Offering Start ==== */
+.asso-page{ padding:var(--cmngap-btm) 0; }
+.asso-page .img-block{ text-align:center; }
+.asso-page .img-block img{ max-width:100%; }
+.asso-page .text-block{ padding:0; margin:0; }
+.asso-page .text-block h2{ font-weight:600; color:var(--up-black); }
+.asso-page .text-block p{ font-weight:400; color:var(--up-gray); margin-bottom:30px; }
+.ch-list{ display:flex; flex-direction:column; gap:15px; }
+.ch-list .ch-item{ width:100%; background:var(--up-white); border-radius:25px; box-shadow:0 3px 15px rgba(0,0,0,.08); overflow:hidden; transition:all .3s ease; }
+.ch-list .ch-item .ch-header{ width:100%; min-height:100px; padding:20px; display:flex; align-items:center; gap:15px; border:0; background:transparent; text-align:left; cursor:pointer; }
+.ch-list .ch-item .ch-icon{ width:65px; height:65px; min-width:65px; display:flex; align-items:center; justify-content:center; background:var(--up-theme); border-radius:50%; }
+.ch-list .ch-item .ch-icon img{ width:38px; height:38px; object-fit:contain; }
+.ch-list .ch-item .why-choose-content{ flex:1; display:flex; flex-direction:column; gap:8px; }
+.ch-list .ch-item .why-choose-content h4{ color:var(--up-black); font-weight:600; margin-bottom:5px; }
+.ch-list .ch-item .why-choose-content p{ color:var(--up-gray); margin-bottom:0 !important; }
+.ch-list .ch-item .ch-arrow{ width:48px; height:48px; min-width:48px; display:flex; align-items:center; justify-content:center; background:#edfff5; color:#111; border-radius:50%; font-size:17px; margin-left:15px; transition:all .3s ease; }
+.ch-list .ch-item.active .ch-arrow{ background:#d9fbe9; color:var(--up-theme); }
+.ch-list .ch-item .ch-header:hover .ch-arrow{ background:#d9fbe9; color:var(--up-theme); }
+.asso-page .btm-block{ position:relative; max-width:750px; width:100%; text-align:center; margin:0 auto; padding-top:var(--cmngap-btm); }
+.asso-page .btm-block h2{ font-weight:600; color:var(--up-black); margin-bottom:45px; }
+.asso-page .btm-block p{ color:var(--up-gray); margin-bottom:0; }
+.asso-page .btm-block ul{ display:flex; align-items:center; justify-content:center; gap:20px 110px; margin-bottom:40px; }
+/* ==== Our Offering Start ==== */
+
+/* ==== Why Choose Section Start ==== */
+.asso-choose{ background:#002613; padding:var(--cmngap-btm) 0; }
+.asso-choose .text-block .top-pnl h2{ font-weight:600; color:var(--up-white); }
+.asso-choose .text-block .top-pnl h2 span{ color:var(--up-theme); }
+.asso-choose .text-block .top-pnl p{ color:var(--up-white); margin-bottom:45px; }
+
+.slider-section{ position:relative; }
+.slider-section:after{ position:absolute; content:""; right:-20px; top:0; width:200px; height:100%; background:linear-gradient(90deg, rgba(0,38,19,0) 0%, #002613 79.16%); pointer-events:none; }
+.asso-choose .text-block .stats-card{ position:relative; min-height:220px; padding-left:40px; }
+.asso-choose .text-block .stats-card:after{ position:absolute; content:""; left:0; top:0; width:1px; height:100%; background-image:linear-gradient(to bottom, var(--up-theme), transparent); }
+.asso-choose .text-block .stats-card:before{ position:absolute; content:""; left:-3px; top:0; width:8px; height:8px; background:var(--up-theme); border-radius:50%; }
+.asso-choose .text-block .stats-card h1{ font-weight:600; color:var(--up-secondiary); }
+.asso-choose .text-block .stats-card h2{ font-weight:600; color:var(--up-white); }
+.asso-choose .text-block .stats-card p{ font-weight:400; color:var(--up-white); margin-bottom:0; }
+.asso-choose .connect-section{ background:linear-gradient(180deg, #046D39 0%, #002613 100%); border-radius:25px; padding:1px; }
+.asso-choose .connect-section .connect-form-wrap{ position:relative; background:radial-gradient(76.13% 97.88% at 93.85% 2.12%, #023D20 0%, #002613 100%); border-radius:25px; padding:30px; overflow:hidden; isolation:isolate; }
+.asso-choose .connect-section .connect-form-wrap:after{ position:absolute; content:""; z-index:-1; right:-100px; bottom:-250px; width:400px; height:400px; border-radius:50%; background:var(--up-secondiary); filter:blur(100px); -webkit-filter:blur(100px); opacity:.2; pointer-events:none; }
+.asso-choose .connect-section .connect-form-wrap h4{ font-weight:600; color:var(--up-white); margin-bottom:30px; }
+.asso-choose .connect-section .connect-field{ margin-bottom:20px; }
+.asso-choose .connect-section .connect-field label{ color:var(--up-white); }
+.asso-choose .connect-section .connect-field .form-control{ color:var(--up-white); background-color:#004D26; border:1px solid #004D26 !important; transition:background-color .4s ease, border-color .4s ease, color .4s ease; }
+.asso-choose .connect-section .connect-field .form-control:focus{ color:var(--up-gray) !important; background-color:var(--up-white) !important; border-color:var(--up-white) !important; }
+.asso-choose .connect-section .connect-field .form-control::placeholder{ color:var(--up-gray); opacity:1; transition:color .4s ease; }
+.asso-choose .connect-section .connect-field .form-control:focus::placeholder{ color:var(--up-gray) !important; opacity:1; }
+.asso-choose .connect-section .connect-field .form-control:focus::-webkit-input-placeholder{ color:var(--up-gray) !important; opacity:1; }
+.asso-choose .connect-section .connect-field .form-control:focus::-moz-placeholder{ color:var(--up-gray) !important; opacity:1; }
+
+/* ==== Why Choose Section End ==== */
+
+.asso-asse{ padding:var(--cmngap-btm) 0; }
+.asso-asse .grid_box{ display:grid; grid-template-columns:repeat(3, 1fr); grid-row-gap:20px; grid-column-gap:20px; }
+.asso-asse .box{ background:#FFFAE9; border-radius:var(--sec-radius); padding:32px 20px; }
+.asso-asse .box .icon{ width:84px; height:84px; background:var(--up-secondiary); border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:15px; }
+.asso-asse .box h4{ color:var(--up-black); font-weight:600; margin-bottom:15px; }
+.asso-asse .box p{ color:var(--up-gray); font-weight:400; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; line-clamp:3; overflow:hidden; }

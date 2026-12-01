@@ -178,11 +178,12 @@ function Organs() {
               {getGroups.map((organ) => (
                 <div key={organ.id}>
                   <div className={`cmn_margin ${styles.box}`}>
-                    <img
-                      src={getImageUrl(organ.image)}
-                      alt={organ.group_name}
-                    />
-
+                    <div className={styles.img_block}>
+                      <img
+                        src={getImageUrl(organ.image)}
+                        alt={organ.group_name}
+                      />
+                    </div>
                     <div className={styles.text_block}>
                       <div className={styles.left}>
                         <h3>{organ.group_name}</h3>
