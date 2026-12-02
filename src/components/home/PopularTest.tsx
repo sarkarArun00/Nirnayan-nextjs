@@ -590,7 +590,7 @@ function PopularTest({ section = "all", hideButton = false, removeBg = false }: 
                                   item_id: String(test.id),
                                 },
                               }}
-                              className="inn-pnl"
+                              // className="inn-pnl"
                               style={{
                                 display: "block",
                                 color: "inherit",

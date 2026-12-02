@@ -176,7 +176,7 @@ export default function Header() {
       content: [
         { label: "About Us", link: "/about-us" },
         { label: "Our Team", link: "/our-team" },
-        { label: "Journey", link: "/our-journey" },
+        // { label: "Journey", link: "/our-journey" },
         { label: "Careers With Us", link: "/career", badge: "Hiring" },
         { label: "Contact Us", link: "/contact-us" },
       ],
@@ -194,8 +194,8 @@ export default function Header() {
       id: "quick-link",
       label: "Quick Link",
       content: [
-        { label: "Book Appointment", link: "/book" },
-        { label: "Download Reports", link: "/reports" },
+        { label: "Book Appointment", link: "/" },
+        { label: "Download Reports", link: "/" },
         { label: "FAQs", link: "/faq" },
       ],
     },

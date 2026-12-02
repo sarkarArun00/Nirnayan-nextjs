@@ -1,0 +1,21 @@
+.breadcrumb-wrap{ padding-top:var(--istop-gap); }
+
+.our-journey-about{ padding:var(--cmngap-btm) 0; }
+.our-journey-about .img-block img{ width:100%; height:auto; border-radius:25px; }
+.our-journey-about .text-block h4{ font-weight:600; color:var(--up-theme); margin-bottom:10px; }
+.our-journey-about .text-block h2{ font-weight:600; color:var(--up-black); }
+.our-journey-about .text-block p{ font-weight:400; color:var(--up-gray); }
+.our-journey-about .text-block p:last-child{ margin:0; }
+
+.our-journey-about .grid-box{ position:relative; display:grid; grid-template-columns:repeat(2, 1fr); grid-row-gap:20px; grid-column-gap:50px; margin-top:45px; }
+.our-journey-about .grid-box:after{ position:absolute; content:""; left:0; top:0; right:0; width:1px; height:100%; background-image:linear-gradient(to bottom, var(--up-theme), transparent); margin:0 auto; }
+.our-journey-about .grid-box:before{ position:absolute; content:""; left:0; right:0; top:0; width:8px; height:8px; background:var(--up-theme); border-radius:50%; margin:0 auto; }
+.our-journey-about .box{ padding:0; }
+.our-journey-about .box .icon{ width:64px; height:64px; background:var(--up-secondiary); border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:15px; }
+.our-journey-about .box h3{ color:var(--up-black); font-weight:600; margin-bottom:15px; }
+.our-journey-about .box p{ color:var(--up-gray); font-weight:400; margin-bottom:0; }
+
+
+
+
+
