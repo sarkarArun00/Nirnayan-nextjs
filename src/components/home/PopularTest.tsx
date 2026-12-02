@@ -407,12 +407,12 @@ function PopularTest({ section = "all", hideButton = false, removeBg = false }: 
                     {!hideButton && (
                       <ul>
                         <li>
-                          <a href="#" className="cmn_btn">
+                          <a href="/test-list" className="cmn_btn">
                             Explore Tests
                           </a>
                         </li>
                         <li>
-                          <a href="#" className="sec_btn">
+                          <a href="/our-package" className="sec_btn">
                             See More Packages
                           </a>
                         </li>

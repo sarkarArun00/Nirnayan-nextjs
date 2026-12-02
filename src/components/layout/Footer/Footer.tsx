@@ -117,19 +117,19 @@ export default function Footer() {
 
                 <ul className={openMenu === "company" ? styles.open : ""}>
                   <li>
-                    <a href="#">About Us</a>
+                    <a href="/about-us">About Us</a>
                   </li>
 
                   <li>
-                    <a href="/about-us/our-team">Our Team</a>
+                    <a href="/our-team">Our Team</a>
                   </li>
 
-                  <li>
+                  {/* <li>
                     <a href="/about-us/about/value">Journey</a>
-                  </li>
+                  </li> */}
 
                   <li>
-                    <a href="/others/career">Careers With Us</a>
+                    <a href="/career">Careers With Us</a>
                     <span>Hiring</span>
                   </li>
 
@@ -154,15 +154,15 @@ export default function Footer() {
 
                 <ul className={openMenu === "laboratory" ? styles.open : ""}>
                   <li>
-                    <a href="/laboratory/department/16">Department</a>
+                    <a href="/departments">Department</a>
                   </li>
 
                   <li>
-                    <a href="/laboratory/accreditation">Accreditation</a>
+                    <a href="/accreditation">Accreditation</a>
                   </li>
 
                   <li>
-                    <a href="/laboratory/quality">Quality Control</a>
+                    <a href="/quality-control">Quality Control</a>
                   </li>
                 </ul>
               </div>
@@ -192,19 +192,19 @@ export default function Footer() {
                   </li>
 
                   <li>
-                    <a href="/others/association">Associations</a>
+                    <a href="/associations">Associations</a>
                   </li>
 
                   <li>
-                    <a href="/others/events">Events</a>
+                    <a href="/events">Events</a>
                   </li>
 
                   <li>
-                    <a href="/others/media">Media</a>
+                    <a href="/our-media">Media</a>
                   </li>
 
                   <li>
-                    <a href="/others/faq">FAQs</a>
+                    <a href="/faq">FAQs</a>
                   </li>
                 </ul>
               </div>
@@ -224,19 +224,19 @@ export default function Footer() {
 
                 <ul className={openMenu === "patients" ? styles.open : ""}>
                   <li>
-                    <a href="/patient/test-list">Browse all Test</a>
+                    <Link href="/test-list">Browse all Test</Link>
                   </li>
 
                   <li>
-                    <a href="/patient/package-list">Browse all Packages</a>
+                    <Link href="/our-package">Browse all Packages</Link>
                   </li>
 
                   <li>
-                    <a href="/science/encyclopedia">Medical Encyclopedia</a>
+                    <a href="/encyclopedia">Medical Encyclopedia</a>
                   </li>
 
                   <li>
-                    <a href="/patient/find-center">Find A Center</a>
+                    <Link href="/find-center">Find A Center</Link>
                   </li>
                 </ul>
               </div>

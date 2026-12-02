@@ -1,0 +1,62 @@
+.sitemap-intro{ max-width:750px; margin:0 auto 45px; text-align:center; }
+.sitemap-intro h6{ color:var(--up-theme); }
+.sitemap-intro h1{ color:var(--up-black); font-weight:600; }
+.sitemap-intro p{ max-width:650px; margin:0 auto; color:var(--up-gray); }
+
+@media(max-width:767px){
+.sitemap-intro{ margin-bottom:35px; }
+.sitemap-intro h1{ font-size:27px; }
+.sitemap-intro p{ font-size:14px; line-height:1.6; }
+}
+
+
+.sitemap-section{ padding:var(--cmngap-btm) 0; }
+.sitemap-root-wrap{ display:flex; flex-direction:column; align-items:center; margin-bottom:45px; }
+.sitemap-root{ display:flex; align-items:center; gap:12px; padding:12px 20px; background:#fff; border:1px solid #dce5ef; border-radius:17px; box-shadow:0 2px 4px rgba(0,0,0,.04); }
+.root-logo{ width:40px; height:40px; display:flex; align-items:center; justify-content:center; background:var(--up-theme); color:#fff; border-radius:50%; font-size:15px; line-height:1; font-weight:700; }
+.root-content h3{ margin:0 0 3px; color:#172337; font-size:14px; font-weight:700; }
+.root-content p{ margin:0; color:var(--up-gray); font-size:12px; }
+.root-content p span{ padding:0 3px; }
+.root-connector{ width:1px; height:38px; background:var(--up-theme); position:relative; }
+.root-connector:after{ position:absolute; content:""; width:12px; height:12px; border-radius:50%; background:#079e4c; left:50%; bottom:-5px; transform:translateX(-50%); box-shadow:0 0 0 4px #dff7e9; }
+.sitemap-heading{ display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; }
+.sitemap-heading h2{ margin:0; color:var(--up-gray); font-size:13px; font-weight:700; letter-spacing:.5px; }
+.sitemap-heading p{ margin:0; color:var(--up-gray); font-size:12px; }
+.sitemap-row{ align-items:stretch; }
+.sitemap-card{ height:100%; min-height:350px; padding:28px 25px; background:#fff; border:1px solid #dce5ef; border-radius:24px; transition:all .3s ease; }
+.sitemap-card:hover{ border-color:#b7e6cb; box-shadow:0 5px 22px rgba(0,166,81,.07); transform:translateY(-3px); }
+.sitemap-card-head{ display:flex; align-items:center; gap:14px; }
+.sitemap-icon{ width:44px; height:44px; min-width:44px; display:flex; align-items:center; justify-content:center; color:var(--up-theme); background:#d9f3e5; border-radius:50%; font-size:19px; }
+.sitemap-card-title{ flex:1; }
+.sitemap-card-title h3{ color:var(--up-black); font-size:20px; line-height:1.2; font-weight:700; margin:0 0 3px; }
+.sitemap-card-title span{ color:var(--up-gray); font-size:12px; display:block; }
+.sitemap-external{ color:#91a2bc; font-size:14px; }
+.sitemap-description{ min-height:42px; margin:18px 0; color:var(--up-gray); font-size:13px; line-height:1.55; }
+.sitemap-divider{ width:100%; height:1px; background:#edf1f5; margin-bottom:15px; }
+.sitemap-links{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:3px; }
+.sitemap-links li{ margin:0; }
+.sitemap-links li a{ display:flex; align-items:center; gap:10px; min-height:40px; padding:7px 4px; color:var(--up-black); text-decoration:none; font-size:14px; transition:all .25s ease; }
+.sitemap-links li a:before{ content:""; width:6px; height:6px; min-width:6px; background:var(--up-black); border-radius:50%; transition:all .25s ease; }
+.sitemap-link-name{ flex:1; }
+.sitemap-badge{ padding:5px 10px; color:var(--up-gray); background:#d9f3e5; border-radius:20px; font-size:10px; font-weight:500; }
+.sitemap-link-arrow{ color:var(--up-black); font-size:11px; transition:all .25s ease; }
+.sitemap-links li a:hover{ color:var(--up-theme); }
+.sitemap-links li a:hover:before{ background:var(--up-theme); }
+.sitemap-links li a:hover .sitemap-link-arrow{ color:var(--up-theme); transform:translate(2px,-2px); }
+
+@media(max-width:767px){
+.sitemap-section{ padding:40px 0; }
+.sitemap-root-wrap{ margin-bottom:35px; }
+.sitemap-heading{ align-items:flex-start; flex-direction:column; gap:7px; }
+.sitemap-card{ min-height:auto; padding:22px 18px; border-radius:18px; }
+.sitemap-card-title h3{ font-size:18px; }
+.sitemap-description{ min-height:auto; margin:15px 0; }
+.sitemap-links li a{ min-height:42px; }
+}
+
+@media(max-width:400px){
+.sitemap-root{ padding:10px 13px; }
+.root-content h3{ font-size:12px; }
+.root-content p{ font-size:10px; }
+.sitemap-card{ padding:20px 15px; }
+}
