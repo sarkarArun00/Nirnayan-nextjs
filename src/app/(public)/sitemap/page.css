@@ -45,7 +45,6 @@
 .sitemap-links li a:hover .sitemap-link-arrow{ color:var(--up-theme); transform:translate(2px,-2px); }
 
 @media(max-width:767px){
-.sitemap-section{ padding:40px 0; }
 .sitemap-root-wrap{ margin-bottom:35px; }
 .sitemap-heading{ align-items:flex-start; flex-direction:column; gap:7px; }
 .sitemap-card{ min-height:auto; padding:22px 18px; border-radius:18px; }

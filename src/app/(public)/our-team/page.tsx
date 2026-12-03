@@ -143,14 +143,14 @@ function Page() {
             <section className="team-section">
                 <div className="container">
                     <div className="row align-items-center">
-                        <div className="col-lg-4 col-md-4 col-sm-12">
+                        <div className="col-lg-4 col-md-12 col-sm-12">
                             <div className="text-block">
                                 <h2>Our Board Members</h2>
                                 <p>Our Board Members bring together a wealth of experience, knowledge, and leadership to guide our organization towards its vision and goals. Their collective expertise, strategic insights, and commitment ensure transparency, accountability, and sustainable growth while driving our mission forward.</p>
                                 <p>Our Board Members provide visionary leadership, valuable expertise, and strategic guidance to drive our organization towards its mission and goals.</p>
                             </div>
                         </div>
-                        <div className="col-lg-8 col-md-8 col-sm-12">
+                        <div className="col-lg-8 col-md-12 col-sm-12">
                             <div className="team-wrapper">
                                 {teamData.map((item, index) => (
                                     <div

@@ -453,8 +453,24 @@ ol.breadcrumb li.active{ color:var(--up-black); }
   .cmn-right-align{ margin-right: calc(((100vw - 1300px) / 2) * -1); }
 }
 
+@media screen and (max-width:1600px){
+  .in-banner .text-block {
+    max-width: 600px;
+    padding-left: 35px;
+  }
+  .in-banner .text-block h1{ font-size:45px; }
+  .in-banner .text-block h1 span{ font-size:30px; }
+
+}
+
 @media screen and (max-width:1365px){
   .cmn-right-align{ margin-right: calc(((100vw - 1140px) / 2) * -1); }
+  .in-banner .text-block {
+    max-width:500px;
+    padding-left: 25px;
+  }
+  .in-banner .text-block h1{ font-size:40px; }
+  .in-banner .text-block h1 span{ font-size:26px; }
 }
 
 @media screen and (max-width:1199px){
@@ -474,6 +490,26 @@ ol.breadcrumb li.active{ color:var(--up-black); }
   .is-award.is_slick_dot .slick-list {
     margin:0 !important;
   }
+  .in-banner img {
+    height:250px;
+    object-fit:cover;
+    object-position:top;
+  }
+  .in-banner .text-block {
+    max-width: 100%;
+    padding: 25px 15px;
+    transform: translateY(0);
+    position: relative;
+    text-align: center;
+    box-shadow: 0 2px 6px #0000000d;
+    background: var(--up-white);
+    border-radius: 15px;
+    width: 88%;
+    margin: -40px auto 0;
+  }
+  .in-banner .text-block h1{ font-size:35px; }
+  .in-banner .text-block h1 span{ font-size:22px; }
+
 
   h2{ font-size:30px; }
   .arrow-btn{ width:40px; height:40px; }
@@ -565,6 +601,7 @@ ol.breadcrumb li.active{ color:var(--up-black); }
     grid-template-columns: repeat(2, 1fr);
     display: grid;
   }
+
 
 }
 

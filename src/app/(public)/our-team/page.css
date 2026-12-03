@@ -39,3 +39,26 @@
 .core-team .team-qua span{ font-size:13px; line-height:1.2; font-weight:500; border:1px solid var(--up-gray3); background:var(--up-gray3); border-radius:25px; transition:all 0.4s; padding:8px 14px; }
 
 
+@media screen and (max-width:1366px){
+    .core-team .team-filter button {
+        font-size: 15px;
+    }
+}
+
+@media screen and (max-width:1199px){}
+
+@media screen and (max-width:991px){
+    .in-banner img {
+        height: 250px;
+        object-fit: cover;
+        object-position: top;
+    }
+    .team-section .text-block{
+        text-align:center; 
+        padding-bottom:40px;
+    }
+    .team-card.active{ flex:2.5; }
+}
+
+@media screen and (max-width:767px){}
+
