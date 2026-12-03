@@ -269,9 +269,10 @@
 
   /* =================== */
   .main-header{ display:contents; box-shadow:none; border:0; transition: transform 0.3s ease; }
-  .main-header .btm-wrap{ position:relative; z-index:999; box-shadow:0px 4px 4px 0px rgba(0,0,0,0.15); padding:12px 15px; }
+  .main-header .btm-wrap{ position:relative; z-index:999; box-shadow:0px 4px 4px 0px rgba(0,0,0,0.05); padding:12px 15px; }
   /* .main-header.banner-touched .btm-wrap{ box-shadow:none; } */
   .mob-show{ position:sticky; top:0; z-index:99; background:var(--up-white); transition:box-shadow 0.3s ease, padding 0.3s ease, background-color 0.3s ease; padding:15px 15px 20px; }
+  .mob-show:after{ position:absolute; content:""; left:0; bottom:0; width:70px; height:70px; background:var(--up-theme); border-radius:50%; position:absolute; bottom:0; left:0; filter:blur(70px); -webkit-filter:blur(70px); z-index:-1; }
   .location-mob{ display:flex; align-items:center; flex:1; }
   .location-mob .loc_icon{ width:25px; flex-shrink:0; }
   .location-mob .loc_text{ flex:1; padding-left:7px; }
@@ -279,7 +280,7 @@
   .location-mob .loc_text h4 i{ font-size:11px; padding-left:3px; }
   .wp-btn-mob{ flex-shrink:0; width:30px; height:30px; background: linear-gradient(180deg, #00A651 0%, #000000 100%); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:16px; color:var(--up-white); padding:0; }
 
-  .test-search-mob{ flex:1; display:flex; align-items:center; height:45px; border:1px solid #D9F3E5; border-radius:35px; padding:0 20px; margin-top:15px; }
+  .test-search-mob{ flex:1; display:flex; align-items:center; height:45px; border:1px solid #D9F3E5; background:var(--up-white); border-radius:35px; padding:0 20px; margin-top:15px; }
   .test-search-mob .search-icon{ color:var(--up-gray); font-size:15px; margin-right:12px; }
   .test-search-mob .search-text{ position:relative; color:var(--up-black); flex-shrink:0; }
   .search-text:before{ content:"tests"; color:var(--up-theme); border-radius:inherit; width:0; height:100%; font-weight:600; animation:6s infinite slide-text; position: absolute; top:0; left:calc(4px + 100%); overflow:hidden; }

@@ -82,6 +82,7 @@ const categories = [
 ];
 
 function Page() {
+    const [showMoreText, setShowMoreText] = useState(false);
     const [activeIndex, setActiveIndex] = useState(0);
     const [activeCategory, setActiveCategory] = useState("All");
 
@@ -130,9 +131,16 @@ function Page() {
                         <img src="/assets/images/team-banner.jpg" alt="" />
                         <div className="text-block">
                             <h1>Our Team</h1>
-                            <p>
+                            <p className={showMoreText ? "expanded" : ""}>
                                 Nirnayan offers various job opportunities and career advancements for people who value hard work, integrity, and learning
                             </p>
+                            <button
+                                type="button"
+                                className="read-more-btn"
+                                onClick={() => setShowMoreText(!showMoreText)}
+                            >
+                                {showMoreText ? "See Less" : "See More"}
+                            </button>
                         </div>
                     </div>
                 </div>

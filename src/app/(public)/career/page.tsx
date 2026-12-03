@@ -86,7 +86,7 @@ const jobs = [
 ];
 
 function page() {
-    const [showMore, setShowMore] = useState(false);
+    const [showMoreText, setShowMoreText] = useState(false);
     const [activeIndex, setActiveIndex] = useState<number | null>(0);
     const handleAccordionClick = (index: number) => {
         setActiveIndex((prevIndex) =>
@@ -126,13 +126,13 @@ function page() {
                         <img src="/assets/images/career-banner.jpg" alt="" />
                         <div className="text-block">
                             <h1><span>Career at </span>Nirnayan Health Care</h1>
-                            <p className={showMore ? "expanded" : ""}>Nirnayan offers various job opportunities and career advancements for people who value hard work, integrity, and learning. We provide world class campus, work friendly environment and state of the art laboratory for a commitment to patient care. Join today with Nirnayan and explore your skill</p>
+                            <p className={showMoreText ? "expanded" : ""}>Nirnayan offers various job opportunities and career advancements for people who value hard work, integrity, and learning. We provide world class campus, work friendly environment and state of the art laboratory for a commitment to patient care. Join today with Nirnayan and explore your skill</p>
                             <button
                                 type="button"
                                 className="read-more-btn"
-                                onClick={() => setShowMore(!showMore)}
+                                onClick={() => setShowMoreText(!showMoreText)}
                             >
-                                {showMore ? "See Less" : "See More"}
+                                {showMoreText ? "See Less" : "See More"}
                             </button>
                         </div>
                     </div>
