@@ -502,14 +502,17 @@ ol.breadcrumb li.active{ color:var(--up-black); }
     position: relative;
     text-align: center;
     box-shadow: 0 2px 6px #0000000d;
-    background: var(--up-white);
+    background: linear-gradient(242deg,#faf1e9 0%,#fff 41%);
+    border: 1px solid var(--up-gray3);
     border-radius: 15px;
-    width: 88%;
+    width:92%;
     margin: -40px auto 0;
   }
-  .in-banner .text-block h1{ font-size:32px; font-weight:600; }
-  .in-banner .text-block h1 span{ font-size:18px; font-weight:500; }
-
+  .in-banner .text-block h1{ font-size:26px; font-weight:600; }
+  .in-banner .text-block h1 span{ font-size:17px; font-weight:500; }
+  .in-banner .text-block p{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; }
+  .in-banner .text-block p.expanded{ display:block; -webkit-line-clamp:unset; overflow:visible; }
+  .in-banner .text-block .read-more-btn{ display:inline-block; background:none; border:0; padding:0; margin-top:5px; color:var(--up-theme); font-size:14px; font-weight:600; cursor:pointer; }
 
   h2{ font-size:30px; }
   .arrow-btn{ width:40px; height:40px; }

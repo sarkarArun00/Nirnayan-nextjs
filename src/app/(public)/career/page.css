@@ -58,10 +58,7 @@
 .jobs-mdl-cont .jobs-mdl-footer p{ margin-bottom:0; }
 .jobs-mdl-cont .jobs-mdl-footer p strong{ color:var(--up-black); }
 .jobs-mdl-cont .jobs-mdl-footer p a{ color:var(--up-theme); font-weight:600; text-decoration:underline; }
-
-
 /* ==== All Jobs Section ==== */
-
 .ca-with-us{ margin-bottom:var(--cmngap-btm); padding-top:80px; }
 .ca-with-us .inn{ display:flex; align-items:center; background:url(/assets/images/jobsbg2.jpg) no-repeat left top / cover; border-radius:25px; padding:0 70px;  }
 .ca-with-us .img-block{ max-width:400px; width:100%; margin-top:-80px; }
