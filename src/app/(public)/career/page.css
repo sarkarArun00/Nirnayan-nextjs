@@ -4,8 +4,8 @@
 .carrer-wrap .top-pnl h2{ font-weight:600; color:var(--up-black); }
 .carrer-wrap .top-pnl h2 span{ display:block; }
 .carrer-wrap .top-pnl p{ color:var(--up-gray); margin-bottom:45px; }
-.carrer-wrap .img-block{ border-radius:15px; }
-.carrer-wrap .img-block img{ width:100%; height:auto; }
+.carrer-wrap .img-block{ border-radius:25px; }
+.carrer-wrap .img-block img{ width:100%; height:auto; border-radius:25px; }
 
 .employee-accordion{ width:100%; padding-left:15px; }
 .employee-accordion-item{ padding:0 0 25px; }

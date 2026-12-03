@@ -366,16 +366,13 @@ label span{ color:#FF0000; }
 #faqAccordion .accordion-item .accordion-body a{ color:var(--up-theme); font-weight:600; text-decoration:underline; }
 /* Home Faq Css End */
 
-/* Inner Page Css Start From Here */
+/*==== Inner Page Css Start From Here ====*/
 ol.breadcrumb{ padding:0 0 30px; margin:0; }
 ol.breadcrumb li{ font-size:15px; line-height:1.2; color:var(--up-gray); }
 .breadcrumb-item + .breadcrumb-item:before{ content: "›"; }
 ol.breadcrumb li a{ color:var(--up-gray); transition:all 0.4s; }
 ol.breadcrumb li a:hover{ color:var(--up-theme); }
 ol.breadcrumb li.active{ color:var(--up-black); }
-
-
-
 
 
 /*==== Inner Page Css Start From Here ==== */
@@ -415,7 +412,6 @@ ol.breadcrumb li.active{ color:var(--up-black); }
 .not-found-content p{ color:var(--up-gray); }
 /* ==== Empty State Css Start ==== */
 
-
 /* ==== Order Status ==== */
 .order-status{ font-size:15px; line-height:1.2; font-weight:600; color:var(--up-white); display:inline-block; padding:13px 24px; border-radius:30px; }
 .order-status.placed{ background:var(--up-theme); }
@@ -427,6 +423,7 @@ ol.breadcrumb li.active{ color:var(--up-black); }
 .order-status.ready{ background:#77ABB9; }
 /* ==== Order Status ==== */
 
+/*==== Privacy Policy Css Start ====*/
 .privacy-wrap{ padding:var(--istop-gap) 0 var(--cmngap-btm); }
 .privacy-wrap h2{ font-weight:600; margin-bottom:45px; }
 .privacy-wrap .inn{ background:var(--up-white); box-shadow:0px 0px 16px 0px rgba(0,0,0,0.15); border-radius:25px; padding:30px; }
@@ -442,13 +439,75 @@ ol.breadcrumb li.active{ color:var(--up-black); }
 .privacy-wrap .inn ul li{ list-style-type:disc; }
 .privacy-wrap .inn ol li::marker,.privacy-wrap .inn ul li::marker{ color:var(--up-theme); }
 .privacy-wrap .inn ul,.privacy-wrap .inn ol{ padding-left:15px; padding-top:15px; }
+/*==== Privacy Policy Css End ====*/
+
+/*==== Header Fixbar Css Start ====*/
+.fixbar{ position:fixed; bottom:0; left:0; width:100%; z-index:999; transform:translate3d(0,0,0); opacity:1; transition:transform .45s cubic-bezier(.22,1,.36,1), opacity .35s ease; will-change:transform,opacity; background:var(--up-theme); }
+.fixbar.show{ transform:translate3d(0,0,0); opacity:1; pointer-events:auto; }
+.fixbar.hide{ transform:translate3d(0,110%,0); opacity:0; pointer-events:none; }
+/*==== Header Fixbar Css End ====*/
 
 
 
 
 
 
-/* Responsive Css start */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*==== Responsive Css start ====*/
 @media screen and (max-width:1699px){
   .cmn-right-align{ margin-right: calc(((100vw - 1300px) / 2) * -1); }
 }
@@ -543,7 +602,10 @@ ol.breadcrumb li.active{ color:var(--up-black); }
     background-size: 16px;
     background-position: center center;
   }
-
+  .privacy-wrap{ padding-top:10px !important; }
+  .privacy-wrap h2 {
+    margin-bottom: 20px;
+  }
 
 
 

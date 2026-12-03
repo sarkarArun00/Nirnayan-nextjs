@@ -1151,7 +1151,22 @@ export default function Header() {
     setMobileOpenIndex((previous) => (previous === index ? null : index));
   };
   // For More Menu End
+  // Fixbar ts start
+  const [showFixbar, setShowFixbar] = useState(true);
+  useEffect(() => {
+    let lastScrollY = window.scrollY;
 
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      setShowFixbar(currentScrollY <= 10 || currentScrollY < lastScrollY);
+      lastScrollY = currentScrollY;
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+  // Fixbar ts end
+  // 
   return (
     <>
       <header
@@ -2090,6 +2105,13 @@ export default function Header() {
         />
       )}
       {/* Search Modal End */}
+
+      {/* Fixbar Start */}
+      <div className={`fixbar d-block d-lg-none ${showFixbar ? "show" : "hide"}`}>
+        <h2>Fixbar content here</h2>
+      </div>
+      {/* Fixbar End */}
+
     </>
   );
 }

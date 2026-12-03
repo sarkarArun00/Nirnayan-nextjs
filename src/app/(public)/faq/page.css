@@ -14,3 +14,17 @@
 .questaions .text-block p{ color:var(--up-gray); margin-bottom:0; }
 .questaions button{ flex-shrink:0; }
 .questaions img{ position:absolute; right:0; bottom:0; pointer-events:none; z-index:-1; }
+
+@media screen and (max-width:767px){
+    .faq .img-block{ margin-bottom:15px; }
+    .questaions {
+        padding: 35px;
+        flex-direction: column;
+        text-align: center;
+        gap: 25px 0;
+    }
+    .questaions .text-block {
+        flex: 1;
+        padding-right: 0;
+    }
+}

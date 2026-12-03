@@ -541,10 +541,10 @@ export default function Footer() {
             <div className={styles['btm-sec']}>
               <p>2026 © <span>Nirnayan Health Care Private Limited</span>. All Rights Reserved</p>
               <ul>
-                <li><a href="/others/terms-condition">Terms and Conditions</a></li>
-                <li><a href="/others/privacy-policy">Privacy Policy</a></li>
-                <li><a href="/others/disclaimer-cookie">Disclaimer & Cookie Policy</a></li>
-                <li><a href="/others/refund-cancellation">Refund and Cancellation</a></li>
+                <li><a href="/terms-condition">Terms and Conditions</a></li>
+                <li><a href="/privacy-policy">Privacy Policy</a></li>
+                <li><a href="/disclaimer-cookie">Disclaimer & Cookie Policy</a></li>
+                <li><a href="/refund-cancellation">Refund and Cancellation</a></li>
               </ul>
             </div>
           </div>
