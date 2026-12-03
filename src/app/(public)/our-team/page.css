@@ -48,11 +48,6 @@
 @media screen and (max-width:1199px){}
 
 @media screen and (max-width:991px){
-    .in-banner img {
-        height: 250px;
-        object-fit: cover;
-        object-position: top;
-    }
     .team-section .text-block{
         text-align:center; 
         padding-bottom:40px;
@@ -60,5 +55,20 @@
     .team-card.active{ flex:2.5; }
 }
 
-@media screen and (max-width:767px){}
+@media screen and (max-width:767px){
+    .team-wrapper {
+        gap: 10px;
+        width: 100%;
+        height: auto;
+        flex-wrap: wrap;
+        flex-direction: column;
+    }
+    .team-overlay {
+        opacity: 1;
+    }
+    .team-content {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 

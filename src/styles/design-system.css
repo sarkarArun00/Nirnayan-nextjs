@@ -491,9 +491,9 @@ ol.breadcrumb li.active{ color:var(--up-black); }
     margin:0 !important;
   }
   .in-banner img {
-    height:250px;
+    height:200px;
     object-fit:cover;
-    object-position:top;
+    object-position:right top;
   }
   .in-banner .text-block {
     max-width: 100%;
@@ -507,8 +507,8 @@ ol.breadcrumb li.active{ color:var(--up-black); }
     width: 88%;
     margin: -40px auto 0;
   }
-  .in-banner .text-block h1{ font-size:35px; }
-  .in-banner .text-block h1 span{ font-size:22px; }
+  .in-banner .text-block h1{ font-size:32px; font-weight:600; }
+  .in-banner .text-block h1 span{ font-size:18px; font-weight:500; }
 
 
   h2{ font-size:30px; }
