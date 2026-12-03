@@ -146,12 +146,12 @@ function page() {
                         <p>Our vision is to make healthcare seamless for consumers in their homes by enabling doctors to treat their patients in real-time.</p>
                     </div>
                     <div className="row">
-                        <div className="col-lg-6 col-md-6 col-sm-12">
+                        <div className="col-lg-6 col-md-12 col-sm-12">
                             <div className="img-block">
                                 <img src="/assets/images/career-img.png" alt="" />
                             </div>
                         </div>
-                        <div className="col-lg-6 col-md-6 col-sm-12">
+                        <div className="col-lg-6 col-md-12 col-sm-12">
                             <div className="employee-accordion">
                                 {benefitsData.map((section, index) => (
                                     <div
@@ -213,7 +213,7 @@ function page() {
                 <div className="container">
                     <h3 className="title-text">All Jobs</h3>
                     <div className="row">
-                        <div className="col-lg-6 col-md-6 col-sm-12">
+                        <div className="col-lg-6 col-md-12 col-sm-12">
                             <div className="job-listing">
                                 {jobs.map((job, index) => (
                                     <div className="job-card" key={index}>
@@ -253,7 +253,7 @@ function page() {
                                 ))}
                             </div>
                         </div>
-                        <div className="col-lg-6 col-md-6 col-sm-12">
+                        <div className="col-lg-6 col-md-12 col-sm-12">
                             <div className="career-form">
                                 <form>
                                     <h4>Give Us Your Details</h4>
