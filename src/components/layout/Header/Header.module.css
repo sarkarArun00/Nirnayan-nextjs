@@ -269,7 +269,7 @@
 
   /* =================== */
   .main-header{ display:contents; box-shadow:none; border:0; transition: transform 0.3s ease; }
-  .main-header .btm-wrap{ position:relative; z-index:999; box-shadow:0px 4px 4px 0px rgba(0,0,0,0.05); padding:12px 15px; }
+  .main-header .btm-wrap{ position:relative; z-index:999; box-shadow:0px 4px 4px 0px rgba(0,0,0,0.03); padding:12px 15px; }
   /* .main-header.banner-touched .btm-wrap{ box-shadow:none; } */
   .mob-show{ position:sticky; top:0; z-index:99; background:var(--up-white); transition:box-shadow 0.3s ease, padding 0.3s ease, background-color 0.3s ease; padding:15px 15px 20px; background-image: linear-gradient(to bottom, #FFF5D3, #D9F3E5, transparent); }
   /* .mob-show:after{ position:absolute; content:""; left:0; bottom:0; width:70px; height:70px; background:var(--up-theme); border-radius:50%; position:absolute; bottom:0; left:0; filter:blur(70px); -webkit-filter:blur(70px); z-index:-1; } */
