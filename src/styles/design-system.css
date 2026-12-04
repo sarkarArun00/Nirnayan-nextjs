@@ -442,7 +442,7 @@ ol.breadcrumb li.active{ color:var(--up-black); }
 /*==== Privacy Policy Css End ====*/
 
 /*==== Header Fixbar Css Start ====*/
-.fixbar{ position:fixed; bottom:0; left:0; width:100%; z-index:999; transform:translate3d(0,0,0); opacity:1; transition:transform .45s cubic-bezier(.22,1,.36,1), opacity .35s ease; will-change:transform,opacity; background:var(--up-white); padding-bottom:8px; }
+.fixbar{ position:fixed; bottom:0; left:0; width:100%; z-index:999; transform:translate3d(0,0,0); opacity:1; transition:transform .45s cubic-bezier(.22,1,.36,1), opacity .35s ease; will-change:transform,opacity; background:var(--up-white); padding-bottom:8px; box-shadow:0px -5px 4px 0px #F2F2F2; }
 .fixbar.show{ transform:translate3d(0,0,0); opacity:1; pointer-events:auto; }
 .fixbar.hide{ transform:translate3d(0,110%,0); opacity:0; pointer-events:none; }
 .bottom-navigation{ display:flex; align-items:center; justify-content:space-around; background:var(--up-white); padding:15px 10px calc(5px + env(safe-area-inset-bottom)); border-top:1px solid var(--up-gray3); }

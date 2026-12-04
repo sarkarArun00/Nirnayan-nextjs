@@ -1168,7 +1168,7 @@ export default function Header() {
   // Fixbar ts end
   // 
   const NavIcon = ({ active, activeIcon, inactiveIcon, alt }: any) => (
-    <Image src={active ? activeIcon : inactiveIcon} alt={alt} width={30} height={30} />
+    <Image src={active ? activeIcon : inactiveIcon} alt={alt} width={24} height={24} />
   );
   return (
     <>
