@@ -1444,7 +1444,7 @@ export default function Header() {
                 <img src="/assets/images/location.png" alt="" />
               </div>
               <div className={styles["loc_text"]}>
-                {/* <h6>Current Location</h6> */}
+                <h6>Current Location</h6>
                 <h4>
                   {selectedState?.name || "Select Location"} ...
                   <i className="fa-solid fa-chevron-down"></i>
@@ -1466,6 +1466,7 @@ export default function Header() {
                 }
               }}
             >
+              <i className="fa-solid fa-magnifying-glass"></i>
               <span className={styles["search-text"]}>Search for</span>
             </div>
             <button className={styles['mic-mob']}><i className="fa-solid fa-microphone"></i></button>
