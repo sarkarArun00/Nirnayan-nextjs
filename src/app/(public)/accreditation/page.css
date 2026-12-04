@@ -20,4 +20,8 @@
 .certificate-section .certificate-card:hover .certificate-card-inner:after{ opacity:1; }
 
 
-
+@media screen and (max-width:767px){
+    .ac-milestone .text-block{
+        padding-top:30px;
+    }
+}

@@ -9,7 +9,8 @@
 .qua-commit .inn .box::after{ content:""; position:absolute; inset:0; background:linear-gradient(to top,rgba(0,0,0,.9) 0%,rgba(0,0,0,.35) 40%,transparent 75%); z-index:1; }
 .qua-commit .inn .box .text-block{ position:absolute; left:0; bottom:0; width:100%; padding:0 30px 30px; z-index:2; color:var(--up-white); }
 .qua-commit .inn .box .text-block h4{ color:var(--up-white); font-weight:600; margin-bottom:10px; transition:none; }
-.qua-commit .inn .box .text-block p{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; color:var(--up-white); margin:0; transition:none; }
+.qua-commit .inn .box .text-block p{ color:var(--up-white); margin:0; transition:none; }
+/* .qua-commit .inn .box .text-block p{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; color:var(--up-white); margin:0; transition:none; } */
 
 .qua-team{ background:url('/assets/images/q-c-img2.jpg') no-repeat center center / cover; background-attachment:fixed; padding:var(--cmngap-btm) 0; }
 .qua-team h3{ font-weight:400; color:var(--up-white); }
@@ -26,3 +27,86 @@
 
 
 .qua-faq{ background:url('/assets/images/q-c-bg.png') no-repeat left top, linear-gradient(180deg, #D9F3E5 0%, #FFFFFF 100%); padding:var(--cmngap-btm) 0 20px; }
+
+@media screen and (max-width:1199px){
+    .qua-team .grid-box {
+        grid-column-gap: 20px;
+    }
+    .qua-team .grid-box .box {
+        min-height: 210px;
+    }
+    .qua-team .grid-box .box:before {
+        right: -10px;
+    }
+}
+
+@media screen and (max-width:991px){
+    .qua-team h3{ text-align:center; }
+    .qua-team p {
+        margin:0 auto;
+        text-align: center;
+    }
+    .qua-team .grid-box{ padding-top:10px; }
+    .qua-team .grid-box .box {
+        min-height: auto;
+        padding: 0;
+        margin-top:20px;
+    }
+    .qua-team .grid-box .box:after {
+        display:none;
+    }
+
+    .qua-commit .inn {
+        height: auto;
+        flex-direction: column;
+    }
+    .qua-commit .inn .box,
+    .qua-commit .inn .box.active {
+        flex: none;
+        width: 100%;
+        height:350px;
+        border-radius: 15px;
+        transition: height 0.35s ease;
+    }
+    .qua-commit .inn .box.active {
+        height: 260px;
+    }
+
+    .qua-commit .inn .box .text-block {
+        padding: 0 18px 18px;
+    }
+
+    .qua-commit .inn .box .text-block h4 {
+        margin-bottom: 6px;
+    }
+
+
+}
+@media screen and (max-width:767px){
+    .qua-team .grid-box {
+        grid-template-columns: repeat(1, 1fr); gap:20px;
+    }
+    .qua-team .grid-box .box:before {
+        width: 80%;
+        height: 1px;
+        top: auto;
+        transform: translateY(0);
+        background-image: linear-gradient(to right, transparent, var(--up-theme), transparent);
+        bottom: -20px;
+        left: 0;
+        right: 0;
+        margin:0 auto;
+    }
+    .qua-team h3 span {
+        font-size: 30px;
+    }
+    .qua-commit h2 {
+        text-align: center;
+    }
+    .qua-commit .inn .box .text-block {
+        text-align: center;
+    }
+
+
+
+}

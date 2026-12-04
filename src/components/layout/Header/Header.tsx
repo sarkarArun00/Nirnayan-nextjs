@@ -1167,6 +1167,9 @@ export default function Header() {
   }, []);
   // Fixbar ts end
   // 
+  const NavIcon = ({ active, activeIcon, inactiveIcon, alt }: any) => (
+    <Image src={active ? activeIcon : inactiveIcon} alt={alt} width={30} height={30} />
+  );
   return (
     <>
       <header
@@ -2109,7 +2112,46 @@ export default function Header() {
 
       {/* Fixbar Start */}
       <div className={`fixbar d-block d-lg-none ${showFixbar ? "show" : "hide"}`}>
-        <h2>Fixbar content here</h2>
+        <nav className="bottom-navigation">
+
+          <Link href="/" className={`bottom-nav-item ${pathname === "/" ? "active" : ""}`}>
+            <span className="nav-icon">
+              <NavIcon active={pathname === "/"} activeIcon="/assets/images/icons/home1.svg" inactiveIcon="/assets/images/icons/home.svg" alt="Home" />
+            </span>
+            <span className="nav-label">Home</span>
+          </Link>
+
+          <Link href="/test-list" className={`bottom-nav-item ${pathname.startsWith("/test-list") ? "active" : ""}`}>
+            <span className="nav-icon">
+              <NavIcon active={pathname.startsWith("/test-list")} activeIcon="/assets/images/icons/test1.svg" inactiveIcon="/assets/images/icons/test.svg" alt="Tests" />
+            </span>
+            <span className="nav-label">Tests</span>
+          </Link>
+
+          <Link href="/our-package" className={`bottom-nav-item ${pathname.startsWith("/our-package") ? "active" : ""}`}>
+            <span className="nav-icon">
+              <NavIcon active={pathname.startsWith("/our-package")} activeIcon="/assets/images/icons/pkg1.svg" inactiveIcon="/assets/images/icons/pkg.svg" alt="Package" />
+            </span>
+            <span className="nav-label">Package</span>
+          </Link>
+
+          <Link href="/cart" className={`bottom-nav-item ${pathname.startsWith("/cart") ? "active" : ""}`}>
+            <span className="nav-icon">
+              <NavIcon active={pathname.startsWith("/cart")} activeIcon="/assets/images/icons/cart1.svg" inactiveIcon="/assets/images/icons/cart.svg" alt="Cart" />
+              <span className="nav-badge">1</span>
+            </span>
+            <span className="nav-label">Cart</span>
+          </Link>
+
+          <Link href="/profile" className={`bottom-nav-item ${pathname.startsWith("/profile") ? "active" : ""}`}>
+            <span className="nav-icon">
+              <NavIcon active={pathname.startsWith("/profile")} activeIcon="/assets/images/icons/profile1.svg" inactiveIcon="/assets/images/icons/profile.svg" alt="Profile" />
+              <span className="nav-badge red">1</span>
+            </span>
+            <span className="nav-label">Profile</span>
+          </Link>
+
+        </nav>
       </div>
       {/* Fixbar End */}
 

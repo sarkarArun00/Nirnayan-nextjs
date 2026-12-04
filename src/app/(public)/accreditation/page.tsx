@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Link from 'next/link';
 import Slider from "react-slick";
+import useResponsiveSlider from "@/hooks/useResponsiveSlider";
 import './page.css';
 
 const certificates = [
@@ -43,30 +44,16 @@ const certificates = [
 
 function page() {
     const [activeIndex, setActiveIndex] = useState(1);
+    const [showMoreText, setShowMoreText] = useState(false);
+    const { slidesToShow, centerPadding } = useResponsiveSlider({ desktop: 3, mediumLaptop: 3, smallLaptop: 2, tablet: 1, smallTablet: 1, mobile: 1, });
     const certificateSliderConfig = {
         dots: true,
         arrows: false,
-        infinite: true,
-        speed: 500,
-        slidesToShow: 3,
-        slidesToScroll: 1,
+        infinite: certificates.length > slidesToShow,
         autoplay: true,
-        autoplaySpeed: 3000,
-        pauseOnHover: true,
-        responsive: [
-            {
-                breakpoint: 992,
-                settings: {
-                    slidesToShow: 2,
-                },
-            },
-            {
-                breakpoint: 767,
-                settings: {
-                    slidesToShow: 1,
-                },
-            },
-        ],
+        speed: 500,
+        slidesToShow,
+        slidesToScroll: 1,
     };
     return (
         <>
@@ -94,7 +81,14 @@ function page() {
                         <img src="/assets/images/accreditation-banner.jpg" alt="" />
                         <div className="text-block">
                             <h1>Accreditation</h1>
-                            <p>Our stringent Quality Control System ensures accurate, reliable healthcare services and maintains the highest laboratory standards.</p>
+                            <p className={showMoreText ? "expanded" : ""}>Our stringent Quality Control System ensures accurate, reliable healthcare services and maintains the highest laboratory standards.</p>
+                            <button
+                                type="button"
+                                className="read-more-btn"
+                                onClick={() => setShowMoreText(!showMoreText)}
+                            >
+                                {showMoreText ? "See Less" : "See More"}
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -123,7 +117,7 @@ function page() {
             <div className="certificate-section">
                 <div className="container">
                     <h2>Our Certificates</h2>
-                    <Slider {...certificateSliderConfig} className="is_slick_dot">
+                    <Slider {...certificateSliderConfig} className="is_slick_dot" key={`${slidesToShow}`}>
                         {certificates.map((item) => (
                             <div className="certificate-slide cmn_padding" key={item.id}>
                                 <div className="certificate-card">

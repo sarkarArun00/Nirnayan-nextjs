@@ -4,6 +4,7 @@ import Link from 'next/link';
 import './page.css';
 function page() {
     const [activeQuality, setActiveQuality] = useState(0);
+    const [showMoreText, setShowMoreText] = useState(false);
     return (
         <>
             <div className="breadcrumb-wrap">
@@ -30,7 +31,14 @@ function page() {
                         <img src="/assets/images/quality-banner.jpg" alt="" />
                         <div className="text-block">
                             <h1>Quality Control</h1>
-                            <p>Our stringent Quality Control System ensures accurate, reliable healthcare services and maintains the highest laboratory standards.</p>
+                            <p className={showMoreText ? "expanded" : ""}>Our stringent Quality Control System ensures accurate, reliable healthcare services and maintains the highest laboratory standards.</p>
+                            <button
+                                type="button"
+                                className="read-more-btn"
+                                onClick={() => setShowMoreText(!showMoreText)}
+                            >
+                                {showMoreText ? "See Less" : "See More"}
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -71,11 +79,11 @@ function page() {
             <div className="qua-team">
                 <div className="container">
                     <div className="row align-items-center">
-                        <div className="col-lg-5 col-md-5 col-sm-12">
+                        <div className="col-lg-5 col-md-12 col-sm-12">
                             <h3>A well-Trained <span>quality team</span></h3>
                             <p>Our Quality Control System is the backbone of our laboratory operations and accurate reliable healthcare services.</p>
                         </div>
-                        <div className="col-lg-7 col-md-7 col-sm-12">
+                        <div className="col-lg-7 col-md-12 col-sm-12">
                             <div className="grid-box">
                                 <div className="box">
                                     <div className="icon">
@@ -222,8 +230,6 @@ function page() {
                     </div>
                 </div>
             </div>
-
-
         </>
     )
 }

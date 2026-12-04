@@ -287,6 +287,7 @@
   .test-search-mob .search-text{ position:relative; color:var(--up-black); flex-shrink:0; padding-left:10px; }
   .search-text:before{ content:"tests"; color:var(--up-theme); border-radius:inherit; width:0; height:100%; font-weight:600; animation:6s infinite slide-text; position: absolute; top:0; left:calc(4px + 100%); overflow:hidden; }
   .test-search-mob .mic-mob{ font-size:17px; color:var(--up-theme); border:0; background:none; padding:0; }
+  .test-search-mob .mic-mob i{ color:var(--up-theme); }
   /* =================== */
 
 
