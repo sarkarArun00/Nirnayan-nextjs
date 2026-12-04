@@ -1,8 +1,9 @@
 "use client";
-import React from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import Blog from '@/components/home/Blog';
 import Slider from 'react-slick';
+import useResponsiveSlider from '@/hooks/useResponsiveSlider';
 import './page.css';
 
 const sliderData = [
@@ -14,31 +15,16 @@ const sliderData = [
 ];
 
 function page() {
+    const [showMoreText, setShowMoreText] = useState(false);
+    const { slidesToShow } = useResponsiveSlider({ desktop: 3, mediumLaptop: 3, smallLaptop: 2, tablet: 2, smallTablet:1, mobile: 1, });
     const settings = {
         dots: true,
         arrows: false,
-        infinite: true,
-        speed: 500,
-        slidesToShow: 3,
-        slidesToScroll: 1,
+        infinite: sliderData.length > slidesToShow,
         autoplay: true,
-        autoplaySpeed: 3000,
-        pauseOnHover: true,
-        responsive: [
-            {
-                breakpoint: 992,
-                settings: {
-                    slidesToShow: 2,
-                },
-            },
-            {
-                breakpoint: 768,
-                settings: {
-                    slidesToShow: 1,
-                    arrows: false,
-                },
-            },
-        ],
+        speed: 500,
+        slidesToShow,
+        slidesToScroll: 1,
     };
 
     return (
@@ -67,7 +53,14 @@ function page() {
                         <img src="/assets/images/depertments.jpg" alt="" />
                         <div className="text-block">
                             <h1><span>Find the Right Lab Test </span>for Your Health</h1>
-                            <p>Explore our comprehensive range of laboratory tests, from routine health checkups to specialized diagnostic investigations, with accurate results and reliable care.</p>
+                            <p className={showMoreText ? "expanded" : ""}>Explore our comprehensive range of laboratory tests, from routine health checkups to specialized diagnostic investigations, with accurate results and reliable care.</p>
+                            <button
+                                type="button"
+                                className="read-more-btn"
+                                onClick={() => setShowMoreText(!showMoreText)}
+                            >
+                                {showMoreText ? "See Less" : "See More"}
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -75,7 +68,7 @@ function page() {
 
             <div className="dep-slider">
                 <div className="container">
-                    <Slider {...settings} className='is_slick_dot'>
+                    <Slider {...settings} className='is_slick_dot' key={`${slidesToShow}`}>
                         {sliderData.map((item) => (
                             <div key={item.id} className="slide-item cmn_padding">
                                 <div className="slide-card">
@@ -154,7 +147,7 @@ function page() {
             <div className="dep-enq-wrap">
                 <div className="container">
                     <div className="row">
-                        <div className="col-lg-5 col-md-5 col-sm-12">
+                        <div className="col-lg-5 col-md-12 col-sm-12">
                             <div className="text-block">
                                 <h2>Quick Booking & Doctor <br />Prescription Upload</h2>
                                 <p>Contact us for routine tests to specialized blood tests and make your tomorrow healthy</p>
@@ -195,7 +188,7 @@ function page() {
                                 </div>
                             </div>
                         </div>
-                        <div className="col-lg-7 col-md-7 col-sm-12">
+                        <div className="col-lg-7 col-md-12 col-sm-12">
                             <div className="form-wrap">
                                 <div className="form-in">
                                     <h3>Booking Enquiry</h3>

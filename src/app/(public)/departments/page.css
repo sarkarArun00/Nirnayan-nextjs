@@ -25,3 +25,45 @@
 .dep-enq-wrap .form-wrap .form-in p{ color:var(--up-gray); }
 .dep-enq-wrap .form-wrap .inp-box{ margin-bottom:15px; }
 /* Form block End */
+
+@media screen and (max-width:1600px){
+    .quality-asse .box {
+        padding: 30px 15px;
+    }
+    .quality-asse .grid_box {
+        grid-row-gap: 15px;
+        grid-column-gap: 15px;
+    }
+
+}
+
+@media screen and (max-width:1365px){
+    .quality-asse .grid_box {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+}
+
+@media screen and (max-width:1199px){
+    .quality-asse .grid_box {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media screen and (max-width:991px){
+    .quality-asse .grid_box {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .dep-enq-wrap .form-wrap .form-in {
+        padding: 30px 20px;
+    }
+    .dep-enq-wrap .form-wrap {
+        margin-top: 30px;
+    }
+}
+
+@media screen and (max-width:767px){
+    .quality-asse .grid_box {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}
