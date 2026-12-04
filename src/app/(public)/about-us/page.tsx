@@ -1,8 +1,12 @@
-import React from 'react';
+"use client";
+
+import { useState } from 'react';
 import Link from 'next/link';
 import './about.css';
 
 function page() {
+  const [showMoreText, setShowMoreText] = useState(false);
+
   return (
     <>
       <div className="breadcrumb-wrap">
@@ -26,7 +30,14 @@ function page() {
             <img src="/assets/images/about-banner.jpg" alt="" />
             <div className="text-block">
               <h1><span>About</span> Nirnayan</h1>
-              <p>Welcome to our association, a hub for a dynamic community committed to enhancing health and wellness. Our platform bridges healthcare professionals, patients, and health enthusiasts, united in the mission to elevate pathology standards</p>
+              <p className={showMoreText ? "expanded" : ""}>Welcome to our association, a hub for a dynamic community committed to enhancing health and wellness. Our platform bridges healthcare professionals, patients, and health enthusiasts, united in the mission to elevate pathology standards</p>
+              <button
+                type="button"
+                className="read-more-btn"
+                onClick={() => setShowMoreText(!showMoreText)}
+              >
+                {showMoreText ? "See Less" : "See More"}
+              </button>
             </div>
           </div>
         </div>
@@ -34,13 +45,13 @@ function page() {
 
       <div className="our-journey-about">
         <div className="container">
-          <div className="row g-0 g-md-5 align-items-center">
-            <div className="col-lg-6 col-md-6 col-sm-12">
+          <div className="row g-xl-5 align-items-start align-items-xl-center">
+            <div className="col-lg-6 col-md-12 col-sm-12">
               <div className="img-block">
                 <img src="/assets/images/about-img.jpg" alt="" />
               </div>
             </div>
-            <div className="col-lg-6 col-md-6 col-sm-12">
+            <div className="col-lg-6 col-md-12 col-sm-12">
               <div className="text-block">
                 <h2>About Nirnayan</h2>
                 <p>Accurate diagnoses are made here swiftly, providing timely interventions and treatments, Nirnayan presents its footsteps into the world of pathology with 200 sq. ft. to now 15000 Sq. ft. premises in Kolkata headquarters. Nirnayan, the leading pathology lab in Kolkata deals with 35000+ tests per day with our huge setup of different well-equipped departments. In 2020, Nirnayan gathered an impressive reputation by achieving its first Best Startup Award 2020 recognition. It was just the start of its success story. Now Nirnayan in 2024 has achieved so many prestigious awards for Best Pathology Lab in India with its excellent pathology services.</p>
@@ -57,13 +68,13 @@ function page() {
 
       <div className="our-journey-about">
         <div className="container">
-          <div className="row g-0 g-md-5">
-            <div className="col-lg-6 col-md-6 col-sm-12">
+          <div className="row g-xl-5">
+            <div className="col-lg-6 col-md-12 col-sm-12">
               <div className="img-block">
                 <img src="/assets/images/about-img1.jpg" alt="" />
               </div>
             </div>
-            <div className="col-lg-6 col-md-6 col-sm-12">
+            <div className="col-lg-6 col-md-12 col-sm-12">
               <div className="text-block">
                 <h4>Who We Are</h4>
                 <h2>About Nirnayan</h2>

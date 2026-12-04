@@ -15,7 +15,35 @@
 .our-journey-about .box h3{ color:var(--up-black); font-weight:600; margin-bottom:15px; }
 .our-journey-about .box p{ color:var(--up-gray); font-weight:400; margin-bottom:0; }
 
+@media screen and (max-width:1199px){
+    .our-journey-about .grid-box {
+        grid-column-gap: 20px;
+        margin-top:30px;
+        display: grid;
+    }
+    .our-journey-about .grid-box:before {
+        display:none;
+    }
+    .our-journey-about .grid-box:after {
+        display:none;
+    }
+}
 
+@media screen and (max-width:991px){
+    .our-journey-about .text-block{ margin-top:30px; text-align:center; }
+}
 
-
-
+@media screen and (max-width:767px){
+    .our-journey-about .grid-box {
+        grid-template-columns: repeat(1, 1fr);
+    }
+    .our-journey-about .box {
+        text-align: center;
+        border: 1px solid var(--up-gray2);
+        border-radius: 15px;
+        padding: 20px 15px;
+    }
+    .our-journey-about .box .icon {
+        margin: 0 auto 15px;
+    }
+}

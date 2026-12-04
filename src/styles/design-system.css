@@ -528,7 +528,7 @@ ol.breadcrumb li.active{ color:var(--up-black); }
     max-width:500px;
     padding-left: 25px;
   }
-  .in-banner .text-block h1{ font-size:40px; }
+  .in-banner .text-block h1{ font-size:40px; margin-bottom:15px; }
   .in-banner .text-block h1 span{ font-size:26px; }
 }
 
@@ -578,6 +578,9 @@ ol.breadcrumb li.active{ color:var(--up-black); }
 }
 
 @media screen and (max-width:767px){
+  :root{
+	--cmngap-btm:55px;
+}
   .is_footer.accordion-box .accordion-item .accordion-body {
     padding: 20px 20px;
   }
