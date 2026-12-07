@@ -1652,7 +1652,7 @@ export default function Header() {
               {/* SIGNUP FORM */}
 
               <div className="col-lg-6 col-sm-12">
-                <div className="text">
+                <div className="text mt-4 mt-lg-0">
                   <h3>Sign Up</h3>
 
                   <div className="row">
@@ -1714,7 +1714,7 @@ export default function Header() {
                         <div className="position-relative">
                           <input
                             type="tel"
-                            placeholder="Enter your 10 digit mobile number"
+                            placeholder="Enter 10-digit mobile number"
                             className="form-control"
                             maxLength={10}
                             value={signUpMobile}
@@ -1921,7 +1921,7 @@ export default function Header() {
               {/* RIGHT LOGIN */}
 
               <div className="col-lg-6 col-sm-12">
-                <div className="text">
+                <div className="text mt-4 mt-lg-0">
                   <h3>
                     Sign in to your account
                     {loginOtp && (
@@ -1945,7 +1945,7 @@ export default function Header() {
 
                         <input
                           type="tel"
-                          placeholder="Enter your 10 digit mobile number"
+                          placeholder="Enter 10-digit mobile number"
                           className="form-control"
                           value={mobileNumber}
                           maxLength={10}
