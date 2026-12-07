@@ -1166,7 +1166,26 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
   // Fixbar ts end
-  // 
+
+  // for profile page call sign in up modal
+  useEffect(() => {
+    const handleAuthModal = (event: Event) => {
+      const { detail } = event as CustomEvent<"login" | "signup">;
+      if (detail === "login") {
+        setIsSignIn(false);
+        setIsOpen(true);
+      } else if (detail === "signup") {
+        setIsOpen(false);
+        setIsSignIn(true);
+      }
+    };
+    window.addEventListener("authModal", handleAuthModal);
+    return () => {
+      window.removeEventListener("authModal", handleAuthModal);
+    };
+  }, []);
+  // for profile page call sign in up modal
+
   const NavIcon = ({ active, activeIcon, inactiveIcon, alt }: any) => (
     <Image src={active ? activeIcon : inactiveIcon} alt={alt} width={24} height={24} />
   );
