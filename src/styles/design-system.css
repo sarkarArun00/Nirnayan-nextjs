@@ -694,6 +694,12 @@ ol.breadcrumb li.active{ color:var(--up-black); }
     margin: 0;
     padding: 0 0 15px;
   }
+  .is-logged .digit-group {
+    grid-column-gap: 4px;
+  }
+  .is-logged .digit-group input {
+    padding: 0;
+  }
 
 }
 
