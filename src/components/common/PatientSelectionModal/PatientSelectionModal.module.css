@@ -4,7 +4,7 @@
 .header h4{ font-weight:600; color:var(--up-black); margin-bottom:10px; }
 .header p{ font-weight:400; color:var(--up-gray); margin-bottom:0; }
 
-.typeGrid{ display:grid; grid-template-columns:repeat(2, 1fr); gap:12px; }
+.typeGrid{ display:grid; grid-template-columns:repeat(2, 1fr); gap:8px 12px; }
 .typeCard{ min-height:110px; border:1px solid #D9F3E5; border-radius:15px; background:#FBFFFD; padding:20px; display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; transition:0.2s ease; }
 .typeCard:hover, .typeCard.active{ border-color:var(--up-theme); background:#FBFFFD; }
 .typeCard img{ margin-bottom:12px; }
@@ -107,7 +107,7 @@
 .patientSection{ padding-top:25px; overflow:hidden; }
 .patientSection h4{ font-weight:600; color:var(--up-black); }
 .formGroup{ margin-bottom:15px; }
-.genderRow{ display:flex; gap:0 12px; }
+.genderRow{ display:flex; flex-wrap:wrap; gap:8px 10px; }
 .genderRow button{ height:43px; font-size:15px; line-height:1.2; font-weight:500; color:var(--up-black); display:flex; align-items:center; justify-content:center; gap:0 8px; border:1px solid var(--up-gray2); background:none; border-radius:35px; padding:0 15px; }
 .genderRow button.genderActive{ background:var(--up-black); color:var(--up-white); border-color:var(--up-black); }
 

@@ -35,13 +35,13 @@
 .pt-card .card-item{ display:flex; align-items:center; border:1px solid var(--up-gray3); border-radius:15px; margin-bottom:10px; padding:14px; }
 .pt-card .card-item .lt-side{ display:flex; align-items:center; flex:1; }
 .pt-card .card-item .lt-side .icon{ width:30px; height:30px; background:var(--up-gray3); border-radius:7px; display:flex; align-items:center; justify-content:center; }
-.pt-card .card-item .lt-side h6{ flex:1; color:var(--up-black); font-weight:600; margin-bottom:0; padding-left:10px; }
+.pt-card .card-item .lt-side h6{ flex:1; color:var(--up-black); font-weight:600; margin-bottom:0; padding:0 10px; }
 .pt-card .card-item .rt-side{ display:flex; align-items:center; flex-wrap:wrap; gap:0 10px; }
 .pt-card .card-item .rt-side h6{ color:var(--up-black); font-weight:600; margin-bottom:0; }
 .pt-card .card-item .rt-side h6 del{ color:var(--up-gray); font-weight:400; padding-left:10px; }
 .pt-card .card-item .rt-side .remove{ position:relative; width:25px; height:25px; background:none; border:2px solid var(--is-red); border-radius:50%; font-size:13px; color:var(--is-red); display:flex; align-items:center; justify-content:center; background:rgba(255,29,29,0.2); padding:0; margin-left:10px; }
 .pt-card .card-item .rt-side .remove:after{ position:absolute; content:""; width:1px; height:100%; left:-11px; background-image:linear-gradient(to top, transparent, #D2D2D2, transparent); }
-.pt-card .add-btn{ font-size:15px; line-height:1.2; font-weight:500; color:var(--up-theme); border:0; text-transform:capitalize; text-align:center; transition:all 0.4s; background:none; padding:15px 0 0; }
+.pt-card .add-btn{ font-size:15px; line-height:1.2; font-weight:500; color:var(--up-theme); border:0; text-transform:capitalize; text-align:center; transition:all 0.4s; background:none; display:inline-block; padding:15px 0 0; }
 .pt-card .add-btn:hover{ color:var(--up-black); }
 /*==== Cart Item Css End ====*/
 
@@ -143,3 +143,86 @@ summary::marker{ content: ""; }
 .empty-cart p{ color:var(--up-gray); }
 .empty-cart p span{ display:block; }
 /* ==== Empty State Design ==== */
+
+@media screen and (max-width:1600px){
+    .booking-wrap .slot-list {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+    }
+    .booking-wrap .slot-list button {
+        font-size: 14px;
+        font-weight: 500;
+    }
+}
+
+@media screen and (max-width:991px){
+    .pt-card {
+        padding: 20px;
+    }
+    .booking-wrap {
+        padding: 20px;
+    }
+    .booking-wrap .date-list {
+        gap: 8px;
+    }
+    .booking-wrap .slot-list {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+}
+
+@media screen and (max-width:767px){
+    .cart-head {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .pt-card .pt-head {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .pt-card .card-item {
+        flex-direction: column;
+    }
+    .pt-card .card-item .lt-side {
+        width: 100%;
+    }
+    .pt-card .card-item .lt-side h6 {
+        font-weight:500;
+        padding: 0 0 0 10px;
+    }
+    .pt-card .card-item .rt-side {
+        width: 100%;
+        justify-content: space-between;
+        margin-top: 5px;
+    }
+    .pt-card .card-item .rt-side .remove::after {
+        display:none;
+    }
+    .booking-wrap .booking-head {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .booking-wrap .date-list {
+        gap: 8px;
+        grid-template-columns: repeat(4, 1fr);
+    }
+    .booking-wrap .date-list button {
+        padding: 12px 5px;
+        font-size: 14px;
+    }
+    .booking-wrap .date-list button strong {
+        font-size: 25px;
+        display: block;
+        line-height: 1;
+    }
+    .booking-wrap .slot-list {
+        grid-template-columns: repeat(1, 1fr);
+        gap: 8px;
+    }
+    .booking-wrap .slot-list button {
+        padding: 12px 5px;
+    }
+    .add-grid {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}

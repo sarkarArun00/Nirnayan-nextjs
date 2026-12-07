@@ -596,7 +596,7 @@ const [isPatientOnlyMode, setIsPatientOnlyMode] = useState(false);
             </button>
 
             {/* Header */}
-            <div className={styles.header}>
+            <div className="header">
               <h4>{editingPatient ? "Edit Patient" : "Add Patient"}</h4>
 
               <p>

@@ -759,7 +759,7 @@ export default function CartPage() {
         ) : (
           <div className="row">
             {/* LEFT SIDE */}
-            <div className="col-lg-8 col-md-12 col-sm-12">
+            <div className="col-xl-8 col-lg-12 col-md-12 col-sm-12">
               <div className="cart-head">
                 <div className="left">
                   <i className="fa-solid fa-cart-shopping"></i>
@@ -1274,7 +1274,7 @@ export default function CartPage() {
             </div>
 
             {/* RIGHT SIDE */}
-            <div className="col-lg-4 col-md-12 col-sm-12">
+            <div className="col-xl-4 col-lg-12 col-md-12 col-sm-12">
               <div className="coupon">
                 <div className="inn">
                   <div className="coupon-head">
@@ -1359,7 +1359,7 @@ export default function CartPage() {
                 </div>
               </div>
 
-              <div className="coupon">
+              <div className="coupon mb-0">
                 <div className="inn">
                   <div className="coupon-head">
                     <div className="icon">
