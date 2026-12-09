@@ -1,0 +1,29 @@
+.breadcrumb-wrap{ padding-top:var(--istop-gap); }
+
+.lets-talk{ padding:var(--cmngap-btm) 0; }
+.lets-talk h2{ color:var(--up-black); font-weight:600; }
+.lets-talk p{ color:var(--up-gray); font-weight:400; }
+.lets-talk a.mail-txt{ font-size:24px; line-height:1.2; color:var(--up-black); font-weight:500; display:inline-block; border:1px solid var(--up-black); border-radius:35px; padding:15px 55px 15px 24px; margin-bottom:40px; }
+.lets-talk label{ color:var(--up-gray); }
+.lets-talk ul.ph-pnl{ display:flex; flex-wrap:wrap; gap:8px 20px; margin-bottom:40px; }
+.lets-talk ul.ph-pnl li{ font-size:20px; font-weight:600; }
+.lets-talk ul.ph-pnl li a{ color:var(--up-black); transition:all 0.4s; }
+.lets-talk ul.ph-pnl li a:hover{ color:var(--up-theme); }
+
+.lets-talk ul.social-pnl{ display:flex; flex-wrap:wrap; gap:8px 25px; }
+.lets-talk ul.social-pnl li{ font-size:30px; }
+.lets-talk ul.social-pnl li a{ color:var(--up-black); transition:all 0.4s; }
+.lets-talk ul.social-pnl li a:hover{ color:var(--up-theme); }
+
+
+
+.contact-form{ border-left:1px solid var(--up-gray2); padding-left:35px; }
+.contact-form form{ box-shadow:0px 0px 4px 0px rgba(0,0,0,0.25); border-radius:15px; border-left:1px solid var(--up-gray2); padding:30px; }
+.contact-form h4{ color:var(--up-black); font-weight:600; }
+.contact-form .form-group{ margin-bottom:20px; }
+
+.presence-card{ min-height:140px; box-shadow:0px 0px 4px 0px rgba(0,0,0,0.25); border-radius:15px; padding:20px 15px; margin:4px 0; }
+.presence-card h6{ font-weight:600; color:var(--up-black); margin-bottom:13px; }
+.presence-card p{ font-weight:400; color:var(--up-gray); margin-bottom:0; }
+
+
