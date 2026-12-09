@@ -135,7 +135,7 @@ function page() {
                                 </div>
                             </div>
                             <div className="col-lg-6 col-md-12 col-sm-12">
-                                <div className="contact-form">
+                                <div className="contact-form mt-3 ">
                                     <h4>Stay Connected With Us</h4>
                                     <form action="#" method="post">
                                         <div className="row">

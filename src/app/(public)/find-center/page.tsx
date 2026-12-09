@@ -10,6 +10,7 @@ interface NewPatient {
 }
 
 function page() {
+    const [showMoreText, setShowMoreText] = useState(false);
     const [files, setFiles] = useState<File[]>([]);
     const [newPatient, setNewPatient] = useState({
         gender: "",
@@ -62,7 +63,14 @@ function page() {
                         <img src="/assets/images/find-banner.jpg" alt="" />
                         <div className="text-block">
                             <h1><span>Discover Trusted Diagnostic </span>Centers Near You.</h1>
-                            <p>Explore our network of trusted diagnostic centers near you. Find convenient locations for quality lab tests, health checkups, and reliable diagnostic services, all in one place.</p>
+                            <p className={showMoreText ? "expanded" : ""}>Explore our network of trusted diagnostic centers near you. Find convenient locations for quality lab tests, health checkups, and reliable diagnostic services, all in one place.</p>
+                            <button
+                                type="button"
+                                className="read-more-btn"
+                                onClick={() => setShowMoreText(!showMoreText)}
+                            >
+                                {showMoreText ? "See Less" : "See More"}
+                            </button>
                         </div>
                     </div>
                 </div>

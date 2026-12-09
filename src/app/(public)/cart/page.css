@@ -190,10 +190,12 @@ summary::marker{ content: ""; }
         font-weight:500;
         padding: 0 0 0 10px;
     }
-    .pt-card .card-item .rt-side {
-        width: 100%;
+     .pt-card .card-item .rt-side {
         justify-content: space-between;
-        margin-top: 5px;
+        width: 100%;
+        margin-top: 10px;
+        border-top: 1px solid var(--up-gray3);
+        padding-top: 5px;
     }
     .pt-card .card-item .rt-side .remove::after {
         display:none;
@@ -204,7 +206,7 @@ summary::marker{ content: ""; }
     }
     .booking-wrap .date-list {
         gap: 8px;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(2, 1fr);
     }
     .booking-wrap .date-list button {
         padding: 12px 5px;

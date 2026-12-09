@@ -131,3 +131,95 @@ body.active .sticky-bar{ opacity:1; visibility:visible; pointer-events:auto; tra
 .inv-card .inv-bottom .inv-details .inv-tags{ display:flex; flex-wrap:wrap; gap:6px 10px; }
 .inv-card .inv-bottom .inv-details .inv-tags span{ font-size:13px; line-height:1; color:var(--up-black); font-weight:400; border:1px solid var(--up-black); background:var(--up-white); border-radius:35px; display:inline-block; padding:10px 12px; }
 /* ==== My Reports End ==== */
+
+@media screen and (max-width:1600px){
+    .profile-card {
+        padding: 30px 30px;
+    }
+    .profile-card img.hand-img {
+        max-width: 200px;
+    }
+
+
+
+}
+
+@media screen and (max-width:1199px){
+    .patient-list {
+        grid-template-columns: repeat(2,1fr);
+    }
+    .inv-card .inv-top {
+        flex-direction: column;
+    }
+    .inv-card .inv-top .inv-user {
+        width: 100%;
+    }
+    .inv-card .inv-top .inv-date {
+        padding:7px 0 0 58px;
+        width: 100%;
+    }
+
+
+
+}
+
+@media screen and (max-width:991px){
+    .sticky-bar{ display:none; }
+    .profile-card {
+        padding: 20px;
+    }
+    .profile-card img.hand-img {
+        display: none;
+    }
+    .profile-card .text-block {
+        padding-left: 15px;
+    }
+    .profile-card .text-block h2 {
+        flex-wrap: wrap;
+        gap: 7px;
+    }
+    .profile-card .questaions {
+        padding: 20px 20px;
+    }
+    .is-profile .info-box {
+        padding: 20px;
+    }
+    .inf-box-footer {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .inf-box-footer .btn-block {
+        width: 100%;
+        justify-content: end;
+    }
+    .inv-grid {
+        grid-template-columns: repeat(1,1fr);
+    }
+    .inv-tabs {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+
+
+
+}
+
+@media screen and (max-width:767px){
+    .profile-card .questaions {
+        margin-top: 15px;
+    }
+    .subscription-checkbox {
+        flex-shrink: 0;
+    }
+    .patient-list {
+        display: grid;
+    }
+    .is-profile .info-box .title {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .is-profile .info-box .title .left {
+        width: 100%;
+    }
+}
