@@ -192,6 +192,17 @@ span.is-lbl-text{ color:var(--up-gray) !important; }
 .gender-row label input{ display:none; }
 /* ==== Add new patienent Modal Css End ==== */
 
+.ptlist-grid{ display:grid; grid-template-columns:repeat(3, 1fr); grid-row-gap:10px; grid-column-gap:10px; }
+.ptlist-grid .ptn-box{ border-radius:10px; border:1px solid var(--up-gray2); box-sizing:border-box; cursor:pointer; }
+.ptlist-grid .ptn-box.active{ background:linear-gradient(90deg,#00A651 0%,#FAC801 100%); border:1px solid transparent; }
+.ptlist-grid .ptn-box .ptn-inn{ display:flex; align-items:center; background:var(--up-white); border-radius:10px; padding:14px 10px; box-sizing:border-box; }
+.ptlist-grid .ptn-box .icon{ width:45px; height:45px; display:flex; align-items:center; justify-content:center; background:#FFF6D3; border-radius:50%; }
+.ptlist-grid .ptn-box .icon h3{ color:#A18000; font-weight:600; margin-bottom:0; }
+.ptlist-grid .ptn-box .text{ width:calc(100% - 45px); padding-left:10px; }
+.ptlist-grid .ptn-box .text h6{ font-weight:600; color:var(--up-black); margin-bottom:5px; }
+.ptlist-grid .ptn-box .text p{ color:var(--up-gray); margin-bottom:0; }
+.ptlist-grid .ptn-box .text p i{ padding-right:5px; }
+
 @media screen and (max-width:1366px){
     .pres-tabs button{ font-size:15px; }
     .patient-filter button {
@@ -334,6 +345,9 @@ span.is-lbl-text{ color:var(--up-gray) !important; }
     }
     .message-content p {
         font-size: 14px;
+    }
+    .ptlist-grid {
+        grid-template-columns: repeat(1, 1fr);
     }
 
 }

@@ -221,9 +221,50 @@ const Page = () => {
                                         Add Patients <img src="/assets/images/pres-icon2.svg" alt="" />
                                     </button>
                                 </div>
-                                <div className="no-patient">
-                                    <p>No patients yet. <span>Add Family Member</span></p>
+                                <div className="ptlist-grid">
+                                    <div className="ptn-box active">
+                                        <div className="ptn-inn">
+                                            <div className="icon">
+                                                <h3>A</h3>
+                                            </div>
+                                            <div className="text">
+                                                <h6>Nirmalya Bose</h6>
+                                                <p>
+                                                    <i className="fa-solid fa-mars" aria-hidden="true"></i>Male · 5 Years
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="ptn-box">
+                                        <div className="ptn-inn">
+                                            <div className="icon">
+                                                <h3>A</h3>
+                                            </div>
+                                            <div className="text">
+                                                <h6>Rathin Gorai</h6>
+                                                <p>
+                                                    <i className="fa-solid fa-mars" aria-hidden="true"></i>Male · 5 Years
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="ptn-box">
+                                        <div className="ptn-inn">
+                                            <div className="icon">
+                                                <h3>A</h3>
+                                            </div>
+                                            <div className="text">
+                                                <h6>Ambar Ghosh</h6>
+                                                <p>
+                                                    <i className="fa-solid fa-mars" aria-hidden="true"></i>Male · 5 Years
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
+                                {/* <div className="no-patient">
+                                    <p>No patients yet. <span>Add Family Member</span></p>
+                                </div> */}
                             </div>
 
                             <div className="box">
