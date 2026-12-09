@@ -214,6 +214,7 @@ body.active .sticky-bar{ opacity:1; visibility:visible; pointer-events:auto; tra
     }
     .patient-list {
         display: grid;
+        grid-template-columns: repeat(1, 1fr);
     }
     .is-profile .info-box .title {
         flex-direction: column;

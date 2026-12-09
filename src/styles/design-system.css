@@ -584,6 +584,9 @@ ol.breadcrumb li.active{ color:var(--up-black); }
 
   h2{ font-size:30px; }
   .arrow-btn{ width:40px; height:40px; }
+  .cmn-backdrop {
+    padding:0 15px;
+  }
 }
 
 @media screen and (max-width:767px){
@@ -639,6 +642,7 @@ ol.breadcrumb li.active{ color:var(--up-black); }
 
   h2{ font-size:24px; }
   h3{ font-size:22px; }
+  h4{ font-size:18px; }
   ul,li{ font-size:13px; }
   textarea,select,.form-control,.form-select,input{ font-size:14px; }
   .container{ width:100%; max-width:100%; }
@@ -665,9 +669,6 @@ ol.breadcrumb li.active{ color:var(--up-black); }
   .arrow-btn {
     width: 38px;
     height: 38px;
-  }
-  .cmn-backdrop {
-    padding:0 15px;
   }
   .cmn-backdrop .inn{ padding:20px; }
   .cmn-backdrop .closeBtn {

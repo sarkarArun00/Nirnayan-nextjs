@@ -65,6 +65,7 @@ const filters = [
 ];
 
 const Page = () => {
+    const [showMoreText, setShowMoreText] = useState(false);
     const [showAddPatient, setShowAddPatient] = useState(false);
     const [activeTab, setActiveTab] = useState("upload");
     const [files, setFiles] = useState<File[]>([]);
@@ -178,7 +179,10 @@ const Page = () => {
                         <img src="/assets/images/presbanner.jpg" alt="" />
                         <div className="text-block">
                             <h1><span>Upload Prescription to </span>Book Lab Tests</h1>
-                            <p>Upload your doctor’s prescription to book the recommended tests</p>
+                            <p className={showMoreText ? "expanded" : ""}>Upload your doctor’s prescription to book the recommended tests</p>
+                            <button type="button" className="read-more-btn" onClick={() => setShowMoreText(!showMoreText)}>
+                                {showMoreText ? "See Less" : "See More"}
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -203,7 +207,7 @@ const Page = () => {
                 {/*==== My Prescription Tab ====*/}
                 {activeTab === "upload" ? (
                     <div className="row">
-                        <div className="col-lg-6">
+                        <div className="col-xl-6 col-lg-12 col-md-12 col-sm-12">
                             <div className="box">
                                 <div className="top-head">
                                     <div className="left">
@@ -272,7 +276,7 @@ const Page = () => {
                             </div>
                         </div>
 
-                        <div className="col-lg-6">
+                        <div className="col-xl-6 col-lg-12 col-md-12 col-sm-12">
                             <div className="upload-box">
                                 <div className="top-head">
                                     <div className="left">
@@ -438,7 +442,7 @@ const Page = () => {
                             <div className="row g-3">
 
                                 {filteredPatients.map((patient) => (
-                                    <div className="col-12 col-md-6 col-lg-4" key={patient.id}>
+                                    <div className="col-12 col-md-12 col-lg-4" key={patient.id}>
 
                                         <div className="patient-card">
                                             <div className="patient-card-top">
@@ -693,7 +697,7 @@ const Page = () => {
                                                 <textarea
                                                     value={message}
                                                     onChange={(e) => setMessage(e.target.value)}
-                                                    placeholder="Message the lab team (e.g. 'Can we skip the Vitamin D test?')"
+                                                    placeholder="Write your message"
                                                     className="form-control"
                                                 />
                                                 <div className="text-end mt-3">

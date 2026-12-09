@@ -3,7 +3,8 @@
 .lets-talk{ padding:var(--cmngap-btm) 0; }
 .lets-talk h2{ color:var(--up-black); font-weight:600; }
 .lets-talk p{ color:var(--up-gray); font-weight:400; }
-.lets-talk a.mail-txt{ font-size:24px; line-height:1.2; color:var(--up-black); font-weight:500; display:inline-block; border:1px solid var(--up-black); border-radius:35px; padding:15px 55px 15px 24px; margin-bottom:40px; background:url(/assets/images/right-arrow.svg); }
+.lets-talk a.mail-txt{ font-size:24px; line-height:1.2; color:var(--up-black); font-weight:500; display:inline-block; border:1px solid var(--up-black); border-radius:35px; padding:15px 55px 15px 24px; margin-bottom:40px; background:url(/assets/images/right-arrow1.svg) no-repeat; background-position:90% center; transition:all 0.6s; }
+.lets-talk a.mail-txt:hover{ background-position:95% center; }
 .lets-talk label{ color:var(--up-gray); }
 .lets-talk ul.ph-pnl{ display:flex; flex-wrap:wrap; gap:8px 20px; margin-bottom:40px; }
 .lets-talk ul.ph-pnl li{ font-size:20px; font-weight:600; }

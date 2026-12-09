@@ -140,9 +140,9 @@
 
 @media screen and (max-width:767px){
   .up-footer .newsletter .inn .mail-wrap{ border-radius:15px; border:none; box-shadow:none; background:none; padding:0; }
-  .up-footer .newsletter .inn .mail-wrap button{ width:38px; height:38px; position:absolute; right:6px; top:6px; margin-top:0; background:linear-gradient(263.03deg, #FFFFFF 4.86%, #FAC801 94.11%); border:0; color:var(--up-black); padding:0; font-size:0; }
+  .up-footer .newsletter .inn .mail-wrap button{ width:38px; height:38px; position:absolute; right:6px; top:6px; margin-top:0; background:linear-gradient(263.03deg, #FAC801 4.86%, #FAC801 94.11%); border:0; color:var(--up-black); padding:0; font-size:0; box-shadow:none; }
   .up-footer .newsletter .inn .mail-wrap button i{ width:auto; height:auto; position:unset; background:none; color:var(--up-black); }
-  .up-footer .newsletter .inn .mail-wrap .custom-controls{ border:0 !important; height:50px !important; padding:0 15px 0 55px; }
+  .up-footer .newsletter .inn .mail-wrap .custom-controls{ border:0 !important; height:50px !important; padding:0 55px 0 55px; }
   .up-footer .newsletter .inn .mail-wrap i{ width:34px; height:34px; top:8px; left:8px; }
   .up-footer .top-block .logo{ justify-content:center; }
   .up-footer .top-block .corporate-info{ text-align:center; }

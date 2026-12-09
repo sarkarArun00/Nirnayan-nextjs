@@ -2,7 +2,7 @@
 span.is-lbl-text{ color:var(--up-gray) !important; }
 
 .pres-tabs{ background:var(--up-gray3); display:inline-flex; padding:6px; border-radius:50px; margin:30px 0 20px; }
-.pres-tabs button{ font-weight:600; color:var(--up-black); display:block; background:none; border:0; padding:15px 25px; border-radius:50px; }
+.pres-tabs button{ font-size:20px; line-height:1.2; font-weight:600; color:var(--up-black); display:block; background:none; border:0; padding:15px 25px; border-radius:50px; }
 .pres-tabs button.active{ color:var(--up-white); background:var(--up-black);  }
 
 .top-head{ display:flex; align-items:center; margin-bottom:20px; }
@@ -29,7 +29,7 @@ span.is-lbl-text{ color:var(--up-gray) !important; }
 .upload-box .upload-area .upload-file-icon{ margin-bottom:15px; }
 .upload-box .upload-area h6{ color:var(--up-black); margin-bottom:15px; }
 .upload-box .upload-area p{ font-size:12px; color:var(--up-gray); margin-bottom:15px; }
-.upload-box .upload-area .upload-features{ display:flex; align-items:center; justify-content:center; gap:5px 10px; margin-bottom:15px; }
+.upload-box .upload-area .upload-features{ display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:5px 10px; margin-bottom:15px; }
 .upload-box .upload-area .upload-features span{ font-size:12px; color:var(--up-black); display:inline-block; }
 .upload-box .upload-area .upload-features span i{ color:var(--up-theme); padding-right:5px; }
 .upload-box .uploaded-file{ display:flex; align-items:center; border:1px solid var(--up-gray3); border-radius:15px; padding:15px; margin-bottom:10px; }
@@ -191,3 +191,151 @@ span.is-lbl-text{ color:var(--up-gray) !important; }
 .gender-row label.active{ background:var(--up-black); color:var(--up-white); border-color:var(--up-black); }
 .gender-row label input{ display:none; }
 /* ==== Add new patienent Modal Css End ==== */
+
+@media screen and (max-width:1366px){
+    .pres-tabs button{ font-size:15px; }
+    .patient-filter button {
+        font-size: 15px;
+    }
+
+}
+
+@media screen and (max-width:1199px){}
+
+@media screen and (max-width:991px){
+    .pt-banner {
+        position: relative;
+        z-index: 1;
+        padding: 15px 20px 20px;
+    }
+    .pt-banner .img-block {
+        position: absolute;
+        z-index: -1;
+        right: 0;
+        bottom: 0;
+        max-width: 300px;
+    }
+    .pt-banner .text-block {
+        flex: 1;
+        max-width: 100%;
+    }
+    .pt-banner .text-block .symptoms-list {
+        gap: 5px;
+    }
+    .sugg-card {
+        margin-top: 20px;
+    }
+
+
+
+
+
+
+
+
+}
+
+@media screen and (max-width:767px){
+    .pt-banner .text-block h2 {
+        flex-wrap: wrap; gap:5px 0;
+    }
+    .patient-card .patient-card-top .patient-info-row .patient-profile .patient-info h4 {
+        font-weight: 500;
+    }
+    .patient-card .patient-card-top .patient-info-row {
+        flex-direction: column; 
+        gap: 15px;
+    }
+    .patient-card .patient-card-top .patient-info-row .patient-profile {
+        width: 100%;
+    }
+    .patient-card .patient-card-footer {
+        flex-direction: column;
+        gap: 5px;
+    }
+    .select-pnls {
+        flex-direction: column;
+    }
+    .select-pnls .left-block {
+        width: 100%;
+    }
+    .select-pnls .select-pnl {
+        width: 100%;
+    }
+    .top-head {
+        flex-direction: column;
+        gap:15px;
+    }
+    .top-head .left {
+        padding-right: 0;
+        width: 100%;
+    }
+    .box .step-bar {
+        grid-template-columns: repeat(1, 1fr);
+    }
+    .upload-box .upload-footer {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .pres-review {
+        background: transparent;
+        border-radius: 0;
+        margin-top: 20px;
+        padding: 0;
+    }
+    .document-list {
+        grid-template-columns:repeat(1, 1fr);
+    }
+    .chat-card {
+        padding: 20px;
+    }
+    .sugg-card .inn-wrap {
+        padding: 20px;
+    }
+    .sugglist .btm-pnl {
+        gap: 10px;
+        flex-direction: column;
+    }
+    .sugglist .bt-box {
+        width: 100%;
+    }
+
+
+    .pt-progress {
+        border-bottom:none;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap:15px;
+    }
+    .pt-progress .progress-step {
+        width: 100%;
+        padding: 10px;
+        border-radius: 15px;
+        border:1px solid var(--up-gray3);
+    }
+     .pt-progress .progress-step.completed{
+        border-color:var(--up-theme);
+    }
+    .pt-progress .progress-step.active{
+        border-color:var(--up-theme); background:rgba(217,243,229,0.5);
+    }
+    .pt-progress .progress-step.active:after {
+        display:none;
+    }
+    .pt-progress .progress-step.active:before {
+        display:none;
+    }
+    .pt-progress .progress-step.completed:after{
+        display:none;
+    }
+    .pt-progress .progress-step.completed:before{ position:absolute; content:"\f00c"; position:absolute; left:8px; top:8px; font-family:Fontawesome; font-size:10px; line-height:1; background:var(--up-theme); color:var(--up-white); width:18px; height:18px; border-radius:50%;  display:flex; align-items:center; justify-content:center; pointer-events:none; }
+    .message-content {
+        padding: 8px 10px;
+    }
+    .message-content p {
+        font-size: 14px;
+    }
+
+}
+
+
