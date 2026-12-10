@@ -592,6 +592,8 @@ ol.breadcrumb li.active{ color:var(--up-black); }
   }
   .organ-tabs-wrapper .select-pnl {
     margin: auto;
+    max-width: 180px;
+    width: 100%;
   }
   .organ-tabs-wrapper .organ-tabs {
     gap: 5px;
