@@ -581,6 +581,38 @@ ol.breadcrumb li.active{ color:var(--up-black); }
   .in-banner .text-block p{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; }
   .in-banner .text-block p.expanded{ display:block; -webkit-line-clamp:unset; overflow:visible; }
   .in-banner .text-block .read-more-btn{ display:inline-block; background:none; border:0; padding:0; margin-top:5px; color:var(--up-theme); font-size:14px; font-weight:600; cursor:pointer; }
+  .organ-tabs-wrapper {
+    flex-direction: column-reverse;
+    gap: 15px;
+    margin-bottom:20px;
+  }
+  .organ-tabs-wrapper .org-left {
+    padding-right: 0;
+    width: 100%;
+  }
+  .organ-tabs-wrapper .select-pnl {
+    margin: auto;
+  }
+  .organ-tabs-wrapper .organ-tabs {
+    gap: 5px;
+  }
+  .pack-card {
+    padding: 10px;
+  }
+  .pack-card .info-section {
+    grid-column-gap:25px;
+  }
+  .pack-card .info-section .info-box .info-text {
+    padding-left: 5px;
+  }
+  .pack-card .info-section .info-box .info-text h6 {
+    font-size: 14px;
+  }
+  .pack-card .price-section {
+    margin: 0 -10px;
+    padding: 10px 10px 5px;
+  }
+
 
   h2{ font-size:30px; }
   .arrow-btn{ width:40px; height:40px; }

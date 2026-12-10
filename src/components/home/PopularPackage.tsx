@@ -31,7 +31,10 @@ function PopularPackage() {
     tablet: 2,
     smallTablet: 1,
     mobile: 1,
-  });
+    padding: {
+        mobile: "0px",
+    },
+});
 
   type PackageItem = {
     id: number;
