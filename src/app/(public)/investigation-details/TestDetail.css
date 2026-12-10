@@ -97,16 +97,17 @@ opacity 0.35s ease, visibility 0s; }
 
 .related-test{ padding-top:var(--cmngap-btm); }
 
-.city-pricing{ border-radius:var(--sec-radius); box-shadow:0px 0px 10px 0px #C8C8C866; padding:20px; margin-top:25px; }
-.city-pricing h3{ font-weight:600; border-bottom:1px solid var(--up-gray2); padding-bottom:20px; }
-.city-pricing .city-box{ display:flex; align-items:center; justify-content:space-between; width:100%; background:var(--up-white); border:1px solid var(--up-gray2); border-radius:15px; padding:16px 20px; margin-bottom:14px; }
-.city-pricing .city-box:last-child{ margin-bottom:0; }
-.city-pricing .city-box-inn{ display:flex; align-items:center; gap: 12px; }
-.city-pricing .city-box h5{ color:var(--up-black); font-weight:400; margin:0; }
-.city-pricing .city-box-inn:nth-child(2) h5{ font-weight:600; }
-.city-pricing .city-box-inn:nth-child(3) h5{ font-weight:500; }
-.city-pricing .city-box-inn button{ display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; padding:0; background:none; border:1px solid var(--up-black); border-radius:50%; cursor:pointer; color:var(--up-black); transition:all 0.4s ease; }
-.city-pricing .city-box-inn button:hover{ background-color:var(--up-theme); border-color:var(--up-theme); color:var(--up-white); }
+.city-pricing{ margin-top:25px; }
+.city-pricing h3{ font-weight:600; }
+.city-price-table{ border:1px solid var(--up-black); border-radius:15px; overflow:hidden; }
+.city-price-table table{ margin-bottom:0; }
+.city-price-table thead{ background:var(--up-theme); }
+.city-price-table thead th{ background:var(--up-theme); font-size:15px; font-weight:500; color:var(--up-white); padding:15px 15px; }
+.city-price-table tbody td{ font-size:15px; font-weight:500; color:var(--up-black); padding:15px 15px; }
+.city-price-table tbody tr:nth-child(even) td{ background:var(--up-gray2); }
+.city-price-table tbody tr:nth-child(odd) td{ background:var(--up-white); }
+.city-price-table tbody td span{ color:var(--up-theme); }
+.city-price-table tbody tr:last-child td{ border-bottom:0; }
 
 .test-tabs{ padding:0; margin:0; }
 .test-tabs .tab-list{ display:flex; gap:0 15px; margin-bottom:25px; }

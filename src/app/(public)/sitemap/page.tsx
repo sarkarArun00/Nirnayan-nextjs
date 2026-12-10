@@ -24,6 +24,7 @@ const menuData = [
             { label: "Department", link: "/departments" },
             { label: "Accreditation", link: "/accreditation", badge: "Certified" },
             { label: "Quality Control", link: "/quality-control" },
+            { label: "Associations", link: "/associations" },
         ],
     },
     {
@@ -35,6 +36,7 @@ const menuData = [
             { label: "Book Appointment", link: "/" },
             { label: "Download Reports", link: "/" },
             { label: "FAQs", link: "/faq" },
+            { label: "Our Media", link: "/our-media" },
         ],
     },
     {
@@ -44,11 +46,23 @@ const menuData = [
         description: "Book tests, find nearby centres, and explore our diagnostic services.",
         content: [
             { label: "Find a Centre", link: "/find-center", badge: "Locator" },
-            { label: "Test Reference", link: "/test-reference" },
+            // { label: "Test Reference", link: "/test-reference" },
             { label: "Test List", link: "/test-list" },
             { label: "Packages List", link: "/our-package", badge: "Popular" },
         ],
     },
+    {
+    id: "legal",
+    label: "Legal",
+    icon: "fa-scale-balanced",
+    description: "Read our policies, terms, and important information about using Nirnayan Healthcare services.",
+    content: [
+        { label: "Terms and Conditions", link: "/terms-condition" },
+        { label: "Privacy Policy", link: "/privacy-policy" },
+        { label: "Disclaimer & Cookie Policy", link: "/disclaimer-cookie" },
+        { label: "Refund and Cancellation", link: "/refund-cancellation" },
+    ],
+},
 ];
 
 export default function page() {

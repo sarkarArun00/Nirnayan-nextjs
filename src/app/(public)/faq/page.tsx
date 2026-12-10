@@ -31,6 +31,7 @@ const faqData = [
 ];
 
 function Page() {
+    const [showMoreText, setShowMoreText] = useState(false);
     const [searchTerm, setSearchTerm] = useState("");
 
     const filteredFaqs = faqData.filter((faq) =>
@@ -62,7 +63,10 @@ function Page() {
                         <img src="/assets/images/faq-banner.jpg" alt="" />
                         <div className="text-block">
                             <h1><span>Solve Your </span>Queries Here</h1>
-                            <p>Nirnayan offers various job opportunities and career advancements for people who value hard work, integrity, and learning</p>
+                            <p className={showMoreText ? "expanded" : ""}>Nirnayan offers various job opportunities and career advancements for people who value hard work, integrity, and learning</p>
+                            <button type="button" className="read-more-btn" onClick={() => setShowMoreText(!showMoreText)}>
+                                {showMoreText ? "See Less" : "See More"}
+                            </button>
                         </div>
                     </div>
                 </div>

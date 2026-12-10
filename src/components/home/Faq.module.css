@@ -1,4 +1,4 @@
-.faq_section{ padding:0; margin:0; }
+.faq_section{ background:url('/assets/images/q-c-bg.png') no-repeat left top, linear-gradient(180deg, #D9F3E5 0%, #FFFFFF 100%); padding:var(--cmngap-btm) 0 0; margin:0; }
 
 .questaions{ position:relative; z-index:1; display:flex; align-items:center; background:#EAF8F1; border-radius:25px; overflow:hidden; padding:35px 45px; margin:0 0 var(--cmngap-btm); }
 .questaions .text_block{ flex:1; padding-right:15px; }

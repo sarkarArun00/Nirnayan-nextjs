@@ -234,16 +234,16 @@ function TestDetail() {
     : 0;
   const aliases = Array.isArray(details.alias_names)
     ? details.alias_names.filter(
-        (name): name is string =>
-          typeof name === "string" && name.trim().length > 0,
-      )
+      (name): name is string =>
+        typeof name === "string" && name.trim().length > 0,
+    )
     : [];
   const sampleNames = (details.sampleTypes ?? [])
     .map((sample) => sample.sampleName)
     .filter(Boolean);
   const genderLabel =
     ({ 1: "Male", 2: "Female", 3: "Male & Female" } as Record<number, string>)[
-      Number(details.gender)
+    Number(details.gender)
     ] || "Not specified";
   const collectionLabel = details.homeCollection
     ? "Home sample collection available"
@@ -624,7 +624,7 @@ function TestDetail() {
                         <p>
                           <strong>Sample quantity:</strong>{" "}
                           {details.sample_quantity &&
-                          details.sample_quantity !== "0"
+                            details.sample_quantity !== "0"
                             ? details.sample_quantity
                             : "Not specified"}
                         </p>
@@ -934,7 +934,28 @@ function TestDetail() {
               </div>
               <div id="city-pricing" className="city-pricing">
                 <h3>{details.test_name} Pricing</h3>
-                <div className="city-box">
+                <div className="table-reponsive text-nowrap">
+                  <div className="city-price-table">
+                    <table className="table">
+                      <thead>
+                        <tr>
+                          <th>City Name</th>
+                          <th>Price (₹)</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr>
+                          <td>
+                            {details.test_name} in <span>{current.locationName}</span>
+                          </td>
+                          <td>{formatPrice(price)}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                {/* <div className="city-box">
                   <div className="city-box-inn">
                     <h5>Price In</h5>
                   </div>
@@ -944,7 +965,7 @@ function TestDetail() {
                   <div className="city-box-inn">
                     <h5>{formatPrice(price)}</h5>
                   </div>
-                </div>
+                </div> */}
               </div>
             </div>
             <div className="col-lg-4">

@@ -188,6 +188,7 @@ export default function Header() {
         { label: "Department", link: "/departments" },
         { label: "Accreditation", link: "/accreditation" },
         { label: "Quality Control", link: "/quality-control" },
+        { label: "Associations", link: "/associations" },
       ],
     },
     {
@@ -197,6 +198,7 @@ export default function Header() {
         { label: "Book Appointment", link: "/" },
         { label: "Download Reports", link: "/" },
         { label: "FAQs", link: "/faq" },
+        { label: "Our Media", link: "/our-media" },
       ],
     },
     {
@@ -204,7 +206,7 @@ export default function Header() {
       label: "Patients",
       content: [
         { label: "Find a Centre", link: "/find-center" },
-        { label: "Test Reference", link: "/test-reference" },
+        // { label: "Test Reference", link: "/test-reference" },
         { label: "Test List", link: "/test-list" },
         { label: "Packages List", link: "/our-package" },
       ],
@@ -2157,7 +2159,7 @@ export default function Header() {
           <Link href="/cart" className={`bottom-nav-item ${pathname.startsWith("/cart") ? "active" : ""}`}>
             <span className="nav-icon">
               <NavIcon active={pathname.startsWith("/cart")} activeIcon="/assets/images/icons/cart1.svg" inactiveIcon="/assets/images/icons/cart.svg" alt="Cart" />
-              <span className="nav-badge">1</span>
+              <span className="nav-badge">{cartCount}</span>
             </span>
             <span className="nav-label">Cart</span>
           </Link>
@@ -2165,7 +2167,7 @@ export default function Header() {
           <Link href="/profile" className={`bottom-nav-item ${pathname.startsWith("/profile") ? "active" : ""}`}>
             <span className="nav-icon">
               <NavIcon active={pathname.startsWith("/profile")} activeIcon="/assets/images/icons/profile1.svg" inactiveIcon="/assets/images/icons/profile.svg" alt="Profile" />
-              <span className="nav-badge red">1</span>
+              {/* <span className="nav-badge red">1</span> */}
             </span>
             <span className="nav-label">Profile</span>
           </Link>

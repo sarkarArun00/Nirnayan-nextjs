@@ -12,17 +12,17 @@ span.is-lbl-text{ color:var(--up-gray) !important; }
 .top-head .left .text-block h4{ color:var(--up-black); font-weight:600; margin-bottom:5px; }
 .top-head .left .text-block p{ color:var(--up-gray); margin-bottom:0; }
 
-.box{ position:relative; overflow:hidden; background:var(--up-white) url("/assets/images/dtl-icon.svg") no-repeat right -15px bottom; border:1px solid var(--up-gray3); box-shadow:0px 4px 10px 0px #C8C8C866; border-radius:15px; padding:25px; margin-bottom:20px; z-index:1; }
-.box:after{ position:absolute; content:""; left:0; top:0; width:105px; height:105px; border-radius:50%; background:rgba(250,200,1,0.4); filter:blur(70px); -webkit-filter: blur(70px); z-index:-1; }
-.box .no-patient{ text-align:center; background:#FBFFFD; border:1px dashed var(--up-theme); border-radius:15px; padding:40px 10px; }
-.box .no-patient p{ color:var(--up-gray); margin-bottom:0; }
-.box .no-patient p span{ color:var(--up-black); font-weight:500; }
-.box .step-bar{ display:grid; grid-template-columns:repeat(3, 1fr); grid-row-gap:20px; grid-column-gap:20px; }
-.box .step-bar .step-box{ text-align:center; counter-increment: step; }
-.box .step-bar .step-box .icon{ position:relative; width:62px; height:62px; background:linear-gradient(180deg, #FAC801 0%, #00A651 100%); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 15px; }
-.box .step-bar .step-box .icon:after{ content:counter(step); position:absolute; top:-7px; right:-3px; width:23px; height:23px; background: linear-gradient(180deg, #00A651 0%, #00401F 100%); color:var(--up-white); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:13px; line-height:23px; font-weight:500; }
-.box .step-bar .step-box h6{ font-weight:600; color:var(--up-black); margin-bottom:8px; }
-.box .step-bar .step-box p{ color:var(--up-gray); margin-bottom:0; }
+.prescription-page .box{ position:relative; overflow:hidden; background:var(--up-white) url("/assets/images/dtl-icon.svg") no-repeat right -15px bottom; border:1px solid var(--up-gray3); box-shadow:0px 4px 10px 0px #C8C8C866; border-radius:15px; padding:25px; margin-bottom:20px; z-index:1; }
+.prescription-page .box:after{ position:absolute; content:""; left:0; top:0; width:105px; height:105px; border-radius:50%; background:rgba(250,200,1,0.4); filter:blur(70px); -webkit-filter: blur(70px); z-index:-1; }
+.prescription-page .box .no-patient{ text-align:center; background:#FBFFFD; border:1px dashed var(--up-theme); border-radius:15px; padding:40px 10px; }
+.prescription-page .box .no-patient p{ color:var(--up-gray); margin-bottom:0; }
+.prescription-page .box .no-patient p span{ color:var(--up-black); font-weight:500; }
+.prescription-page .box .step-bar{ display:grid; grid-template-columns:repeat(3, 1fr); grid-row-gap:20px; grid-column-gap:20px; }
+.prescription-page .box .step-bar .step-box{ text-align:center; counter-increment: step; }
+.prescription-page .box .step-bar .step-box .icon{ position:relative; width:62px; height:62px; background:linear-gradient(180deg, #FAC801 0%, #00A651 100%); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 15px; }
+.prescription-page .box .step-bar .step-box .icon:after{ content:counter(step); position:absolute; top:-7px; right:-3px; width:23px; height:23px; background: linear-gradient(180deg, #00A651 0%, #00401F 100%); color:var(--up-white); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:13px; line-height:23px; font-weight:500; }
+.prescription-page .box .step-bar .step-box h6{ font-weight:600; color:var(--up-black); margin-bottom:8px; }
+.prescription-page .box .step-bar .step-box p{ color:var(--up-gray); margin-bottom:0; }
 
 .upload-box{ background:var(--up-white); border:1px solid var(--up-gray3); box-shadow:0px 4px 10px 0px #C8C8C866; border-radius:15px; padding:25px; }
 .upload-box .upload-area{ text-align:center; background:#FBFFFD; border:1px dashed var(--up-theme); border-radius:15px; padding:20px 10px; margin-bottom:20px; }
@@ -281,7 +281,7 @@ span.is-lbl-text{ color:var(--up-gray) !important; }
         padding-right: 0;
         width: 100%;
     }
-    .box .step-bar {
+    .prescription-page .box .step-bar {
         grid-template-columns: repeat(1, 1fr);
     }
     .upload-box .upload-footer {
