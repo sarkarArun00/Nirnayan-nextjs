@@ -3,7 +3,7 @@
 
 .testimonial{ background: url(/assets/images/packagebg.jpg) no-repeat left top / cover; border-radius:0; padding:var(--cmngap-btm) 0; }
 /* .testimonial h2{ font-weight:600; color:var(--up-white); margin-bottom:45px; } */
-.testimonial .feed_box{ position:relative; z-index:1 ; min-height:360px; display:flex; flex-direction:column; justify-content:space-between; background:var(--up-white); border-radius:25px; overflow:hidden; padding:25px; }
+.testimonial .feed_box{ position:relative; z-index:1 ; min-height:330px; display:flex; flex-direction:column; justify-content:space-between; background:var(--up-white); border-radius:25px; overflow:hidden; padding:25px; }
 .testimonial .feed_box .is_img{ position:absolute; inset:0; z-index:-1; }
 .testimonial .feed_box .is_img img{ width:100%; height:100%; object-fit:cover; }
 .testimonial .feed_box .is_img .play_btn{ position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); width:56px; height:56px; border-radius:50%; cursor:pointer; animation: pulse-animation 2s infinite; }

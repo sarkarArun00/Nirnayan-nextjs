@@ -67,9 +67,11 @@ function Organs() {
     mobile: 1,
     padding: {
       desktop: "25%",
-      tablet: "15%",
-      smallTablet: "50px",
-      mobile: "25px",
+      mediumLaptop: "15%",
+      smallLaptop: "10%",
+      tablet: "8%",
+      smallTablet: "30px",
+      mobile: "30px",
     },
   });
 

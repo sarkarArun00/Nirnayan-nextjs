@@ -25,16 +25,16 @@ interface Organ {
 
 function PopularPackage() {
   const { slidesToShow, centerPadding } = useResponsiveSlider({
-    desktop: 4,
-    mediumLaptop: 3,
+    desktop: 5,
+    mediumLaptop: 4,
     smallLaptop: 2,
     tablet: 2,
     smallTablet: 1,
     mobile: 1,
     padding: {
-        mobile: "0px",
+      mobile: "0px",
     },
-});
+  });
 
   type PackageItem = {
     id: number;
@@ -69,7 +69,7 @@ function PopularPackage() {
     dots: true,
     arrows: false,
     infinite: packageList.length > slidesToShow,
-    autoplay: true,
+    autoplay: false,
     speed: 500,
     slidesToShow,
     slidesToScroll: 1,
@@ -349,9 +349,8 @@ function PopularPackage() {
                     <button
                       key={`${filterType}-${item.id}`}
                       type="button"
-                      className={`organ-tab ${
-                        selectedOrgan?.id === item.id ? "active" : ""
-                      }`}
+                      className={`organ-tab ${selectedOrgan?.id === item.id ? "active" : ""
+                        }`}
                       onClick={() => selectOrgan(item)}
                     >
                       <span className="icon">
@@ -552,16 +551,16 @@ function PopularPackage() {
                       <div className="price-section">
                         <div className="flex-wrap">
                           <div className="pr-sec">
-                            <h3 className="price">
+                            <h5 className="price">
                               ₹
                               {Number(
                                 item.finalAmount || item.mrpAmount || 0,
                               ).toFixed(2)}
-                            </h3>
+                            </h5>
 
                             {item.offerAmount &&
                               Number(item.finalAmount) <
-                                Number(item.mrpAmount) && (
+                              Number(item.mrpAmount) && (
                                 <h6 className="old-price">
                                   ₹{Number(item.mrpAmount).toFixed(2)}
                                 </h6>
@@ -585,7 +584,8 @@ function PopularPackage() {
                             })
                           }
                         >
-                          Add To Cart
+                          <i className="fa-solid fa-plus"></i>
+                          Add
                         </button>
                       </div>
                     </div>

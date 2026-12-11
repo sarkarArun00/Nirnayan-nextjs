@@ -658,7 +658,7 @@ export default function MyOrdersPage() {
   const [selectedPatientId, setSelectedPatientId] = useState("all");
   const [trackingOrder, setTrackingOrder] = useState<OrderItem | null>(null);
   const [mounted, setMounted] = useState(false);
-    const [isActionOpen, setIsActionOpen] = useState(false);
+  const [isActionOpen, setIsActionOpen] = useState(false);
 
   const loadOrders = async () => {
     try {
@@ -723,6 +723,7 @@ export default function MyOrdersPage() {
     });
   }, [orders, activeTab, selectedPatientId]);
 
+
   const trackingModal =
     mounted && trackingOrder
       ? createPortal(
@@ -732,153 +733,64 @@ export default function MyOrdersPage() {
 
           return (
             <div
+              className="cmn-backdrop is_tracking active"
               onClick={() => setTrackingOrder(null)}
-              style={{
-                position: "fixed",
-                inset: 0,
-                zIndex: 999999,
-                background: "rgba(0,0,0,.58)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                padding: 18,
-              }}
             >
               <div
+                className="inn is-wide-lg"
                 onClick={(event) => event.stopPropagation()}
-                style={{
-                  width: "min(900px, 96vw)",
-                  maxHeight: "92vh",
-                  overflowY: "auto",
-                  background: "#fff",
-                  borderRadius: 18,
-                  overflowX: "hidden",
-                }}
               >
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    gap: 16,
-                    padding: "16px 20px",
-                    borderBottom: `1px solid ${BORDER}`,
-                  }}
+                <button
+                  type="button"
+                  className="closeBtn"
+                  onClick={() => setTrackingOrder(null)}
+                  aria-label="Close map"
                 >
+                  <i className="fa-solid fa-xmark" />
+                </button>
+                {/* Header */}
+                <div className="header">
                   <div>
-                    <h3
-                      style={{
-                        margin: 0,
-                        color: TEXT,
-                        fontSize: 20,
-                        fontWeight: 800,
-                      }}
-                    >
-                      Track Phlebotomist
-                    </h3>
-                    <p
-                      style={{
-                        margin: "3px 0 0",
-                        color: MUTED,
-                        fontSize: 11,
-                      }}
-                    >
+                    <h4>Track Phlebotomist</h4>
+                    <p>
                       Booking:{" "}
                       {trackingOrder.displayBookingNumber ||
                         `#${trackingOrder.id}`}
                     </p>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => setTrackingOrder(null)}
-                    aria-label="Close map"
-                    style={{
-                      width: 38,
-                      height: 38,
-                      border: 0,
-                      borderRadius: "50%",
-                      background: "#f1f4f2",
-                      color: "#111",
-                      cursor: "pointer",
-                    }}
-                  >
-                    <i className="fa-solid fa-xmark" />
-                  </button>
                 </div>
 
-                <div
-                  style={{
-                    padding: "13px 20px",
-                    background: "#f6fbf8",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    gap: 16,
-                  }}
-                >
-                  <div
-                    style={{ display: "flex", alignItems: "center", gap: 10 }}
-                  >
-                    <div
-                      style={{
-                        width: 38,
-                        height: 38,
-                        borderRadius: "50%",
-                        background: "#e8f8ef",
-                        color: GREEN,
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                      }}
-                    >
+                {/* Tracking Status */}
+                <div className="tracking-status">
+                  <div className="status-item">
+                    <div className="status-icon">
                       <i className="fa-solid fa-motorcycle" />
                     </div>
-                    <div>
-                      <strong style={{ display: "block", fontSize: 12 }}>
-                        Phlebotomist
-                      </strong>
-                      <small style={{ color: GREEN, fontWeight: 700 }}>
-                        {phlebo.isLive ? "Live location" : "On the way"}
-                      </small>
+                    <div className="status-text">
+                      <h6>Phlebotomist</h6>
+                      <p className="live-status">
+                        {phlebo.isLive
+                          ? "Live location"
+                          : "On the way"}
+                      </p>
                     </div>
                   </div>
 
-                  <div
-                    style={{
-                      flex: 1,
-                      maxWidth: 210,
-                      height: 2,
-                      background: "#a9dcbc",
-                    }}
-                  />
+                  <div className="tracking-status-line"></div>
 
-                  <div
-                    style={{ display: "flex", alignItems: "center", gap: 10 }}
-                  >
-                    <div
-                      style={{
-                        width: 38,
-                        height: 38,
-                        borderRadius: 10,
-                        background: "#e8f8ef",
-                        color: GREEN,
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                      }}
-                    >
+                  <div className="status-item">
+                    <div className="status-icon">
                       <i className="fa-solid fa-house" />
                     </div>
-                    <div>
-                      <strong style={{ display: "block", fontSize: 12 }}>
-                        Booking Address
-                      </strong>
-                      <small style={{ color: MUTED }}>Destination</small>
+                    <div className="status-text">
+                      <h6>Booking Address</h6>
+                      <p>Destination</p>
                     </div>
                   </div>
                 </div>
 
+                {/* Map */}
                 {booking ? (
                   <PhleboTrackingMap
                     phleboLat={phlebo.lat}
@@ -887,80 +799,43 @@ export default function MyOrdersPage() {
                     bookingLng={booking.lng}
                   />
                 ) : (
-                  <div style={{ padding: 48, textAlign: "center" }}>
+                  <div className="tracking-no-location">
                     Booking location unavailable.
                   </div>
                 )}
 
+                {/* Booking Address */}
                 {booking && (
-                  <div
-                    style={{
-                      display: "flex",
-                      gap: 11,
-                      alignItems: "flex-start",
-                      padding: "14px 20px",
-                      borderTop: `1px solid ${BORDER}`,
-                    }}
-                  >
-                    <div
-                      style={{
-                        width: 40,
-                        height: 40,
-                        borderRadius: 10,
-                        background: "#e9f8ef",
-                        color: GREEN,
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        flexShrink: 0,
-                      }}
-                    >
+                  <div className="tracking-address">
+                    <div className="tracking-icon">
                       <i className="fa-solid fa-house" />
                     </div>
 
-                    <div>
-                      <strong style={{ display: "block", fontSize: 12 }}>
+                    <div className="tracking-text">
+                      <h5>
                         {booking.address.addressName}
-                      </strong>
-                      <p
-                        style={{
-                          margin: "3px 0",
-                          color: MUTED,
-                          fontSize: 11,
-                        }}
-                      >
-                        {getFullAddress(trackingOrder)}
-                      </p>
-                      <small style={{ color: MUTED }}>
+                      </h5>
+
+                      <p>{getFullAddress(trackingOrder)}</p>
+
+                      <p>
                         {booking.address.fullName}
                         {booking.address.contactNumber
                           ? ` • ${booking.address.contactNumber}`
                           : ""}
-                      </small>
+                      </p>
                     </div>
                   </div>
                 )}
 
-                <div
-                  style={{
-                    padding: "14px 20px",
-                    borderTop: `1px solid ${BORDER}`,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    gap: 16,
-                    flexWrap: "wrap",
-                  }}
-                >
-                  <div>
-                    <span
-                      style={{ display: "block", color: MUTED, fontSize: 10 }}
-                    >
-                      Phlebotomist Location
-                    </span>
-                    <strong style={{ fontSize: 12 }}>
-                      {phlebo.lat.toFixed(6)}, {phlebo.lng.toFixed(6)}
-                    </strong>
+                {/* Footer */}
+                <div className="tracking-footer d-flex align-items-center justify-content-between">
+                  <div className="left">
+                    <h6>Phlebotomist Location</h6>
+                    <p>
+                      {phlebo.lat.toFixed(6)},{" "}
+                      {phlebo.lng.toFixed(6)}
+                    </p>
                   </div>
 
                   {booking && (
@@ -973,22 +848,10 @@ export default function MyOrdersPage() {
                       }
                       target="_blank"
                       rel="noopener noreferrer"
-                      style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: 8,
-                        padding: "11px 18px",
-                        borderRadius: 24,
-                        background: GREEN,
-                        color: "#fff",
-                        textDecoration: "none",
-                        fontSize: 12,
-                        fontWeight: 700,
-                        boxShadow: "0 5px 14px rgba(0,166,81,.2)",
-                      }}
+                      className="cmn_btn"
                     >
-                      Open Route in Google Maps
-                      <i className="fa-solid fa-arrow-up-right-from-square" />
+                      View Route
+                      <i className="fa-solid fa-arrow-up-right-from-square" style={{marginLeft:10}} />
                     </a>
                   )}
                 </div>
@@ -996,25 +859,10 @@ export default function MyOrdersPage() {
             </div>
           );
         })(),
-        document.body,
+        document.body
       )
       : null;
 
-  if (loading) {
-    return (
-      <section style={ui.page}>
-        <div className="container">
-          <div style={{ ...ui.empty, color: MUTED }}>
-            <i
-              className="fa-solid fa-spinner fa-spin"
-              style={{ color: GREEN, fontSize: 28 }}
-            />
-            <p style={{ marginTop: 12 }}>Loading your orders...</p>
-          </div>
-        </div>
-      </section>
-    );
-  }
 
   return (
     <>
@@ -1325,38 +1173,41 @@ export default function MyOrdersPage() {
 
                             {patientGroup.attachments?.length > 0 && (
                               <div className="attachment-area">
-                                <span className="attachment-label">Prescription:</span>
+                                <div className="test-header">
+                                  <h6 className="attachment-label">Prescription:</h6>
+                                </div>
 
-                                {patientGroup.attachments.slice(0, 3).map((attachment) => {
-                                  const fileUrl = getAttachmentUrl(attachment.attechment);
-                                  const isPdf = attachment.attechment
-                                    .toLowerCase()
-                                    .endsWith(".pdf");
+                                <div className="flex-pnl">
+                                  {patientGroup.attachments.slice(0, 3).map((attachment) => {
+                                    const fileUrl = getAttachmentUrl(attachment.attechment);
+                                    const isPdf = attachment.attechment
+                                      .toLowerCase()
+                                      .endsWith(".pdf");
 
-                                  return (
-                                    <a style={{marginTop:500}}
-                                      key={attachment.id}
-                                      href={fileUrl}
-                                      target="_blank"
-                                      rel="noopener noreferrer"
-                                      title="View prescription"
-                                      className="attachment-link"
-                                    >
-                                      {isPdf ? (
-                                        <span className="attachment-thumb attachment-thumb--pdf">
-                                          <i className="fa-solid fa-file-pdf" />
-                                        </span>
-                                      ) : (
+                                    return (
+                                      <a
+                                        key={attachment.id}
+                                        href={fileUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        title="View prescription"
+                                        className="attachment-link"
+                                      >
+                                        {isPdf ? (
+                                          <span className="attachment-thumb attachment-thumb--pdf">
+                                            <i className="fa-solid fa-file-pdf" />
+                                          </span>
+                                        ) : (
                                           <img
-                                            style={{height:100, width:200}}
-                                          src={fileUrl}
-                                          alt="Prescription"
-                                          className="attachment-thumb"
-                                        />
-                                      )}
-                                    </a>
-                                  );
-                                })}
+                                            src={fileUrl}
+                                            alt="Prescription"
+                                            className="attachment-thumb"
+                                          />
+                                        )}
+                                      </a>
+                                    );
+                                  })}
+                                </div>
                               </div>
                             )}
                           </div>
