@@ -131,3 +131,12 @@
 .defaultPatient label span{ color:var(--up-theme); }
 .defaultPatient input{ width:17px !important; height:17px !important; accent-color:#0caf61; cursor:pointer;}
 .defaultPatient small{ display:block; margin-top:5px; margin-left:26px; color:var(--up-gray); font-size:12px; line-height:1.2; }
+
+@media screen and (max-width:767px){
+.typeGrid{
+	gap: 5px 5px;
+}
+.typeCard{ padding:10px; }
+
+
+}
