@@ -65,6 +65,7 @@
 @media screen and (max-width:767px){
     .path_lab{ padding:50px 0; }
     .path_lab h2{ font-size:24px; }
+    .path_lab .textSection span{ font-size:16px; }
 
     .help_box{ padding-top:0; }
     .help_box .banner_wrap{ flex-direction:column; background:url('/assets/images/mob-wp-banner.jpg') no-repeat center center / cover; padding:25px 40px 0; }
