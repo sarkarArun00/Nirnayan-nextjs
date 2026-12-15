@@ -710,7 +710,7 @@ ol.breadcrumb li.active{ color:var(--up-black); }
     width: 38px;
     height: 38px;
   }
-  .cmn-backdrop .inn{ padding:15px; }
+  .cmn-backdrop .inn{ padding:15px; border-radius: 15px; }
   .cmn-backdrop .closeBtn {
     top: 20px;
     right: 20px;
@@ -719,9 +719,9 @@ ol.breadcrumb li.active{ color:var(--up-black); }
     font-weight: 600;
     font-size: 16px;
   }
-  .is-logged .inn{ padding:15px; }
-  .lab-search-panel{ padding:15px; }
-  .location-modal-backdrop .inn{ padding:15px; }
+  .is-logged .inn{ padding:15px; border-radius: 15px; }
+  .lab-search-panel{ padding:15px; border-radius: 15px; }
+  .location-modal-backdrop .inn{ padding:15px; border-radius: 15px; }
   .location-modal-backdrop ul {
     grid-row-gap: 10px;
     grid-column-gap: 10px;
