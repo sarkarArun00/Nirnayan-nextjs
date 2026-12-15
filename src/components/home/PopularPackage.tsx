@@ -27,7 +27,7 @@ function PopularPackage() {
   const { slidesToShow, centerPadding } = useResponsiveSlider({
     desktop: 5,
     mediumLaptop: 4,
-    smallLaptop: 2,
+    smallLaptop: 3,
     tablet: 2,
     smallTablet: 1,
     mobile: 1,

@@ -47,6 +47,8 @@
 @media screen and (max-width:1199px){
     .accolades .award_item .img_block{ width:150px; height:150px; border-radius:15px; }
     .accolades .award_item .img_block img{ width:110px; height:110px; }
+    .path_lab .exp_block .feature_card{ margin-bottom:15px; }
+
 }
 
 @media screen and (max-width:991px){
@@ -54,8 +56,7 @@
     .path_lab .textSection{ width:100%; margin:0 auto 30px; }
     .path_lab .textSection span{ font-size:20px; }
     .path_lab h2{ font-size:30px; margin-bottom:30px; }
-    .path_lab .exp_block{ padding:25px 0 5px; }
-    .path_lab .exp_block .feature_card{ margin-bottom:20px; }
+    .path_lab .exp_block{ border:0; padding:0; }
 
     .accolades .award_item{ padding:12px; margin:0; }
 
@@ -72,7 +73,7 @@
     .help_box .banner_wrap .text_block .flex_block{ flex-direction:column; gap:20px; }
 
     .accolades .award_item{ flex-direction:column; }
-    .accolades .award_item .img_block{ width:100%; height:200px; }
+    .accolades .award_item .img_block{ width:100%; height:170px; }
     .accolades .award_item .text_block{ flex:1; width:100%; text-align:center; padding:20px 00; }
     
 }   

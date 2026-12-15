@@ -38,7 +38,7 @@ const packages = [
 ];
 
 function LifestylePackages() {
-  const { slidesToShow, centerPadding } = useResponsiveSlider({ desktop: 4, mediumLaptop: 3, smallLaptop: 2, tablet: 2, mobile: 1, padding: { mobile: "0px" }, });
+  const { slidesToShow, centerPadding } = useResponsiveSlider({ desktop: 4, mediumLaptop: 4, smallLaptop: 3, tablet: 2, mobile: 1, padding: { mobile: "0px" }, });
   const slideConfig = {
     dots: true,
     arrows: false,

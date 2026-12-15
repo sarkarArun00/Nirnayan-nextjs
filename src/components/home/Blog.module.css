@@ -11,7 +11,7 @@
 .img_block:hover .text_block .arrow_btn{ transform:scale(1); opacity:1; visibility:visible; }
 
 @media screen and (max-width:1200px){
-    .img_block{ height:3300px; }
+    .img_block{ height:300px; }
     .img_block .text_block{ padding:0 15px 20px; }
 
 }

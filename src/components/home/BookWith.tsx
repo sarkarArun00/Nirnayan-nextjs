@@ -6,45 +6,46 @@ import useResponsiveSlider from '@/hooks/useResponsiveSlider';
 
 const slides = [
     {
-        title: "Accurate Reports",
-        description:
-            "Clear, accurate medical insights at a glance.",
+        title: "Advanced Instruments",
+        description: "Using updated equipment for accurate diagnosis",
         imgSrc: "/assets/images/with-icon1.png",
         bgColor: "#ECF3FE",
     },
     {
-        title: "4000+ Lab Tests & Packages",
-        description:
-            "Explore 4,000+ lab tests and packages for your healthcare needs.",
+        title: "Affordable Test Pricing",
+        description: "Get tests at an affordable price",
         imgSrc: "/assets/images/with-icon2.png",
         bgColor: "#D9F3E5",
     },
     {
-        title: "Home Collection Facility",
-        description:
-            "Blood sample collection at your preferred time, from home.",
+        title: "High-Standard Quality Checks",
+        description: "Maintain high-standard quality protocols for error-free reports",
         imgSrc: "/assets/images/with-icon3.png",
         bgColor: "#F2F2F2",
     },
     {
-        title: "NABL Accredited Pathology",
-        description:
-            "Trusted testing from a NABL-accredited Pathology laboratory.",
+        title: "Fastest Report Delivery",
+        description: "Receive faster, accurate reports, avoiding waiting time",
         imgSrc: "/assets/images/with-icon4.png",
         bgColor: "#EDE6F3",
     },
     {
-        title: "Trained Phlebotomist",
-        description: "Skilled professionals for safe and comfortable sample collection.",
+        title: "NABL - Accredited Lab",
+        description: "Trusted healthcare backed by NABL accreditation & stringent quality protocols",
         imgSrc: "/assets/images/with-icon5.png",
         bgColor: "#FFFAE6",
     },
     {
-        title: "Expert Pathologists",
-        description:
-            "We have around 100+ trusted pathologists to deliver accurate reports with proper research",
+        title: "Convenient Home Sample Collection",
+        description: "Forget waiting in a queue to get tests & diagnosis",
         imgSrc: "/assets/images/with-icon6.png",
         bgColor: "#FFE6E6",
+    },
+    {
+        title: "Skilled Phlebotomists",
+        description: "Ensuring patient comfort & safety with painless sample collection",
+        imgSrc: "/assets/images/with-icon6.png",
+        bgColor: "#EDE6F3",
     },
 ];
 
@@ -69,8 +70,8 @@ function BookWith() {
                 <div className="container">
                     <div className="top-title">
                         <div className="left-pnl">
-                            <h2>Why Test Book With Us</h2>
-                            <p>India’s fastest AI powered & temperature - controlled supply chain to collect and test your blood in freshest state.</p>
+                            <h2>Why To Book a Blood Test With Us</h2>
+                            <p>Experience accurate, advanced testing and faster report delivery with the best healthcare practices</p>
                         </div>
                         <button className="expand-btn">
                             <span className="icon">

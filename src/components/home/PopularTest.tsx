@@ -81,7 +81,7 @@ function PopularTest({ section = "all", hideButton = false, removeBg = false }: 
   const { slidesToShow, centerPadding } = useResponsiveSlider({
     desktop: 4,
     mediumLaptop: 3,
-    smallLaptop: 2,
+    smallLaptop: 3,
     tablet: 2,
     smallTablet: 1,
     mobile: 1,
