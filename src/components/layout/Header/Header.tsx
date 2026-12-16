@@ -1196,7 +1196,6 @@ export default function Header() {
       <header
         ref={headerRef}
         className={`${styles["main-header"]} ${bannerTouched ? styles["banner-touched"] : ""}`}
-        onMouseEnter={() => setIsOpens(true)} onMouseLeave={() => setIsOpens(false)}
       >
         <div className={styles["top-wrap"]}>
           <img src="/assets/images/bell.svg" alt="Notification Bell" />
@@ -1304,10 +1303,13 @@ export default function Header() {
               </ul>
             </div>
 
-            <div className={styles["more-btns"]}>
+            <div
+              className={styles["more-btns"]}
+              onMouseEnter={() => setIsOpens(true)}
+            >
               <a href="#" onClick={(e) => e.preventDefault()}>
                 More
-                <i className={`fa-solid fa-chevron-down ${isOpens ? styles["rotate-arrow"] : ""}`}></i>
+                <i className={`fa-solid fa-chevron-down ${isOpens ? styles["rotate-arrow"] : ""}`} />
               </a>
             </div>
 
@@ -1355,7 +1357,6 @@ export default function Header() {
             )}
 
             {/* USER ACCOUNT DROPDOWN */}
-
             <div className={`user ${styles.user}`} ref={accountMenuRef}>
               <div className={styles.accountDropdown}>
                 {/* ACCOUNT TRIGGER */}
@@ -1496,144 +1497,142 @@ export default function Header() {
             <button className={styles['mic-mob']}><i className="fa-solid fa-microphone"></i></button>
           </div>
         </div>
-        {isOpens && (
-          <div
-            ref={menuRef}
-            className={`${styles.sub_menu} ${isOpens ? styles.show : ""}`}
+        <div
+          ref={menuRef}
+          className={`${styles.sub_menu} ${isOpens ? styles.show : ""}`}
+        >
+          <button
+            className={styles.close_btn}
+            onClick={() => setIsOpens(false)}
           >
-            <button
-              className={styles.close_btn}
-              onClick={() => setIsOpens(false)}
-            >
-              <i className="fa-solid fa-x"></i>
-            </button>
-            <div className="container">
-              <div className={`row ${styles.row}`}>
-                <div
-                  className={`col-xl-4 col-lg-12 col-md-12 col-sm-12 ${styles.menu_column}`}
-                >
-                  <h2>Explore More</h2>
-                  <h4>Everything you need, all in one place.</h4>
-                  <p>
-                    Explore our wide range of healthcare services, diagnostic
-                    solutions, health packages, and helpful resources, all in one
-                    place. Find everything you need to make your healthcare
-                    journey simple, convenient, and hassle-free.
-                  </p>
-                </div>
-                <div
-                  className={`col-xl-4 col-lg-6 col-md-6 col-sm-12 ${styles.menu_column}`}
-                >
-                  <div className={styles.flex_wrap}>
-                    <ul className={styles.sidebar}>
-                      {menuData.map((item, index) => {
-                        const isActive = activeIndex === index;
-                        return (
-                          <li
-                            key={item.id}
-                            className={`${styles.menuItem} ${isActive ? styles.active : ""}`}
-                            onMouseEnter={() => setActiveIndex(index)}
-                          >
-                            <span>{item.label}</span>
-                            <span className={styles.arrow}>
-                              {isActive ? (
-                                // <i className="fa-solid fa-arrow-right"></i>
-                                <i className="fa-solid fa-chevron-right"></i>
-                              ) : (
-                                <i className="fa-solid fa-chevron-right"></i>
-                              )}
-                            </span>
-                          </li>
-                        );
-                      })}
-                    </ul>
-
-                    <ul className={styles.linkList}>
-                      {menuData[activeIndex]?.content.map((linkItem, i) => {
-                        const isActive = pathname === linkItem.link;
-                        return (
-                          <li
-                            key={i}
-                            className={`${styles.linkRow} ${isActive ? styles.active : ""}`}
-                          >
-                            <Link
-                              href={linkItem.link}
-                              className={`${styles.navLink} ${isActive ? styles.active : ""}`}
-                            >
-                              {linkItem.label}
-                            </Link>
-                            {linkItem.badge && (
-                              <span className={styles.badge}>
-                                {linkItem.badge}
-                              </span>
-                            )}
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
-
-                  <div className={styles.accordionContainer}>
+            <i className="fa-solid fa-x"></i>
+          </button>
+          <div className="container">
+            <div className={`row ${styles.row}`}>
+              <div
+                className={`col-xl-4 col-lg-12 col-md-12 col-sm-12 ${styles.menu_column}`}
+              >
+                <h2>Explore More</h2>
+                <h4>Everything you need, all in one place.</h4>
+                <p>
+                  Explore our wide range of healthcare services, diagnostic
+                  solutions, health packages, and helpful resources, all in one
+                  place. Find everything you need to make your healthcare
+                  journey simple, convenient, and hassle-free.
+                </p>
+              </div>
+              <div
+                className={`col-xl-4 col-lg-6 col-md-6 col-sm-12 ${styles.menu_column}`}
+              >
+                <div className={styles.flex_wrap}>
+                  <ul className={styles.sidebar}>
                     {menuData.map((item, index) => {
-                      const isOpen = mobileOpenIndex === index;
-
+                      const isActive = activeIndex === index;
                       return (
-                        <div key={item.id} className={styles.accordionItem}>
-                          <button
-                            type="button"
-                            className={`${styles.accordionHeader} ${isOpen ? styles.activeHeader : ""
-                              }`}
-                            onClick={() => toggleAccordion(index)}
-                            aria-expanded={isOpen}
-                          >
-                            <span>{item.label}</span>
-
-                            <span className={styles.accordionIcon}>
-                              <i
-                                className={`fa-solid ${isOpen ? "fa-chevron-up" : "fa-chevron-down"
-                                  }`}
-                              />
-                            </span>
-                          </button>
-
-                          <ul
-                            className={`${styles.linkList} ${isOpen ? styles.open : ""
-                              }`}
-                          >
-                            {item.content.map((linkItem, i) => (
-                              <li key={i} className={styles.mobileLinkRow}>
-                                <a
-                                  href={linkItem.link}
-                                  className={styles.mobileNavLink}
-                                >
-                                  {linkItem.label}
-                                </a>
-
-                                {linkItem.badge && (
-                                  <span className={styles.badge}>
-                                    {linkItem.badge}
-                                  </span>
-                                )}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
+                        <li
+                          key={item.id}
+                          className={`${styles.menuItem} ${isActive ? styles.active : ""}`}
+                          onMouseEnter={() => setActiveIndex(index)}
+                        >
+                          <span>{item.label}</span>
+                          <span className={styles.arrow}>
+                            {isActive ? (
+                              // <i className="fa-solid fa-arrow-right"></i>
+                              <i className="fa-solid fa-chevron-right"></i>
+                            ) : (
+                              <i className="fa-solid fa-chevron-right"></i>
+                            )}
+                          </span>
+                        </li>
                       );
                     })}
-                  </div>
+                  </ul>
+
+                  <ul className={styles.linkList}>
+                    {menuData[activeIndex]?.content.map((linkItem, i) => {
+                      const isActive = pathname === linkItem.link;
+                      return (
+                        <li
+                          key={i}
+                          className={`${styles.linkRow} ${isActive ? styles.active : ""}`}
+                        >
+                          <Link
+                            href={linkItem.link}
+                            className={`${styles.navLink} ${isActive ? styles.active : ""}`}
+                          >
+                            {linkItem.label}
+                          </Link>
+                          {linkItem.badge && (
+                            <span className={styles.badge}>
+                              {linkItem.badge}
+                            </span>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
                 </div>
-                <div
-                  className={`col-xl-4 col-lg-6 col-md-6 col-sm-12 ${styles.menu_column}`}
-                >
-                  <div className={styles.video}>
-                    <img src="/assets/images/video.jpg" alt="" />
-                    <i className="fa-solid fa-circle-play"></i>
-                  </div>
+
+                <div className={styles.accordionContainer}>
+                  {menuData.map((item, index) => {
+                    const isOpen = mobileOpenIndex === index;
+
+                    return (
+                      <div key={item.id} className={styles.accordionItem}>
+                        <button
+                          type="button"
+                          className={`${styles.accordionHeader} ${isOpen ? styles.activeHeader : ""
+                            }`}
+                          onClick={() => toggleAccordion(index)}
+                          aria-expanded={isOpen}
+                        >
+                          <span>{item.label}</span>
+
+                          <span className={styles.accordionIcon}>
+                            <i
+                              className={`fa-solid ${isOpen ? "fa-chevron-up" : "fa-chevron-down"
+                                }`}
+                            />
+                          </span>
+                        </button>
+
+                        <ul
+                          className={`${styles.linkList} ${isOpen ? styles.open : ""
+                            }`}
+                        >
+                          {item.content.map((linkItem, i) => (
+                            <li key={i} className={styles.mobileLinkRow}>
+                              <a
+                                href={linkItem.link}
+                                className={styles.mobileNavLink}
+                              >
+                                {linkItem.label}
+                              </a>
+
+                              {linkItem.badge && (
+                                <span className={styles.badge}>
+                                  {linkItem.badge}
+                                </span>
+                              )}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+              <div
+                className={`col-xl-4 col-lg-6 col-md-6 col-sm-12 ${styles.menu_column}`}
+              >
+                <div className={styles.video}>
+                  <img src="/assets/images/video.jpg" alt="" />
+                  <i className="fa-solid fa-circle-play"></i>
                 </div>
               </div>
             </div>
           </div>
-        )}
+        </div>
       </header>
 
       {/* Sign Up Modal Start */}
