@@ -106,9 +106,9 @@
 .main-header .navigation ul li a:hover{ color:var(--up-theme); }
 .main-header .navigation ul li.active a{ color:var(--up-theme) !important; }
 .main-header .more-btns a{ font-size:15px; line-height:1.2; font-weight:600; color:var(--up-white); background:var(--up-black); display:inline-block; border-radius:30px; padding:12px 13px; transition:all 0.3s ease; }
-.main-header .more-btns a i{ font-size:11px; margin-left:8px; }
+.main-header .more-btns a i{ font-size:11px; margin-left:8px; transition: transform 0.3s ease; }
+.more-btns .rotate-arrow{ transform:rotate(180deg); }
 .main-header .more-btns a:hover{ color:var(--up-black); background:#dbb006; }
-
 .main-header .cart-wrap{ padding:0 0 0 23px; margin:0; }
 .main-header .cart-wrap a{ position:relative; font-size:20px; line-height:1.2; font-weight:600; color:var(--up-black); transition:all 0.3s ease; }
 .main-header .cart-wrap a:hover{ color:var(--up-theme); }
