@@ -78,8 +78,8 @@ function PopularPackage({ section = 1 }: PopularPackageProps) {
     speed: 500,
     slidesToShow,
     slidesToScroll: 1,
-    centerMode: true,
-    centerPadding,
+    // centerMode: true,
+    // centerPadding,
   };
   const [packageLoading, setPackageLoading] = useState(false);
 
@@ -393,7 +393,7 @@ function PopularPackage({ section = 1 }: PopularPackageProps) {
               </div>
             </>
           )}
-          <div className="cmn-right-align">
+          {/* <div className="cmn-right-align"> */}
             {packageLoading ? (
               <div className="text-center py-5">
                 <p>Loading packages...</p>
@@ -608,7 +608,7 @@ function PopularPackage({ section = 1 }: PopularPackageProps) {
                 <p>No packages available.</p>
               </div>
             )}
-          </div>
+          {/* </div> */}
         </div>
       </div>
     </>

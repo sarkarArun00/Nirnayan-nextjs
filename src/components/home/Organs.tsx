@@ -84,8 +84,8 @@ function Organs() {
     speed: 500,
     slidesToShow: organSlidesToShow,
     slidesToScroll: 1,
-    centerMode: true,
-    centerPadding: organCenterPadding,
+    // centerMode: true,
+    // centerPadding: organCenterPadding,
   };
 
   // Lifestyle slider configuration
@@ -171,7 +171,7 @@ function Organs() {
             </button>
           </div>
 
-          <div className="cmn-right-align">
+          {/* <div className="cmn-right-align"> */}
             <Slider
               {...organConfig}
               className="carousel is_slick_dot"
@@ -215,7 +215,7 @@ function Organs() {
                 </div>
               ))}
             </Slider>
-          </div>
+          {/* </div> */}
         </div>
       </div>
 

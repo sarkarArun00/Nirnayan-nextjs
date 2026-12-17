@@ -57,7 +57,7 @@ const slides = [
 ];
 
 function BookWith() {
-    const { slidesToShow: defaultSlides, centerPadding } = useResponsiveSlider({ desktop: 4, mediumLaptop: 2, smallLaptop: 2, tablet: 1, smallTablet: 1, mobile: 1, padding: { mobile: "0", }, });
+    const { slidesToShow: defaultSlides, centerPadding } = useResponsiveSlider({ desktop: 4, mediumLaptop: 2, smallLaptop: 2, tablet: 2, smallTablet: 1, mobile: 1, padding: { mobile: "0", }, });
     const [slidesToShow, setSlidesToShow] = useState(defaultSlides);
 
     useEffect(() => {
@@ -68,7 +68,7 @@ function BookWith() {
             } else if (width >= 1366) {
                 setSlidesToShow(3);
             } else if (width >= 1200) {
-                setSlidesToShow(2);
+                setSlidesToShow(3);
             } else {
                 setSlidesToShow(defaultSlides);
             }
@@ -86,8 +86,8 @@ function BookWith() {
         speed: 500,
         slidesToShow,
         slidesToScroll: 1,
-        centerMode: true,
-        centerPadding,
+        // centerMode: true,
+        // centerPadding,
     };
 
     return (
@@ -106,7 +106,7 @@ function BookWith() {
                             <span className="btn-text">View More</span>
                         </button>
                     </div>
-                    <div className="cmn-right-align">
+                    {/* <div className="cmn-right-align"> */}
                         <Slider {...slideConfig} className='is_slick_dot' key={`${slidesToShow}-${centerPadding}`}>
                             {slides.map((slide, index) => (
                                 <div className={styles.slide} key={index}>
@@ -125,7 +125,7 @@ function BookWith() {
                                 </div>
                             ))}
                         </Slider>
-                    </div>
+                    {/* </div> */}
                     <div className="text-center is-exp-btn">
                         <button className="exp-btn">
                             Explore More <img src="/assets/images/exp-btn.svg" alt="" />

@@ -20,8 +20,8 @@ function Blog() {
     speed: 500,
     slidesToShow,
     slidesToScroll: 1,
-    centerMode: true,
-    centerPadding,
+    // centerMode: true,
+    // centerPadding,
   };
 
   useEffect(() => {
@@ -109,7 +109,7 @@ function Blog() {
           </button>
         </div>
 
-        <div className="cmn-right-align">
+        {/* <div className="cmn-right-align"> */}
           {loading ? (
             <div>Loading blogs...</div>
           ) : blogs.length > 0 ? (
@@ -156,7 +156,7 @@ function Blog() {
           ) : (
             <div>No blogs available.</div>
           )}
-        </div>
+        {/* </div> */}
         <div className="text-center is-exp-btn">
           <button className="exp-btn" onClick={() =>
               window.open(

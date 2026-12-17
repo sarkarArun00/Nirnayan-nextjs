@@ -97,8 +97,8 @@ function PopularTest({ section = "all", hideButton = false, removeBg = false }: 
     speed: 500,
     slidesToShow,
     slidesToScroll: 1,
-    centerMode: true,
-    centerPadding,
+    // centerMode: true,
+    // centerPadding,
   };
   // Why Choose mobile Slider Start
   const settings = {
@@ -493,7 +493,7 @@ function PopularTest({ section = "all", hideButton = false, removeBg = false }: 
               <div className="top-title">
                 <div className="left-pnl">
                   <h2>
-                    Our popular <span className="gradient-text">tests</span>
+                    Our popular tests
                   </h2>
                   <p>
                     Contact us for routine tests to specialized blood tests and
@@ -567,7 +567,7 @@ function PopularTest({ section = "all", hideButton = false, removeBg = false }: 
               )}
 
               {/* Test List Start */}
-              <div className="cmn-right-align">
+              {/* <div className="cmn-right-align"> */}
                 {testLoading ? (
                   <div className="text-center py-5">
                     <p>Loading tests...</p>
@@ -625,7 +625,7 @@ function PopularTest({ section = "all", hideButton = false, removeBg = false }: 
                                       alt=""
                                     />
 
-                                    <h6>Reports in</h6>
+                                    <h6>Report Available</h6>
                                   </div>
 
                                   <div className="right">
@@ -640,7 +640,7 @@ function PopularTest({ section = "all", hideButton = false, removeBg = false }: 
                                   <div className="left">
                                     <img src="/assets/images/ava.svg" alt="" />
 
-                                    <h6>Available in</h6>
+                                    <h6>Available</h6>
                                   </div>
 
                                   <div className="right">
@@ -728,7 +728,7 @@ function PopularTest({ section = "all", hideButton = false, removeBg = false }: 
                     <p>No tests available.</p>
                   </div>
                 )}
-              </div>
+              {/* </div> */}
             </div>
           </div>
         )}
@@ -743,7 +743,7 @@ function PopularTest({ section = "all", hideButton = false, removeBg = false }: 
                 srcSet="/assets/images/offer-banner2.png"
               />
               <img
-                src="/assets/images/offer-banner.png"
+                src="/assets/images/offer-banner.svg"
                 alt="Offer banner"
                 className="w-100"
               />

@@ -47,8 +47,8 @@ function LifestylePackages() {
     speed: 500,
     slidesToShow,
     slidesToScroll: 1,
-    centerMode: true,
-    centerPadding,
+    // centerMode: true,
+    // centerPadding,
 
   };
 
@@ -68,7 +68,7 @@ function LifestylePackages() {
           </button>
         </div>
 
-        <div className="cmn-right-align">
+        {/* <div className="cmn-right-align"> */}
           <Slider {...slideConfig} className={`is_slick_dot ${styles.carousel}`} key={`${slidesToShow}-${centerPadding}`}>
             {packages.map((pkg, index) => (
               <div key={pkg.id || index} className="slide">
@@ -88,7 +88,7 @@ function LifestylePackages() {
               </div>
             ))}
           </Slider>
-        </div>
+        {/* </div> */}
         <div className="text-center is-exp-btn">
           <button className="exp-btn">
             Explore More <img src="/assets/images/exp-btn.svg" alt="" />

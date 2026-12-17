@@ -30,8 +30,8 @@ function Health() {
     speed: 500,
     slidesToShow,
     slidesToScroll: 1,
-    centerMode: true,
-    centerPadding,
+    // centerMode: true,
+    // centerPadding,
   };
 
   useEffect(() => {
@@ -106,7 +106,7 @@ function Health() {
             </button>
           </div>
 
-          <div className="cmn-right-align">
+          {/* <div className="cmn-right-align"> */}
             <Slider {...settings} className="is_slick_dot">
               {specialities.map((speciality) => (
                 <div key={speciality.id} className="item">
@@ -148,7 +148,7 @@ function Health() {
                 </div>
               ))}
             </Slider>
-          </div>
+          {/* </div> */}
           <div className="text-center is-exp-btn">
             <button className="exp-btn">Explore More <img src="/assets/images/exp-btn.svg" alt="" />
             </button>

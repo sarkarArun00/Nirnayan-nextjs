@@ -98,8 +98,8 @@ function Testimonial() {
         speed: 500,
         slidesToShow,
         slidesToScroll: 1,
-        centerMode: true,
-        centerPadding,
+        // centerMode: true,
+        // centerPadding,
     };
 
     const handleOpenReview = (item: Testimonial) => {
@@ -147,7 +147,7 @@ function Testimonial() {
                         </button>
                     </div>
 
-                    <div className="cmn-right-align">
+                    {/* <div className="cmn-right-align"> */}
                         <Slider
                             {...slideConfig}
                             className={`carousel is_slick_dot is_white is_right_space ${styles.carousel}`} key={`${slidesToShow}-${centerPadding}`}>
@@ -227,7 +227,7 @@ function Testimonial() {
                                 </div>
                             ))}
                         </Slider>
-                    </div>
+                    {/* </div> */}
                     <div className="text-center is-exp-btn">
                         <button className="exp-btn is-white">Explore More <img src="/assets/images/exp-btn.svg" alt="" /></button>
                     </div>

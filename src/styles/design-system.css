@@ -223,8 +223,9 @@ label span{ color:#FF0000; }
 .test-box .inn-pnl .info .left img{ max-width:18px; }
 .test-box .inn-pnl .info .left h6{ font-size:14px; font-weight:500; color:var(--up-gray); margin-bottom:0; }
 .test-box .inn-pnl .info .right{ display:flex; align-items:center; gap:0 15px; }
-.test-box .inn-pnl .info .right span.days{ font-size:14px; font-weight:500; color:var(--up-black); display:inline-block; background:#EEF9FF; border-radius:25px; padding:2px 10px; }
+.test-box .inn-pnl .info .right span.days{ font-size:14px; font-weight:500; color:var(--up-black); display:inline-block; }
 .test-box .inn-pnl .info .right span.lab{ font-size:14px; font-weight:500; color:var(--up-black); display:flex; align-items:center; gap:0 6px; }
+.test-box .inn-pnl .info .right span.lab img{ max-width:15px; }
 .test-box .btm-pnl{ display:flex; align-items:center; justify-content:space-between; padding:10px 15px; }
 .test-box .btm-pnl span.price{ font-size:18px; line-height:1; font-weight:500; color:var(--up-black); display:block; }
 .test-box .btm-pnl span.price del{ font-weight:400; font-size:13px; color:var(--up-gray); }

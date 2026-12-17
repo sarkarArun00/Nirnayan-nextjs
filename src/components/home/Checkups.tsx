@@ -37,7 +37,7 @@ const checkupData = [
 ];
 
 function Checkups() {
-    const { slidesToShow, centerPadding } = useResponsiveSlider({ desktop: 3, mediumLaptop: 3, smallLaptop: 2, tablet: 2, smallTablet: 1, mobile: 1, padding: { mobile: "0px"}, });
+    const { slidesToShow } = useResponsiveSlider({ desktop: 3, mediumLaptop: 3, smallLaptop: 2, tablet: 2, smallTablet: 1, mobile: 1, padding: { mobile: "0px"}, });
     const slideConfig = {
         dots: true,
         arrows: false,
@@ -46,8 +46,8 @@ function Checkups() {
         speed: 500,
         slidesToShow,
         slidesToScroll: 1,
-        centerMode: true,
-        centerPadding,
+        // centerMode: true,
+        // centerPadding,
     };
 
     return (
@@ -66,11 +66,11 @@ function Checkups() {
                             <span className="btn-text">View More</span>
                         </button>
                     </div>
-                    <div className="cmn-right-align">
+                    {/* <div className="cmn-right-align"> */}
                         <Slider
                             {...slideConfig}
                             className="is_slick_dot"
-                            key={`${slidesToShow}-${centerPadding}`}
+                            key={`${slidesToShow}`}
                         >
                             {checkupData.map((item) => (
                                 <div className="item" key={item.id}>
@@ -99,7 +99,7 @@ function Checkups() {
                                 </div>
                             ))}
                         </Slider>
-                    </div>
+                    {/* </div> */}
                 </div>
             </div>
         </>
