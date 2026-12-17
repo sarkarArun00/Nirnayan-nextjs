@@ -12,7 +12,7 @@ import Testimonial from "@/components/home/Testimonial";
 import Blog from "@/components/home/Blog";
 import PopularPackage from "@/components/home/PopularPackage";
 import PopularTest from "@/components/home/PopularTest";
-
+import useResponsiveSlider from "@/hooks/useResponsiveSlider";
 import {
   getInvestigationById,
   getRelatedInvestigations,
@@ -65,7 +65,7 @@ function TestDetail() {
     error: string;
   } | null>(null);
 
-  const related = relatedState?.key === relatedKey ? relatedState : null;
+  const related:any = relatedState?.key === relatedKey ? relatedState : null;
 
   useEffect(() => {
     if (productType !== "test" && productType !== "package") return;
@@ -100,27 +100,16 @@ function TestDetail() {
   }, [itemId, productType, relatedGroup, relatedKey]);
   const { openPatientModal } = usePatientSelection();
 
+  const { slidesToShow } = useResponsiveSlider({ desktop: 3, mediumLaptop: 3, smallLaptop: 2, tablet: 2, smallTablet:1, mobile: 1, });
+  const popular_slider = {
+    dots: true,
+    arrows: false,
+    infinite: (related?.length ?? 0) > slidesToShow,
+    autoplay: false,
+    speed: 500,
+    slidesToShow,
+  };
 
-      const popular_slider = {
-        dots: true,
-        arrows: false,
-        infinite: true,
-        autoplay: true,
-        speed: 500,
-        slidesToShow: 4,
-        slidesToScroll: 1,
-        centerMode: true,
-        centerPadding: "60px",
-        responsive: [
-          {
-            breakpoint: 768,
-            settings: {
-              slidesToShow: 1,
-            },
-          },
-        ],
-      };
-  
   useEffect(() => {
     const controller = new AbortController();
     const loadDetails = async () => {
@@ -216,7 +205,7 @@ function TestDetail() {
       window.removeEventListener("resize", checkPosition);
       document.body.classList.remove("active");
     };
-    
+
   }, [details]);
   // Sticky
 
@@ -339,7 +328,7 @@ function TestDetail() {
 
   return (
     <div className="main-block">
-      <div className="sticky-bar">
+      <div className="sticky-bar d-none">
         <div className="container">
           <div className="top-wrap">
             <div className="lt-side">
@@ -706,7 +695,7 @@ function TestDetail() {
                         <p>
                           <strong>Sample quantity:</strong>{" "}
                           {details.sample_quantity &&
-                          details.sample_quantity !== "0"
+                            details.sample_quantity !== "0"
                             ? details.sample_quantity
                             : "Not specified"}
                         </p>
@@ -1053,7 +1042,7 @@ function TestDetail() {
             </div>
             <div className="col-lg-4">
               <div className="most-book">
-                <h3>Quick Summary</h3>
+                <h3>Most Frequently Book Test</h3>
                 <div className="test-list">
                   <div className="test-card active">
                     <span className="test-name">{details.test_name}</span>
@@ -1106,11 +1095,19 @@ function TestDetail() {
         </div> */}
         <section
           id={isPackage ? "related-pkg" : "related-test"}
-          className={`ri-section${isPackage ? " ri-section--packages" : ""}`}
+          className={`related-test${isPackage ? " ri-section--packages" : ""}`}
           aria-busy={!related}
-          >
+        >
           <div className="container">
-            <h2>{isPackage ? "Related Packages" : "Related Tests"}</h2>
+            <div className="top-title">
+              <div className="left-pnl">
+                <h2>{isPackage ? "Related Packages" : "Related Tests"}</h2>
+                <p>Contact us for routine tests to specialized blood tests and make your tomorrow healthy</p>
+              </div>
+              <button className="expand-btn">
+                <span className="icon"><img src="/assets/images/exp-btn.svg" alt="" /></span>
+                <span className="btn-text">View More</span></button>
+            </div>
 
             {!related ? (
               <p role="status">Loading…</p>
@@ -1121,28 +1118,12 @@ function TestDetail() {
             ) : (
               <Slider
                 {...popular_slider}
-                className="ri-slider"
-                centerMode={false}
-                infinite={false}
-                autoplay={false}
-                slidesToShow={Math.min(isPackage ? 4 : 3, related.items.length)}
-                responsive={[
-                  {
-                    breakpoint: 1200,
-                    settings: {
-                      slidesToShow: Math.min(3, related.items.length),
-                    },
-                  },
-                  {
-                    breakpoint: 992,
-                    settings: {
-                      slidesToShow: Math.min(2, related.items.length),
-                    },
-                  },
-                  { breakpoint: 576, settings: { slidesToShow: 1 } },
-                ]}
+                className="is_slick_dot"
+                key={`${slidesToShow}`}
+              // slidesToShow={Math.min(isPackage ? 4 : 4, related.items.length)}
+
               >
-                {related.items.map((item) => {
+                {related.items.map((item:any) => {
                   const rawPrice =
                     item.finalAmount ?? item.offerAmount ?? item.mrpAmount;
                   const amount =
@@ -1170,113 +1151,276 @@ function TestDetail() {
                   };
 
                   return (
-                    <div className="ri-slide" key={item.id}>
-                      <article
-                        className={`ri-card ${isPackage ? "ri-package" : "ri-test"}`}
-                      >
-                        {isPackage ? (
-                          <Link
-                            href={href}
-                            className="ri-image"
-                            aria-label={`View ${item.test_name}`}
+                    <div className="cmn_padding" key={item.id}>
+                      {isPackage ? (
+                        <>
+                          <article
+                            className={`ri-card ${isPackage ? "pack-card" : "test-box"}`}
                           >
-                            <img
-                              src="/assets/images/pack-img.png"
-                              alt=""
-                              loading="lazy"
-                            />
-                            <span className="ri-badge">Related Package</span>
-                            {item.test_code && (
-                              <span className="ri-code">{item.test_code}</span>
-                            )}
-                          </Link>
-                        ) : (
-                          <div className="ri-banner">Related Test</div>
-                        )}
-
-                        <div className="ri-body">
-                          <h3>
-                            <Link href={href}>{item.test_name}</Link>
-                          </h3>
-
-                          {isPackage ? (
-                            <>
-                              <div className="ri-row">
-                                <span>Contains</span>
-                                <strong className="ri-count">
-                                  {item.testCount == null
-                                    ? "Not specified"
-                                    : `${item.testCount} ${item.testCount === 1 ? "Test" : "Tests"}`}
-                                </strong>
-                              </div>
-                              {groups.length > 0 && (
-                                <div className="ri-tags">
-                                  {groups.slice(0, 3).map((group, index) => (
-                                    <span key={`${group}-${index}`}>
-                                      {group}
-                                    </span>
-                                  ))}
-                                  {groups.length > 3 && (
-                                    <span>+{groups.length - 3} more</span>
+                            {isPackage ? (
+                              <Link
+                                href={href}
+                                className="image-section"
+                                aria-label={`View ${item.test_name}`}
+                              >
+                                <div className="img">
+                                  <img
+                                    src="/assets/images/pack-img.png"
+                                    alt=""
+                                    loading="lazy"
+                                  />
+                                  {item.test_code && (
+                                    <div className="img-lbl">{item.test_code}</div>
                                   )}
                                 </div>
-                              )}
-                            </>
-                          ) : (
-                            item.description && (
-                              <p className="ri-description">
-                                {item.description}
-                              </p>
-                            )
-                          )}
-
-                          <div className="ri-meta">
-                            <div className="ri-row">
-                              <span>
-                                <img src="/assets/images/home.svg" alt="" />{" "}
-                                Home Collection
-                              </span>
-                              <strong>
-                                {item.homeCollection === true
-                                  ? "Available"
-                                  : item.homeCollection === false
-                                    ? "Unavailable"
-                                    : "Not specified"}
-                              </strong>
-                            </div>
-                            <div className="ri-row">
-                              <span>
-                                <img src="/assets/images/report.svg" alt="" />{" "}
-                                Reports in
-                              </span>
-                              <strong>{formatTat(item.tat?.normalTat)}</strong>
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="ri-footer">
-                          <div>
-                            <strong className="ri-price">
-                              {hasPrice ? formatPrice(amount) : "See price"}
-                            </strong>
-                            {discount > 0 && (
-                              <span className="ri-saving">
-                                Save {discount}%
-                              </span>
+                                <div className="popular-badge">
+                                  <img alt="" src="/assets/images/fire.svg" />
+                                  <h6>Most Popular</h6>
+                                </div>
+                              </Link>
+                            ) : (
+                              <div className="ri-banner">Related Test</div>
                             )}
-                          </div>
-                          <Link href={href} className="ri-button">
-                            View Details
-                          </Link>
-                        </div>
-                      </article>
+
+                            <div className="ri-body">
+                              <h2 className="title">
+                                <Link href={href}><span>{item.test_name}</span></Link>
+                              </h2>
+
+                              {isPackage ? (
+                                <>
+                                  <div className="contains-row">
+                                    <h6>Contains</h6>
+                                    <div className="test-count">
+                                      <img alt="" src="/assets/images/laboratory.svg" />
+                                      <p>{item.testCount == null
+                                        ? "Not specified"
+                                        : `${item.testCount} ${item.testCount === 1 ? "Test" : "Tests"}`}</p>
+                                    </div>
+                                  </div>
+                                  {groups.length > 0 && (
+                                    <div className="tags">
+                                      {groups.slice(0, 3).map((group:any, index:any) => (
+                                        <span className="tag" key={`${group}-${index}`}>
+                                          {group}
+                                        </span>
+                                      ))}
+                                      {groups.length > 3 && (
+                                        <span className="tag">+{groups.length - 3} more</span>
+                                      )}
+                                    </div>
+                                  )}
+                                </>
+                              ) : (
+                                item.description && (
+                                  <p className="ri-description">
+                                    {item.description}
+                                  </p>
+                                )
+                              )}
+
+                              <div className="info-section">
+                                <div className="info-box">
+                                  <span className="info-icon">
+                                    <img src="/assets/images/microscope.svg" alt="" />
+                                  </span>
+                                  <div className="info-text">
+                                    <h6>Home Collection
+                                      <span>
+                                        {item.homeCollection === true
+                                          ? "Available"
+                                          : item.homeCollection === false
+                                            ? "Unavailable"
+                                            : "Not specified"}
+                                      </span>
+                                    </h6>
+                                  </div>
+                                </div>
+                                <div className="info-box">
+                                  <span className="info-icon">
+                                    <img src="/assets/images/calender.svg" alt="" />
+                                  </span>
+                                  <div className="info-text">
+                                    <h6>Report<span>{formatTat(item.tat?.normalTat)}</span></h6>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+
+                            <div className="price-section">
+                              <div className="flex-wrap">
+                                <div className="pr-sec">
+                                  <h5 className="price">{hasPrice ? formatPrice(amount) : "See price"}</h5>
+                                </div>
+                                {discount > 0 && (
+                                  <span className="discount">
+                                    Save {discount}%
+                                  </span>
+                                )}
+                              </div>
+                              <Link href={href} className="cmn_btn">
+                                View Details
+                              </Link>
+                            </div>
+                          </article>
+                        </>
+                      ) : (
+                        item.description && (
+                          <>
+                            <div className="item" key={item.id}>
+                              <div className="test-box">
+                                <div className="top-pnl">
+                                  <img src="/assets/images/fire.svg" alt="" />
+                                  <h6>
+                                    By Lungs Organs
+                                    {/* {filterType === "mostpopular"
+                                ? "Most Popular"
+                                : selectedOrgan?.name || "Test"} */}
+                                  </h6>
+                                </div>
+
+                                <div className="wh-block">
+                                  <Link
+                                    href={{
+                                      pathname: "/investigation-details",
+                                      query: {
+                                        product_type: "test",
+                                        item_id: String(item.id),
+                                      },
+                                    }}
+                                    // className="inn-pnl"
+                                    style={{
+                                      display: "block",
+                                      color: "inherit",
+                                      textDecoration: "none",
+                                    }}
+                                  >
+                                    <div className="inn-pnl">
+                                      <h2>
+                                        <span>{item.test_name}</span>
+                                      </h2>
+
+                                      <p>
+                                        {item.description ||
+                                          "No description available"}
+                                      </p>
+
+                                      {/* Report TAT */}
+                                      <div className="info">
+                                        <div className="left">
+                                          <img
+                                            src="/assets/images/report.svg"
+                                            alt=""
+                                          />
+
+                                          <h6>Report Available</h6>
+                                        </div>
+
+                                        <div className="right">
+                                          <span className="days">
+                                            {formatTat(item.tat?.normalTat)}
+                                          </span>
+                                        </div>
+                                      </div>
+
+                                      {/* Availability */}
+                                      <div className="info">
+                                        <div className="left">
+                                          <img src="/assets/images/ava.svg" alt="" />
+
+                                          <h6>Available</h6>
+                                        </div>
+
+                                        <div className="right">
+                                          {item.homeCollection && (
+                                            <span className="lab">
+                                              <img
+                                                src="/assets/images/home.svg"
+                                                alt=""
+                                              />
+                                              Home
+                                            </span>
+                                          )}
+                                        </div>
+                                      </div>
+                                    </div>
+
+                                    <div className="btm-pnl">
+                                      {/* <div className="d-flex align-items-center gap-2">
+                                <span className="price">
+                                  ₹{Number(test.mrpAmount || 0).toFixed(2)}
+                                </span>
+                              </div> */}
+                                      <div className="d-flex align-items-center gap-2">
+                                        {item.offerAmount ? (
+                                          <>
+                                            <span
+                                              className="price"
+                                              style={{
+                                                color: "#111",
+                                                fontWeight: 700,
+                                              }}
+                                            >
+                                              ₹{Number(item.offerAmount).toFixed(2)}{" "}
+                                              <del>
+                                                ₹
+                                                {Number(item.mrpAmount || 0).toFixed(
+                                                  2,
+                                                )}
+                                              </del>
+                                            </span>
+
+                                            {/* <span
+                                      style={{
+                                        color: "#e53935",
+                                        textDecoration: "line-through",
+                                        fontSize: "14px",
+                                      }}
+                                    >
+                                      ₹{Number(test.mrpAmount || 0).toFixed(2)}
+                                    </span> */}
+                                          </>
+                                        ) : (
+                                          <span className="price">
+                                            ₹{Number(item.mrpAmount || 0).toFixed(2)}
+                                          </span>
+                                        )}
+                                      </div>
+
+                                      {/* <button type="button" className="cmn_btn">
+                                Add to Cart
+                              </button> */}
+                                      <button
+                                        type="button"
+                                        className="cmn_btn"
+                                        onClick={() =>
+                                          openPatientModal({
+                                            id: item.id,
+                                            name: item.test_name,
+                                            productType: "test",
+                                            // price: item.mrpAmount,
+                                          })
+                                        }
+                                      >
+                                        Add to Cart
+                                      </button>
+                                    </div>
+                                  </Link>
+                                </div>
+                              </div>
+                            </div>
+                          </>
+                        )
+                      )}
                     </div>
+
                   );
                 })}
               </Slider>
             )}
           </div>
         </section>
+
         <div id="blog" className="blog">
           <Blog />
         </div>
