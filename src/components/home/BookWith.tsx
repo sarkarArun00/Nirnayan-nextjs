@@ -8,44 +8,51 @@ const slides = [
     {
         title: "Advanced Instruments",
         description: "Using updated equipment for accurate diagnosis",
-        imgSrc: "/assets/images/icons/with-icon1.png",
-        bgColor: "#ECF3FE",
+        imgSrc: "/assets/images/icons/with-icon1.svg",
+        bg: "/assets/images/icons/with-pttn1.svg",
+        bgColor: "#F9E8EA",
     },
     {
         title: "Affordable Test Pricing",
         description: "Get tests at an affordable price",
-        imgSrc: "/assets/images/icons/with-icon2.png",
-        bgColor: "#D9F3E5",
+        imgSrc: "/assets/images/icons/with-icon2.svg",
+        bg: "/assets/images/icons/with-pttn2.svg",
+        bgColor: "#D7E8F9",
     },
     {
         title: "High-Standard Quality Checks",
         description: "Maintain high-standard quality protocols for error-free reports",
-        imgSrc: "/assets/images/icons/with-icon3.png",
-        bgColor: "#F2F2F2",
+        imgSrc: "/assets/images/icons/with-icon3.svg",
+        bg: "/assets/images/icons/with-pttn3.svg",
+        bgColor: "#D6D2F9",
     },
     {
         title: "Fastest Report Delivery",
         description: "Receive faster, accurate reports, avoiding waiting time",
-        imgSrc: "/assets/images/icons/with-icon4.png",
-        bgColor: "#EDE6F3",
+        imgSrc: "/assets/images/icons/with-icon4.svg",
+        bg: "/assets/images/icons/with-pttn4.svg",
+        bgColor: "#EEF2CC",
     },
     {
         title: "NABL - Accredited Lab",
         description: "Trusted healthcare backed by NABL accreditation & stringent quality protocols",
-        imgSrc: "/assets/images/icons/with-icon5.png",
-        bgColor: "#FFFAE6",
+        imgSrc: "/assets/images/icons/with-icon5.svg",
+        bg: "/assets/images/icons/with-pttn5.svg",
+        bgColor: "#EEE4F9",
     },
     {
         title: "Convenient Home Sample Collection",
         description: "Forget waiting in a queue to get tests & diagnosis",
-        imgSrc: "/assets/images/icons/with-icon6.png",
-        bgColor: "#FFE6E6",
+        imgSrc: "/assets/images/icons/with-icon6.svg",
+        bg: "/assets/images/icons/with-pttn6.svg",
+        bgColor: "#F4D7C1",
     },
     {
         title: "Skilled Phlebotomists",
         description: "Ensuring patient comfort & safety with painless sample collection",
-        imgSrc: "/assets/images/icons/with-icon7.png",
-        bgColor: "#EDE6F3",
+        imgSrc: "/assets/images/icons/with-icon7.svg",
+        bg: "/assets/images/icons/with-pttn7.svg",
+        bgColor: "#E3FCF4",
     },
 ];
 
@@ -88,7 +95,8 @@ function BookWith() {
                                         className={`${styles.box} cmn_margin`}
                                         style={{ backgroundColor: slide.bgColor }}
                                     >
-                                        <img src={slide.imgSrc} alt={slide.title} />
+                                        <img className={`${styles.img_icon} ${styles[`img_icon${index + 1}`]}`} src={slide.imgSrc} alt={slide.title} />
+                                        <img className={styles.img_pttn} src={slide.bg} alt={slide.title} />
 
                                         <div className={styles["text-block"]}>
                                             <h5>{slide.title}</h5>
