@@ -1,5 +1,5 @@
 "use client";
-import React from 'react'
+import { useState, useEffect } from 'react';
 import styles from './BookWith.module.css';
 import Slider from 'react-slick';
 import useResponsiveSlider from '@/hooks/useResponsiveSlider';
@@ -57,7 +57,26 @@ const slides = [
 ];
 
 function BookWith() {
-    const { slidesToShow, centerPadding } = useResponsiveSlider({ desktop:4, mediumLaptop:3, smallLaptop:2, tablet:1, smallTablet: 1, mobile:1, padding: { mobile: "0", },});
+    const { slidesToShow: defaultSlides, centerPadding } = useResponsiveSlider({ desktop: 4, mediumLaptop: 2, smallLaptop: 2, tablet: 1, smallTablet: 1, mobile: 1, padding: { mobile: "0", }, });
+    const [slidesToShow, setSlidesToShow] = useState(defaultSlides);
+
+    useEffect(() => {
+        const updateSlides = () => {
+            const width = window.innerWidth;
+            if (width >= 1700) {
+                setSlidesToShow(4);
+            } else if (width >= 1366) {
+                setSlidesToShow(3);
+            } else if (width >= 1200) {
+                setSlidesToShow(2);
+            } else {
+                setSlidesToShow(defaultSlides);
+            }
+        };
+        updateSlides();
+        window.addEventListener("resize", updateSlides);
+        return () => window.removeEventListener("resize", updateSlides);
+    }, [defaultSlides]);
 
     const slideConfig = {
         dots: true,
