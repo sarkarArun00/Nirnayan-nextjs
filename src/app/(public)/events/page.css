@@ -12,7 +12,7 @@
 .our-eve .text-block p{ max-width:1000px; color:var(--up-gray); margin:0 auto; }
 
 .events-tabs{ display:flex; align-items:center; justify-content:center; margin:25px 0; }
-.events-tabs .tabs{ background:var(--up-gray3); border-radius:35px; padding:6px; }
+.events-tabs .tabs{ display:flex; background:var(--up-gray3); border-radius:35px; padding:6px; }
 .events-tabs .tabs button{ font-size:20px; line-height:1.2; color:var(--up-black); font-weight:600; border:none; background:none; border-radius:35px; transition:all 0.4s; padding:13px 30px; }
 .events-tabs .tabs button.active{ background:var(--up-black); color:var(--up-white); }
 
@@ -47,4 +47,15 @@
 
 /* Modal Css */
 
+@media screen and (max-width:1366px){
+    .events-tabs .tabs button {
+        font-size: 15px;
+    }
+}
 
+@media screen and (max-width:991px){
+    .eve-avout .text-block{ text-align:center; padding-top:30px; }
+    .event-info-card {
+        margin-bottom: 20px;
+    }
+}

@@ -713,8 +713,8 @@ ol.breadcrumb li.active{ color:var(--up-black); }
   }
   .cmn-backdrop .inn{ padding:15px; border-radius: 15px; }
   .cmn-backdrop .closeBtn {
-    top: 20px;
-    right: 20px;
+    top: 15px;
+    right: 15px;
   }
   .cmn-backdrop .header h4 {
     font-weight: 600;
