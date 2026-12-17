@@ -144,4 +144,60 @@ export async function getInvestigationById(
 }
 
 
+export type RelatedInvestigation = Pick<
+  InvestigationDetail,
+  "id" | "test_name"
+> & Partial<
+  Pick<
+    InvestigationDetail,
+    | "product_type"
+    | "test_code"
+    | "description"
+    | "tat"
+    | "mrpAmount"
+    | "offerAmount"
+    | "finalAmount"
+    | "testCount"
+    | "groupNames"
+    | "homeCollection"
+  >
+>;
+
+export async function getRelatedInvestigations(
+  group: number,
+  productType: "test" | "package",
+  signal?: AbortSignal,
+): Promise<RelatedInvestigation[]> {
+  const baseUrl = process.env.NEXT_PUBLIC_LIMS_API_BASE_URL?.trim();
+
+  if (!baseUrl) {
+    throw new Error("NEXT_PUBLIC_LIMS_API_BASE_URL is not configured.");
+  }
+
+  const response = await fetch(
+    `${baseUrl.replace(/\/+$/, "")}/global/investigation/getRelatedInvestigation`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        group,
+        product_type: productType,
+        popular_investigations: false,
+        page: 1,
+        limit: 10,
+      }),
+      cache: "no-store",
+      signal,
+    },
+  );
+
+  const result = await response.json().catch(() => null);
+
+  if (!response.ok || result?.success === false || !Array.isArray(result?.data)) {
+    throw new Error("Unable to load related investigations.");
+  }
+
+  return result.data;
+}
+
 

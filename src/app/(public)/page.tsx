@@ -20,7 +20,7 @@ export default function HomePage() {
       <HeroSection />
       <PopularTest />
       <BookWith />
-      <PopularPackage />
+      <PopularPackage section={0}/>
       <Checkups />
       <LifestylePackages />
       <Health />

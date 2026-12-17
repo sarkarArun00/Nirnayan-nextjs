@@ -23,7 +23,12 @@ interface Organ {
   icon: string;
 }
 
-function PopularPackage() {
+type PopularPackageProps = {
+  section?: number;
+};
+
+
+function PopularPackage({ section = 1 }: PopularPackageProps) {
   const { slidesToShow, centerPadding } = useResponsiveSlider({
     desktop: 5,
     mediumLaptop: 4,
@@ -340,48 +345,54 @@ function PopularPackage() {
               <span className="btn-text">View More</span>
             </button>
           </div>
+          {section === 0 && (
+            <>
+              <div className="organ-tabs-wrapper">
+                <div className="org-left">
+                  <div className="organ-tabs">
+                    {filterType !== "mostpopular" &&
+                      filterItems.map((item) => (
+                        <button
+                          key={`${filterType}-${item.id}`}
+                          type="button"
+                          className={`organ-tab ${
+                            selectedOrgan?.id === item.id ? "active" : ""
+                          }`}
+                          onClick={() => selectOrgan(item)}
+                        >
+                          <span className="icon">
+                            {item.icon && (
+                              <img
+                                src={getImageUrl(item.icon)}
+                                alt={item.name}
+                              />
+                            )}
+                          </span>
 
-          <div className="organ-tabs-wrapper">
-            <div className="org-left">
-              <div className="organ-tabs">
-                {filterType !== "mostpopular" &&
-                  filterItems.map((item) => (
-                    <button
-                      key={`${filterType}-${item.id}`}
-                      type="button"
-                      className={`organ-tab ${selectedOrgan?.id === item.id ? "active" : ""
-                        }`}
-                      onClick={() => selectOrgan(item)}
-                    >
-                      <span className="icon">
-                        {item.icon && (
-                          <img src={getImageUrl(item.icon)} alt={item.name} />
-                        )}
-                      </span>
+                          <span className="text">{item.name}</span>
+                        </button>
+                      ))}
+                  </div>
+                </div>
 
-                      <span className="text">{item.name}</span>
-                    </button>
-                  ))}
+                <div className="select-pnl">
+                  <select
+                    className="form-control form-select"
+                    value={filterType}
+                    onChange={handlePackageFilterChange}
+                  >
+                    <option value="mostpopular">Most Popular</option>
+
+                    <option value="organ">Organ Wise</option>
+
+                    <option value="condition">Condition Wise</option>
+
+                    <option value="department">Department Wise</option>
+                  </select>
+                </div>
               </div>
-            </div>
-
-            <div className="select-pnl">
-              <select
-                className="form-control form-select"
-                value={filterType}
-                onChange={handlePackageFilterChange}
-              >
-                <option value="mostpopular">Most Popular</option>
-
-                <option value="organ">Organ Wise</option>
-
-                <option value="condition">Condition Wise</option>
-
-                <option value="department">Department Wise</option>
-              </select>
-            </div>
-          </div>
-
+            </>
+          )}
           <div className="cmn-right-align">
             {packageLoading ? (
               <div className="text-center py-5">
@@ -560,7 +571,7 @@ function PopularPackage() {
 
                             {item.offerAmount &&
                               Number(item.finalAmount) <
-                              Number(item.mrpAmount) && (
+                                Number(item.mrpAmount) && (
                                 <h6 className="old-price">
                                   ₹{Number(item.mrpAmount).toFixed(2)}
                                 </h6>

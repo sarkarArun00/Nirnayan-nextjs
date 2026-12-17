@@ -12,7 +12,13 @@ import Testimonial from "@/components/home/Testimonial";
 import Blog from "@/components/home/Blog";
 import PopularPackage from "@/components/home/PopularPackage";
 import PopularTest from "@/components/home/PopularTest";
-import { InvestigationDetail, getInvestigationById } from "@/services/investigation.service";
+
+import {
+  getInvestigationById,
+  getRelatedInvestigations,
+  type InvestigationDetail,
+  type RelatedInvestigation,
+} from "@/services/investigation.service";
 
 type DetailLoadState = {
   requestKey: string;
@@ -47,8 +53,74 @@ function TestDetail() {
   const [loadState, setLoadState] = useState<DetailLoadState | null>(null);
   const current = loadState?.requestKey === requestKey ? loadState : null;
   const details = current?.detail ?? null;
+  const productType = details?.product_type;
+  const groupParam = Number(searchParams?.get("group"));
+  const relatedGroup =
+    Number.isSafeInteger(groupParam) && groupParam > 0 ? groupParam : 39;
+
+  const relatedKey = `${requestKey}:${relatedGroup}:${productType}`;
+  const [relatedState, setRelatedState] = useState<{
+    key: string;
+    items: RelatedInvestigation[];
+    error: string;
+  } | null>(null);
+
+  const related = relatedState?.key === relatedKey ? relatedState : null;
+
+  useEffect(() => {
+    if (productType !== "test" && productType !== "package") return;
+
+    const controller = new AbortController();
+
+    getRelatedInvestigations(relatedGroup, productType, controller.signal)
+      .then((items) => {
+        if (controller.signal.aborted) return;
+
+        setRelatedState({
+          key: relatedKey,
+          items: items.filter(
+            (item) =>
+              Number(item.id) !== itemId &&
+              (!item.product_type || item.product_type === productType),
+          ),
+          error: "",
+        });
+      })
+      .catch(() => {
+        if (controller.signal.aborted) return;
+
+        setRelatedState({
+          key: relatedKey,
+          items: [],
+          error: `Could not load related ${productType === "package" ? "packages" : "tests"}.`,
+        });
+      });
+
+    return () => controller.abort();
+  }, [itemId, productType, relatedGroup, relatedKey]);
   const { openPatientModal } = usePatientSelection();
 
+
+      const popular_slider = {
+        dots: true,
+        arrows: false,
+        infinite: true,
+        autoplay: true,
+        speed: 500,
+        slidesToShow: 4,
+        slidesToScroll: 1,
+        centerMode: true,
+        centerPadding: "60px",
+        responsive: [
+          {
+            breakpoint: 768,
+            settings: {
+              slidesToShow: 1,
+            },
+          },
+        ],
+      };
+  
   useEffect(() => {
     const controller = new AbortController();
     const loadDetails = async () => {
@@ -144,6 +216,7 @@ function TestDetail() {
       window.removeEventListener("resize", checkPosition);
       document.body.classList.remove("active");
     };
+    
   }, [details]);
   // Sticky
 
@@ -309,12 +382,21 @@ function TestDetail() {
             <li data-section="city-pricing">
               <Link href="#city-pricing">City Wise Pricing</Link>
             </li>
-            <li data-section="related-test">
+            {/* <li data-section="related-test">
               <Link href="#related-test">Related Test</Link>
             </li>
             <li data-section="related-pkg">
               <Link href="#related-pkg">Related Package</Link>
-            </li>
+            </li> */}
+            {isPackage ? (
+              <li data-section="related-pkg">
+                <Link href="#related-pkg">Popular Packages</Link>
+              </li>
+            ) : (
+              <li data-section="related-test">
+                <Link href="#related-test">Popular Tests</Link>
+              </li>
+            )}
             <li data-section="blog">
               <Link href="#blog">Blog</Link>
             </li>
@@ -624,7 +706,7 @@ function TestDetail() {
                         <p>
                           <strong>Sample quantity:</strong>{" "}
                           {details.sample_quantity &&
-                            details.sample_quantity !== "0"
+                          details.sample_quantity !== "0"
                             ? details.sample_quantity
                             : "Not specified"}
                         </p>
@@ -947,7 +1029,8 @@ function TestDetail() {
                       <tbody>
                         <tr>
                           <td>
-                            {details.test_name} in <span>{current.locationName}</span>
+                            {details.test_name} in{" "}
+                            <span>{current.locationName}</span>
                           </td>
                           <td>{formatPrice(price)}</td>
                         </tr>
@@ -1014,12 +1097,186 @@ function TestDetail() {
             </div>
           </div>
         </div>
-        <div id="related-test" className="related-test">
+
+        {/* <div id="related-test" className="related-test">
           <PopularTest section={2} />
         </div>
         <div id="related-pkg" className="related-pkg">
           <PopularPackage />
-        </div>
+        </div> */}
+        <section
+          id={isPackage ? "related-pkg" : "related-test"}
+          className={`ri-section${isPackage ? " ri-section--packages" : ""}`}
+          aria-busy={!related}
+          >
+          <div className="container">
+            <h2>{isPackage ? "Related Packages" : "Related Tests"}</h2>
+
+            {!related ? (
+              <p role="status">Loading…</p>
+            ) : related.error ? (
+              <p role="alert">{related.error}</p>
+            ) : related.items.length === 0 ? (
+              <p>No related {isPackage ? "packages" : "tests"} found.</p>
+            ) : (
+              <Slider
+                {...popular_slider}
+                className="ri-slider"
+                centerMode={false}
+                infinite={false}
+                autoplay={false}
+                slidesToShow={Math.min(isPackage ? 4 : 3, related.items.length)}
+                responsive={[
+                  {
+                    breakpoint: 1200,
+                    settings: {
+                      slidesToShow: Math.min(3, related.items.length),
+                    },
+                  },
+                  {
+                    breakpoint: 992,
+                    settings: {
+                      slidesToShow: Math.min(2, related.items.length),
+                    },
+                  },
+                  { breakpoint: 576, settings: { slidesToShow: 1 } },
+                ]}
+              >
+                {related.items.map((item) => {
+                  const rawPrice =
+                    item.finalAmount ?? item.offerAmount ?? item.mrpAmount;
+                  const amount =
+                    rawPrice == null || String(rawPrice).trim() === ""
+                      ? null
+                      : Number(rawPrice);
+                  const hasPrice =
+                    amount !== null && Number.isFinite(amount) && amount >= 0;
+                  const mrp = Number(item.mrpAmount);
+                  const discount =
+                    hasPrice && Number.isFinite(mrp) && mrp > amount
+                      ? Math.round((1 - amount / mrp) * 100)
+                      : 0;
+
+                  const groups = Array.isArray(item.groupNames)
+                    ? item.groupNames
+                    : [];
+                  const href = {
+                    pathname: "/investigation-details",
+                    query: {
+                      item_id: String(item.id),
+                      product_type: isPackage ? "package" : "test",
+                      group: String(relatedGroup),
+                    },
+                  };
+
+                  return (
+                    <div className="ri-slide" key={item.id}>
+                      <article
+                        className={`ri-card ${isPackage ? "ri-package" : "ri-test"}`}
+                      >
+                        {isPackage ? (
+                          <Link
+                            href={href}
+                            className="ri-image"
+                            aria-label={`View ${item.test_name}`}
+                          >
+                            <img
+                              src="/assets/images/pack-img.png"
+                              alt=""
+                              loading="lazy"
+                            />
+                            <span className="ri-badge">Related Package</span>
+                            {item.test_code && (
+                              <span className="ri-code">{item.test_code}</span>
+                            )}
+                          </Link>
+                        ) : (
+                          <div className="ri-banner">Related Test</div>
+                        )}
+
+                        <div className="ri-body">
+                          <h3>
+                            <Link href={href}>{item.test_name}</Link>
+                          </h3>
+
+                          {isPackage ? (
+                            <>
+                              <div className="ri-row">
+                                <span>Contains</span>
+                                <strong className="ri-count">
+                                  {item.testCount == null
+                                    ? "Not specified"
+                                    : `${item.testCount} ${item.testCount === 1 ? "Test" : "Tests"}`}
+                                </strong>
+                              </div>
+                              {groups.length > 0 && (
+                                <div className="ri-tags">
+                                  {groups.slice(0, 3).map((group, index) => (
+                                    <span key={`${group}-${index}`}>
+                                      {group}
+                                    </span>
+                                  ))}
+                                  {groups.length > 3 && (
+                                    <span>+{groups.length - 3} more</span>
+                                  )}
+                                </div>
+                              )}
+                            </>
+                          ) : (
+                            item.description && (
+                              <p className="ri-description">
+                                {item.description}
+                              </p>
+                            )
+                          )}
+
+                          <div className="ri-meta">
+                            <div className="ri-row">
+                              <span>
+                                <img src="/assets/images/home.svg" alt="" />{" "}
+                                Home Collection
+                              </span>
+                              <strong>
+                                {item.homeCollection === true
+                                  ? "Available"
+                                  : item.homeCollection === false
+                                    ? "Unavailable"
+                                    : "Not specified"}
+                              </strong>
+                            </div>
+                            <div className="ri-row">
+                              <span>
+                                <img src="/assets/images/report.svg" alt="" />{" "}
+                                Reports in
+                              </span>
+                              <strong>{formatTat(item.tat?.normalTat)}</strong>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="ri-footer">
+                          <div>
+                            <strong className="ri-price">
+                              {hasPrice ? formatPrice(amount) : "See price"}
+                            </strong>
+                            {discount > 0 && (
+                              <span className="ri-saving">
+                                Save {discount}%
+                              </span>
+                            )}
+                          </div>
+                          <Link href={href} className="ri-button">
+                            View Details
+                          </Link>
+                        </div>
+                      </article>
+                    </div>
+                  );
+                })}
+              </Slider>
+            )}
+          </div>
+        </section>
         <div id="blog" className="blog">
           <Blog />
         </div>
