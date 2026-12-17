@@ -195,8 +195,8 @@ export default function Header() {
       id: "quick-link",
       label: "Quick Link",
       content: [
-        { label: "Book Appointment", link: "/" },
-        { label: "Download Reports", link: "/" },
+        { label: "Book Appointment", link: "#" },
+        { label: "Download Reports", link: "#" },
         { label: "FAQs", link: "/faq" },
         { label: "Our Media", link: "/our-media" },
       ],
@@ -1305,10 +1305,11 @@ export default function Header() {
 
             <div
               className={styles["more-btns"]}
-              onClick={() => setIsOpens((prev) => !prev)}
+              onMouseEnter={() => setIsOpens(true)}
             >
-              <a href="#">
-                More <i className="fa-solid fa-chevron-down"></i>
+              <a href="#" onClick={(e) => e.preventDefault()}>
+                More
+                <i className={`fa-solid fa-chevron-down ${isOpens ? styles["rotate-arrow"] : ""}`} />
               </a>
             </div>
 
@@ -1356,7 +1357,6 @@ export default function Header() {
             )}
 
             {/* USER ACCOUNT DROPDOWN */}
-
             <div className={`user ${styles.user}`} ref={accountMenuRef}>
               <div className={styles.accountDropdown}>
                 {/* ACCOUNT TRIGGER */}
@@ -1461,6 +1461,7 @@ export default function Header() {
             <img src="/assets/images/menu-icon.svg" alt="" />
           </button>
         </div>
+
         <div className={`${styles["mob-show"]} d-block d-md-none`}>
           <div className="d-flex align-items-center justify-content-between">
             <div className={styles["location-mob"]} onClick={() => setIsLocation(true)}>
@@ -1496,7 +1497,6 @@ export default function Header() {
             <button className={styles['mic-mob']}><i className="fa-solid fa-microphone"></i></button>
           </div>
         </div>
-
         <div
           ref={menuRef}
           className={`${styles.sub_menu} ${isOpens ? styles.show : ""}`}

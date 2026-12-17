@@ -55,6 +55,7 @@ const formerSlides = [
 ];
 
 function Page() {
+    const [showMoreText, setShowMoreText] = useState(false);
     const [activeTab, setActiveTab] = useState<"upcoming" | "former">("upcoming");
     const activeSlides = activeTab === "upcoming" ? upcomingSlides : formerSlides;
     const [selectedEvent, setSelectedEvent] = useState<(typeof upcomingSlides)[number] | null>(null);
@@ -102,11 +103,14 @@ function Page() {
                         <img src="/assets/images/events-banner.jpg" alt="" />
                         <div className="text-block">
                             <h1><span>Events with </span>Nirnayan</h1>
-                            <p>
+                            <p className={showMoreText ? "expanded" : ""}>
                                 Explore our latest events, health camps, awareness
                                 programmes, and special activities. Together, we
                                 promote health awareness and build a healthier community.
                             </p>
+                            <button type="button" className="read-more-btn" onClick={() => setShowMoreText(!showMoreText)}>
+                                {showMoreText ? "See Less" : "See More"}
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -116,13 +120,13 @@ function Page() {
             <div className="eve-avout">
                 <div className="container">
                     <div className="row align-items-center">
-                        <div className="col-lg-6 col-md-6 col-sm-12">
+                        <div className="col-lg-6 col-md-12 col-sm-12">
                             <div className="img-block">
                                 <img src="/assets/images/events-img.png" alt="" />
                             </div>
                         </div>
 
-                        <div className="col-lg-6 col-md-6 col-sm-12">
+                        <div className="col-lg-6 col-md-12 col-sm-12">
                             <div className="text-block">
                                 <h2>Events with Nirnayan</h2>
                                 <p>
@@ -199,7 +203,7 @@ function Page() {
                                                     {item.description}
                                                 </p>
                                                 <div className="eve-footer d-flex align-items-center justify-content-between">
-                                                    <div className="eve-loc d-flex gap-2 align-items-center">
+                                                    <div className="eve-loc d-flex gap-2 align-items-center pe-2">
                                                         <i className="fa-solid fa-location-dot"></i>
                                                         <h6 className="m-0">{item.location}</h6>
                                                     </div>

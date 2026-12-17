@@ -3,7 +3,7 @@
 .lets-talk{ padding:var(--cmngap-btm) 0; }
 .lets-talk h2{ color:var(--up-black); font-weight:600; }
 .lets-talk p{ color:var(--up-gray); font-weight:400; }
-.lets-talk a.mail-txt{ font-size:24px; line-height:1.2; color:var(--up-black); font-weight:500; display:inline-block; border:1px solid var(--up-black); border-radius:35px; padding:15px 55px 15px 24px; margin-bottom:40px; background:url(/assets/images/right-arrow1.svg) no-repeat; background-position:90% center; transition:all 0.6s; }
+.lets-talk a.mail-txt{ font-size:20px; line-height:1.2; color:var(--up-black); font-weight:500; display:inline-block; border:1px solid var(--up-black); border-radius:35px; padding:15px 55px 15px 24px; margin-bottom:40px; background:url(/assets/images/right-arrow1.svg) no-repeat; background-position:90% center; transition:all 0.6s; }
 .lets-talk a.mail-txt:hover{ background-position:95% center; }
 .lets-talk label{ color:var(--up-gray); }
 .lets-talk ul.ph-pnl{ display:flex; flex-wrap:wrap; gap:8px 20px; margin-bottom:40px; }
@@ -16,8 +16,6 @@
 .lets-talk ul.social-pnl li a{ color:var(--up-black); transition:all 0.4s; }
 .lets-talk ul.social-pnl li a:hover{ color:var(--up-theme); }
 
-
-
 .contact-form{ border-left:1px solid var(--up-gray2); padding-left:35px; }
 .contact-form form{ box-shadow:0px 0px 4px 0px rgba(0,0,0,0.25); border-radius:15px; border-left:1px solid var(--up-gray2); padding:30px; }
 .contact-form h4{ color:var(--up-black); font-weight:600; }
@@ -27,4 +25,53 @@
 .presence-card h6{ font-weight:600; color:var(--up-black); margin-bottom:13px; }
 .presence-card p{ font-weight:400; color:var(--up-gray); margin-bottom:0; }
 
+.presence-pnl{ margin-top:45px; }
 
+@media screen and (max-width:1199px){
+    .lets-talk ul.ph-pnl {
+        gap: 8px 10px;
+        margin-bottom: 30px;
+    }
+    .lets-talk ul.social-pnl li {
+        font-size: 25px;
+    }
+}
+
+@media screen and (max-width:991px){
+    .lets-talk .text-block{ text-align:center; }
+    .lets-talk ul.ph-pnl {
+        gap:8px 15px; justify-content:center;
+    }
+    .lets-talk ul.ph-pnl li {
+        font-size: 16px;
+    }
+    .lets-talk ul.social-pnl {
+        gap:8px 15px; justify-content:center;
+    }
+    .lets-talk ul.social-pnl li {
+        font-size: 22px;
+    }
+    .contact-form h4{
+        text-align:center; padding-top:10px;
+    }
+    .contact-form {
+        border-left: none;
+        padding-left: 0;
+    }
+    .lets-talk a.mail-txt {
+        margin-bottom: 25px;
+        padding: 14px 55px 14px 20px;
+        font-size: 16px;
+    }
+
+
+}
+
+@media screen and (max-width:767px){
+    .contact-form .form-group {
+        margin-bottom: 10px;
+    }
+    .contact-form form {
+        padding:25px 20px;
+    }
+}
