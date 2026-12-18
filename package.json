@@ -11,6 +11,7 @@
   "dependencies": {
     "@fancyapps/ui": "^6.1.15",
     "bootstrap": "^5.3.8",
+    "dompurify": "^3.5.1",
     "iron-session": "^8.0.4",
     "leaflet": "^1.9.4",
     "next": "16.3.5",
