@@ -10,8 +10,7 @@ import Faq from "@/components/home/Faq";
 import BookWith from "@/components/home/BookWith";
 import Testimonial from "@/components/home/Testimonial";
 import Blog from "@/components/home/Blog";
-import PopularPackage from "@/components/home/PopularPackage";
-import PopularTest from "@/components/home/PopularTest";
+
 import useResponsiveSlider from "@/hooks/useResponsiveSlider";
 import {
   getInvestigationById,
@@ -19,6 +18,7 @@ import {
   type InvestigationDetail,
   type RelatedInvestigation,
 } from "@/services/investigation.service";
+import DOMPurify from "dompurify";
 
 type DetailLoadState = {
   requestKey: string;
@@ -43,6 +43,16 @@ function formatPrice(value: number): string {
   }).format(value);
 }
 
+type InvestigationB2CContent = {
+  id: number;
+  overview: string | null;
+  about: string | null;
+  faqs: {
+    question: string;
+    answer: string;
+  }[];
+};
+
 function TestDetail() {
   const searchParams = useSearchParams();
   const itemId = Number(
@@ -66,6 +76,109 @@ function TestDetail() {
   } | null>(null);
 
   const related: any = relatedState?.key === relatedKey ? relatedState : null;
+
+  const [b2cState, setB2cState] = useState<{
+    key: string;
+    data: InvestigationB2CContent | null;
+    error: string;
+  } | null>(null);
+
+  const currentB2C = b2cState?.key === requestKey ? b2cState : null;
+
+  const b2c = currentB2C?.data;
+  const b2cLoading = currentB2C === null;
+  const b2cError = currentB2C?.error || "";
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    const loadB2CContent = async () => {
+      try {
+        if (!Number.isSafeInteger(itemId) || itemId <= 0) {
+          throw new Error("Invalid investigation ID.");
+        }
+
+        const baseUrl = process.env.NEXT_PUBLIC_LIMS_API_BASE_URL?.trim();
+
+        if (!baseUrl) {
+          throw new Error("API base URL is not configured.");
+        }
+
+        const response = await fetch(
+          `${baseUrl.replace(/\/+$/, "")}/global/investigation/getInvestigationB2CDetailsById/${itemId}`,
+          {
+            method: "GET",
+            headers: { Accept: "application/json" },
+            cache: "no-store",
+            signal: controller.signal,
+          },
+        );
+
+        const result: {
+          status: number;
+          success: boolean;
+          message?: string;
+          data?: InvestigationB2CContent[];
+        } | null = await response.json().catch(() => null);
+
+        if (
+          !response.ok ||
+          Number(result?.status) !== 1 ||
+          result?.success !== true
+        ) {
+          throw new Error(
+            result?.message || "Unable to load test information.",
+          );
+        }
+
+        const content = Array.isArray(result.data)
+          ? result.data.find((item) => Number(item.id) === itemId)
+          : undefined;
+
+        if (!content) {
+          throw new Error("Test information is not available.");
+        }
+
+        const sanitizedContent: InvestigationB2CContent = {
+          ...content,
+          about: DOMPurify.sanitize(content.about || "", {
+            USE_PROFILES: { html: true },
+          }),
+          faqs: Array.isArray(content.faqs)
+            ? content.faqs.map((faq) => ({
+                question: faq.question,
+                answer: DOMPurify.sanitize(faq.answer || "", {
+                  USE_PROFILES: { html: true },
+                }),
+              }))
+            : [],
+        };
+
+        if (controller.signal.aborted) return;
+
+        setB2cState({
+          key: requestKey,
+          data: sanitizedContent,
+          error: "",
+        });
+      } catch (error: unknown) {
+        if (controller.signal.aborted) return;
+
+        setB2cState({
+          key: requestKey,
+          data: null,
+          error:
+            error instanceof Error
+              ? error.message
+              : "Unable to load test information.",
+        });
+      }
+    };
+
+    void loadB2CContent();
+
+    return () => controller.abort();
+  }, [itemId, requestKey]);
 
   useEffect(() => {
     if (productType !== "test" && productType !== "package") return;
@@ -382,10 +495,14 @@ function TestDetail() {
           </div>
           <ul>
             <li className={activeSection === "overview" ? "active" : ""}>
-              <button onClick={() => handleStickyNavigation("overview")}>Overview</button>
+              <button onClick={() => handleStickyNavigation("overview")}>
+                Overview
+              </button>
             </li>
             <li className={activeSection === "city-pricing" ? "active" : ""}>
-              <button onClick={() => handleStickyNavigation("city-pricing")}>City Wise Pricing</button>
+              <button onClick={() => handleStickyNavigation("city-pricing")}>
+                City Wise Pricing
+              </button>
             </li>
             {/* <li data-section="related-test">
               <button href="#related-test">Related Test</button>
@@ -395,18 +512,26 @@ function TestDetail() {
             </li> */}
             {isPackage ? (
               <li className={activeSection === "related-pkg" ? "active" : ""}>
-                <button onClick={() => handleStickyNavigation("related-pkg")}>Popular Packages</button>
+                <button onClick={() => handleStickyNavigation("related-pkg")}>
+                  Popular Packages
+                </button>
               </li>
             ) : (
               <li className={activeSection === "related-test" ? "active" : ""}>
-                <button onClick={() => handleStickyNavigation("related-test")}>Popular Tests</button>
+                <button onClick={() => handleStickyNavigation("related-test")}>
+                  Popular Tests
+                </button>
               </li>
             )}
             <li className={activeSection === "blog" ? "active" : ""}>
-              <button onClick={() => handleStickyNavigation("blog")}>Blog</button>
+              <button onClick={() => handleStickyNavigation("blog")}>
+                Blog
+              </button>
             </li>
             <li className={activeSection === "feedback" ? "active" : ""}>
-              <button onClick={() => handleStickyNavigation("feedback")}>Feedback</button>
+              <button onClick={() => handleStickyNavigation("feedback")}>
+                Feedback
+              </button>
             </li>
           </ul>
         </div>
@@ -698,28 +823,49 @@ function TestDetail() {
                   </div>
 
                   <div className="tab-content">
+                    {/* Test / Package Overview */}
                     {activeTab === 0 && (
                       <div>
                         <h3>
                           {isPackage ? "Package Overview" : "Test Overview"}
                         </h3>
-                        <p style={{ whiteSpace: "pre-line" }}>{fullText}</p>
-                        <p>
-                          <strong>Code:</strong>{" "}
-                          {details.test_code || "Not specified"}
-                        </p>
-                        <p>
-                          <strong>Sample quantity:</strong>{" "}
-                          {details.sample_quantity &&
-                            details.sample_quantity !== "0"
-                            ? details.sample_quantity
-                            : "Not specified"}
-                        </p>
-                        {details.tat?.urgentTat?.value && (
-                          <p>
-                            <strong>Urgent report:</strong>{" "}
-                            {formatTat(details.tat.urgentTat)}
+
+                        {b2cLoading ? (
+                          <p role="status">Loading overview...</p>
+                        ) : b2cError ? (
+                          <p className="text-danger" role="alert">
+                            {b2cError}
                           </p>
+                        ) : (
+                          <p style={{ whiteSpace: "pre-line" }}>
+                            {b2c?.overview?.trim() ||
+                              "Overview is not available."}
+                          </p>
+                        )}
+                      </div>
+                    )}
+
+                    {/* About this Test / Package */}
+                    {activeTab === 1 && (
+                      <div>
+                        <h3>
+                          {isPackage ? "About this package" : "About this test"}
+                        </h3>
+
+                        {b2cLoading ? (
+                          <p role="status">Loading information...</p>
+                        ) : b2cError ? (
+                          <p className="text-danger" role="alert">
+                            {b2cError}
+                          </p>
+                        ) : b2c?.about?.trim() ? (
+                          <div
+                            className="investigation-about"
+                            style={{ overflowX: "auto" }}
+                            dangerouslySetInnerHTML={{ __html: b2c.about }}
+                          />
+                        ) : (
+                          <p>Information is not available.</p>
                         )}
                       </div>
                     )}
@@ -896,124 +1042,68 @@ function TestDetail() {
                     )}
 
                     {activeTab === 4 && (
-                      <div className="accordion p-0" id="faqAccordion">
-                        <div className="accordion-item">
-                          <h2 className="accordion-header" id="headingOne">
-                            <button
-                              className="accordion-button"
-                              type="button"
-                              data-bs-toggle="collapse"
-                              data-bs-target="#collapseOne"
-                              aria-expanded="true"
-                              aria-controls="collapseOne"
-                            >
-                              How Can I Find Information On Tests And Packages?
-                            </button>
-                          </h2>
+                      <div>
+                        {b2cLoading ? (
+                          <p role="status">Loading FAQs...</p>
+                        ) : b2cError ? (
+                          <p className="text-danger" role="alert">
+                            {b2cError}
+                          </p>
+                        ) : b2c?.faqs?.length ? (
                           <div
-                            id="collapseOne"
-                            className="accordion-collapse collapse show"
-                            aria-labelledby="headingOne"
-                            data-bs-parent="#faqAccordion"
+                            key={requestKey}
+                            className="accordion p-0"
+                            id={`b2c-faq-${itemId}`}
                           >
-                            <div className="accordion-body">
-                              <p>
-                                You need to log in to{" "}
-                                <strong>www.nirnayanhealthcare.com</strong> and
-                                click on the option of “Patient” and you will
-                                get the information about that and also you can
-                                filter test and packages according to you.
-                              </p>
-                              <a href="#">Contact Us</a>
-                            </div>
-                          </div>
-                        </div>
-                        <div className="accordion-item">
-                          <h2 className="accordion-header" id="headingTwo">
-                            <button
-                              className="accordion-button collapsed"
-                              type="button"
-                              data-bs-toggle="collapse"
-                              data-bs-target="#collapseTwo"
-                              aria-expanded="false"
-                              aria-controls="collapseTwo"
-                            >
-                              How Can I Find Information On Tests And Packages?
-                            </button>
-                          </h2>
+                            {b2c.faqs.map((faq, index) => {
+                              const headingId = `b2c-heading-${itemId}-${index}`;
+                              const collapseId = `b2c-collapse-${itemId}-${index}`;
 
-                          <div
-                            id="collapseTwo"
-                            className="accordion-collapse collapse"
-                            aria-labelledby="headingTwo"
-                            data-bs-parent="#faqAccordion"
-                          >
-                            <div className="accordion-body">
-                              <p>
-                                You can find all test and package information
-                                from the Patient section of our website.
-                              </p>
-                              <a href="#">Contact Us</a>
-                            </div>
-                          </div>
-                        </div>
-                        <div className="accordion-item">
-                          <h2 className="accordion-header" id="headingThree">
-                            <button
-                              className="accordion-button collapsed"
-                              type="button"
-                              data-bs-toggle="collapse"
-                              data-bs-target="#collapseThree"
-                              aria-expanded="false"
-                              aria-controls="collapseThree"
-                            >
-                              How Can I Find Information On Tests And Packages?
-                            </button>
-                          </h2>
+                              return (
+                                <div
+                                  className="accordion-item"
+                                  key={collapseId}
+                                >
+                                  <h2
+                                    className="accordion-header"
+                                    id={headingId}
+                                  >
+                                    <button
+                                      type="button"
+                                      className={`accordion-button ${
+                                        index === 0 ? "" : "collapsed"
+                                      }`}
+                                      data-bs-toggle="collapse"
+                                      data-bs-target={`#${collapseId}`}
+                                      aria-expanded={index === 0}
+                                      aria-controls={collapseId}
+                                    >
+                                      {faq.question}
+                                    </button>
+                                  </h2>
 
-                          <div
-                            id="collapseThree"
-                            className="accordion-collapse collapse"
-                            aria-labelledby="headingThree"
-                            data-bs-parent="#faqAccordion"
-                          >
-                            <div className="accordion-body">
-                              <p>
-                                You can contact our support team for more
-                                information.
-                              </p>
-                              <a href="#">Contact Us</a>
-                            </div>
+                                  <div
+                                    id={collapseId}
+                                    className={`accordion-collapse collapse ${
+                                      index === 0 ? "show" : ""
+                                    }`}
+                                    aria-labelledby={headingId}
+                                    data-bs-parent={`#b2c-faq-${itemId}`}
+                                  >
+                                    <div
+                                      className="accordion-body"
+                                      dangerouslySetInnerHTML={{
+                                        __html: faq.answer,
+                                      }}
+                                    />
+                                  </div>
+                                </div>
+                              );
+                            })}
                           </div>
-                        </div>
-                        <div className="accordion-item">
-                          <h2 className="accordion-header" id="headingFour">
-                            <button
-                              className="accordion-button collapsed"
-                              type="button"
-                              data-bs-toggle="collapse"
-                              data-bs-target="#collapseFour"
-                              aria-expanded="false"
-                              aria-controls="collapseFour"
-                            >
-                              How Can I Find Information On Tests And Packages?
-                            </button>
-                          </h2>
-
-                          <div
-                            id="collapseFour"
-                            className="accordion-collapse collapse"
-                            aria-labelledby="headingFour"
-                            data-bs-parent="#faqAccordion"
-                          >
-                            <div className="accordion-body">
-                              <p>
-                                Please contact us for additional information.
-                              </p>
-                              <a href="#">Contact Us</a>
-                            </div>
-                          </div>
-                        </div>
+                        ) : (
+                          <p>No FAQs available.</p>
+                        )}
                       </div>
                     )}
                   </div>
@@ -1118,11 +1208,17 @@ function TestDetail() {
             <div className="top-title">
               <div className="left-pnl">
                 <h2>{isPackage ? "Related Packages" : "Related Tests"}</h2>
-                <p>Contact us for routine tests to specialized blood tests and make your tomorrow healthy</p>
+                <p>
+                  Contact us for routine tests to specialized blood tests and
+                  make your tomorrow healthy
+                </p>
               </div>
               <button className="expand-btn">
-                <span className="icon"><img src="/assets/images/exp-btn.svg" alt="" /></span>
-                <span className="btn-text">View More</span></button>
+                <span className="icon">
+                  <img src="/assets/images/exp-btn.svg" alt="" />
+                </span>
+                <span className="btn-text">View More</span>
+              </button>
             </div>
 
             {!related ? (
@@ -1136,8 +1232,7 @@ function TestDetail() {
                 {...popular_slider}
                 className="is_slick_dot"
                 key={`${slidesToShow}`}
-              // slidesToShow={Math.min(isPackage ? 4 : 4, related.items.length)}
-
+                // slidesToShow={Math.min(isPackage ? 4 : 4, related.items.length)}
               >
                 {related.items.map((item: any) => {
                   const rawPrice =
@@ -1186,7 +1281,9 @@ function TestDetail() {
                                     loading="lazy"
                                   />
                                   {item.test_code && (
-                                    <div className="img-lbl">{item.test_code}</div>
+                                    <div className="img-lbl">
+                                      {item.test_code}
+                                    </div>
                                   )}
                                 </div>
                                 <div className="popular-badge">
@@ -1200,7 +1297,9 @@ function TestDetail() {
 
                             <div className="ri-body">
                               <h2 className="title">
-                                <Link href={href}><span>{item.test_name}</span></Link>
+                                <Link href={href}>
+                                  <span>{item.test_name}</span>
+                                </Link>
                               </h2>
 
                               {isPackage ? (
@@ -1208,21 +1307,33 @@ function TestDetail() {
                                   <div className="contains-row">
                                     <h6>Contains</h6>
                                     <div className="test-count">
-                                      <img alt="" src="/assets/images/laboratory.svg" />
-                                      <p>{item.testCount == null
-                                        ? "Not specified"
-                                        : `${item.testCount} ${item.testCount === 1 ? "Test" : "Tests"}`}</p>
+                                      <img
+                                        alt=""
+                                        src="/assets/images/laboratory.svg"
+                                      />
+                                      <p>
+                                        {item.testCount == null
+                                          ? "Not specified"
+                                          : `${item.testCount} ${item.testCount === 1 ? "Test" : "Tests"}`}
+                                      </p>
                                     </div>
                                   </div>
                                   {groups.length > 0 && (
                                     <div className="tags">
-                                      {groups.slice(0, 3).map((group: any, index: any) => (
-                                        <span className="tag" key={`${group}-${index}`}>
-                                          {group}
-                                        </span>
-                                      ))}
+                                      {groups
+                                        .slice(0, 3)
+                                        .map((group: any, index: any) => (
+                                          <span
+                                            className="tag"
+                                            key={`${group}-${index}`}
+                                          >
+                                            {group}
+                                          </span>
+                                        ))}
                                       {groups.length > 3 && (
-                                        <span className="tag">+{groups.length - 3} more</span>
+                                        <span className="tag">
+                                          +{groups.length - 3} more
+                                        </span>
                                       )}
                                     </div>
                                   )}
@@ -1238,10 +1349,14 @@ function TestDetail() {
                               <div className="info-section">
                                 <div className="info-box">
                                   <span className="info-icon">
-                                    <img src="/assets/images/microscope.svg" alt="" />
+                                    <img
+                                      src="/assets/images/microscope.svg"
+                                      alt=""
+                                    />
                                   </span>
                                   <div className="info-text">
-                                    <h6>Home Collection
+                                    <h6>
+                                      Home Collection
                                       <span>
                                         {item.homeCollection === true
                                           ? "Available"
@@ -1254,10 +1369,18 @@ function TestDetail() {
                                 </div>
                                 <div className="info-box">
                                   <span className="info-icon">
-                                    <img src="/assets/images/calender.svg" alt="" />
+                                    <img
+                                      src="/assets/images/calender.svg"
+                                      alt=""
+                                    />
                                   </span>
                                   <div className="info-text">
-                                    <h6>Report<span>{formatTat(item.tat?.normalTat)}</span></h6>
+                                    <h6>
+                                      Report
+                                      <span>
+                                        {formatTat(item.tat?.normalTat)}
+                                      </span>
+                                    </h6>
                                   </div>
                                 </div>
                               </div>
@@ -1266,7 +1389,11 @@ function TestDetail() {
                             <div className="price-section">
                               <div className="flex-wrap">
                                 <div className="pr-sec">
-                                  <h5 className="price">{hasPrice ? formatPrice(amount) : "See price"}</h5>
+                                  <h5 className="price">
+                                    {hasPrice
+                                      ? formatPrice(amount)
+                                      : "See price"}
+                                  </h5>
                                 </div>
                                 {discount > 0 && (
                                   <span className="discount">
@@ -1342,7 +1469,10 @@ function TestDetail() {
                                       {/* Availability */}
                                       <div className="info">
                                         <div className="left">
-                                          <img src="/assets/images/ava.svg" alt="" />
+                                          <img
+                                            src="/assets/images/ava.svg"
+                                            alt=""
+                                          />
 
                                           <h6>Available</h6>
                                         </div>
@@ -1377,12 +1507,15 @@ function TestDetail() {
                                                 fontWeight: 700,
                                               }}
                                             >
-                                              ₹{Number(item.offerAmount).toFixed(2)}{" "}
+                                              ₹
+                                              {Number(item.offerAmount).toFixed(
+                                                2,
+                                              )}{" "}
                                               <del>
                                                 ₹
-                                                {Number(item.mrpAmount || 0).toFixed(
-                                                  2,
-                                                )}
+                                                {Number(
+                                                  item.mrpAmount || 0,
+                                                ).toFixed(2)}
                                               </del>
                                             </span>
 
@@ -1398,7 +1531,10 @@ function TestDetail() {
                                           </>
                                         ) : (
                                           <span className="price">
-                                            ₹{Number(item.mrpAmount || 0).toFixed(2)}
+                                            ₹
+                                            {Number(
+                                              item.mrpAmount || 0,
+                                            ).toFixed(2)}
                                           </span>
                                         )}
                                       </div>
@@ -1429,7 +1565,6 @@ function TestDetail() {
                         )
                       )}
                     </div>
-
                   );
                 })}
               </Slider>
