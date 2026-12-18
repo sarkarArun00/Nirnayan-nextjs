@@ -5,7 +5,7 @@ import {
   searchInvestigations,
   type SearchInvestigation,
 } from "@/services/investigation.service";
-
+import Link from "next/link";
 type Props = {
   stateId: number | null;
   onClose: () => void;
@@ -252,7 +252,7 @@ export default function InvestigationSearchModal({
             placeholder={
               isListening
                 ? "Listening..."
-                : "Search for Tests, Health Check-ups"
+                : "Search Tests & Packages"
             }
             aria-label="Search for tests and health check-ups"
             autoComplete="off"
@@ -272,7 +272,7 @@ export default function InvestigationSearchModal({
               className="lab-search-rx"
               aria-label="Upload prescription"
             >
-              <img src="/assets/images/rx.svg" alt="" />
+              <Link href="/upload-prescription"><img src="/assets/images/rx.svg" alt="" /></Link>
             </button>
             <span className="lab-search-line" />
             <button
@@ -300,40 +300,40 @@ export default function InvestigationSearchModal({
                 aria-hidden="true"
               />
             </button>
-            <button
+            {/* <button
               type="button"
               className="btn p-2"
               aria-label="Close search"
               onClick={onClose}
             >
               <i className="fa-solid fa-xmark" aria-hidden="true" />
-            </button>
+            </button> */}
           </div>
         </div>
 
         <div className="lab-search-content" aria-busy={isLoading}>
           <div role="status" aria-live="polite">
             {isListening && (
-              <p className="px-3 py-3 mb-0" style={{ color: "#08783f" }}>
+              <p className="text-center mb-0" style={{ color: "#08783f" }}>
                 Listening... Say a test or package name.
               </p>
             )}
             {voiceError && (
-              <p className="px-3 py-3 mb-0 text-danger">{voiceError}</p>
+              <p className="pb-1 mb-0 text-center text-danger">{voiceError}</p>
             )}
             {!hasLocation && (
-              <p className="px-3 py-4 mb-0">
+              <p className="text-center mb-0">
                 Select your location before searching.
               </p>
             )}
             {hasLocation && !query && !isListening && (
-              <p className="px-3 py-4 mb-0">
+              <p className="text-center mb-0">
                 Type a test or health package name to search.
               </p>
             )}
-            {isLoading && <p className="px-3 py-4 mb-0">Searching...</p>}
+            {isLoading && <p className="text-center mb-0">Searching...</p>}
             {query && currentResult?.error && (
-              <p className="px-3 py-4 mb-0 text-danger">
+              <p className="text-center text-danger">
                 {currentResult.error}
               </p>
             )}
@@ -341,7 +341,7 @@ export default function InvestigationSearchModal({
               currentResult &&
               !currentResult.error &&
               items.length === 0 && (
-                <p className="px-3 py-4 mb-0">
+                <p className="text-center mb-0">
                   No tests or packages found for “{query}”.
                 </p>
               )}

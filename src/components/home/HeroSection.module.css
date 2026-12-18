@@ -6,7 +6,7 @@
 
 .banner_action{ position:relative; z-index:1; max-width:1500px; width:100%; display:flex; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.2); box-shadow:0px 8px 40px 0px #C5C5C540; backdrop-filter:blur(5px); border-radius:100px; margin:-53px auto 50px; padding:14px 18px; }
 
-.test_search{ flex:1; height:65px; border:1px solid #D9F3E5; box-shadow:0px 0px 4px 0px #0000001F; border-radius:50px; display:flex; align-items:center; padding:0 12px; box-sizing:border-box; font-size:15px; background:var(--up-white); flex-shrink:0; }
+.test_search{ flex:1; height:65px; border:1px solid #D9F3E5; box-shadow:0px 0px 4px 0px #0000001F; border-radius:50px; display:flex; align-items:center; padding:0 20px; box-sizing:border-box; font-size:15px; background:var(--up-white); flex-shrink:0; }
 .test_search i:nth-child(1){ color:var(--up-gray); font-size:15px; margin-right:12px; }
 .test_search .mk-icon{ font-size:16px; color:var(--up-theme); }
 .test_search .search_text{ position:relative; color:var(--up-black); flex-shrink:0; }

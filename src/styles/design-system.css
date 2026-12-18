@@ -146,9 +146,9 @@ label span{ color:#FF0000; }
 .modal_backdrop{ position:fixed; inset:0; background:rgba(0,0,0,0.5); overflow-y:scroll; z-index:9999; padding:0 15px; }
 .lab-search-panel{ padding:30px; border-radius:35px; background:var(--up-white); width:570px; max-width:100%; max-height:600px; overflow:hidden; margin:20px auto; }
 .lab-search-panel .lab-search-field{ position:relative; margin-bottom:25px; }
-.lab-search-panel .lab-search-field .form-control{ height:48px; border:1px solid var(--up-black); border-radius:25px; padding:0 80px 0 55px }
+.lab-search-panel .lab-search-field .form-control{ height:48px; border:1px solid var(--up-black); border-radius:25px; padding:0 75px 0 45px }
 .lab-search-panel .lab-search-field .lab-search-symbol{ position:absolute; left:18px; top:15px; font-size:20px; color:var(--up-black); }
-.lab-search-panel .lab-search-field .flex-dv{ position:absolute; top:5px; right:15px; }
+.lab-search-panel .lab-search-field .flex-dv{ position:absolute; top:12px; right:15px; }
 .lab-search-panel .lab-search-field .flex-dv button{ padding:0; margin:0; background:none; border:0; }
 .lab-search-panel .lab-search-field .flex-dv .lab-search-mike{ font-size:18px; color:var(--up-black); }
 .lab-search-panel .lab-search-field .flex-dv .lab-search-line{ width:1px; background:#D9F3E5; height:20px; }

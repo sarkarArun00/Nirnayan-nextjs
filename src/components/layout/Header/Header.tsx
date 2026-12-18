@@ -1260,11 +1260,7 @@ export default function Header() {
                 <i className="fa-solid fa-chevron-down"></i>
               </div>
 
-              <div className={styles["test-search"]}>
-                <div className={styles.divider}></div>
-                <div
-                  className="d-flex align-items-center flex-grow-1"
-                  onClick={() => setIsSearch(true)}
+              <div className={styles["test-search"]} onClick={() => setIsSearch(true)}
                   role="button"
                   tabIndex={0}
                   onKeyDown={(e) => {
@@ -1272,7 +1268,10 @@ export default function Header() {
                       e.preventDefault();
                       setIsSearch(true);
                     }
-                  }}
+                  }}>
+                <div className={styles.divider}></div>
+                <div
+                  className="d-flex align-items-center flex-grow-1"
                 >
                   <span className={styles["search-text"]}>Search for</span>
                 </div>
