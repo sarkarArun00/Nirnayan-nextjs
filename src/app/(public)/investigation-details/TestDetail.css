@@ -1,5 +1,5 @@
 /* ==== Sticky bar Css Strt ==== */
-.sticky-bar{ width:100%; position:fixed; top:137px; left:0; z-index:99; background:var(--up-white); box-shadow:0 10px 10px 0 rgba(0,0,0,0.07); transform: translate3d(0, -15px, 0); opacity:0; visibility:hidden; pointer-events:none; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, visibility 0s linear 0.45s; will-change: transform, opacity;padding:20px 0 0; }
+.sticky-bar{ width:100%; position:fixed; top:var(--profile-sticky-top, 0px); left:0; z-index:99; background:var(--up-white); box-shadow:0 10px 10px 0 rgba(0,0,0,0.07); transform: translate3d(0, -15px, 0); opacity:0; visibility:hidden; pointer-events:none; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, visibility 0s linear 0.45s; will-change: transform, opacity;padding:20px 0 0; }
 body.active .sticky-bar{ transform:translate3d(0, 0, 0); opacity:1; visibility:visible; pointer-events:auto; transition:transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
 opacity 0.35s ease, visibility 0s; }
 .sticky-bar .top-wrap{display:flex; align-items:center; }
@@ -17,9 +17,10 @@ opacity 0.35s ease, visibility 0s; }
 .sticky-bar .top-wrap .rt-side .price-wrap span.price{ font-size:30px; line-height:1.2; font-weight:600; color:var(--up-black); }
 .sticky-bar .top-wrap .rt-side .price-wrap span.price del{ font-size:20px; font-weight:300; color:var(--up-gray); }
 .sticky-bar ul{ display:flex; align-items:center; gap:0 30px; padding-top:15px; }
-.sticky-bar ul li a{ color:var(--up-gray); font-weight:500; cursor:pointer; display:block; padding-bottom:10px; }
-.sticky-bar ul li.active a{ position:relative; color:var(--up-theme); }
-.sticky-bar ul li.active a:after{ position:absolute; content:""; left:0; bottom:0; width:100%; height:2px; background:var(--up-theme); }
+.sticky-bar ul li button{ position:relative; color:var(--up-gray); font-weight:500; cursor:pointer; display:block; border:0; background:none; padding:0 0 10px; }
+.sticky-bar ul li.active button{ color:var(--up-theme); }
+.sticky-bar ul li button:after{ position:absolute; content:""; left:0; bottom:0; width:0%; height:2px; background:var(--up-theme); transition:all 0.3s; }
+.sticky-bar ul li.active button:after{ width:100%; }
 /* ==== Sticky bar Css Strt ==== */
 
 /* ==== Test Banner Css Start ==== */

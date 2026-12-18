@@ -740,7 +740,7 @@ function PopularTest({ section = "all", hideButton = false, removeBg = false }: 
             <picture>
               <source
                 media="(max-width: 575px)"
-                srcSet="/assets/images/offer-banner2.png"
+                srcSet="/assets/images/offer-banner2.svg"
               />
               <img
                 src="/assets/images/offer-banner.svg"

@@ -1,5 +1,5 @@
 "use client";
-import React, { Suspense, useState, useEffect } from "react";
+import React, { Suspense, useState, useEffect, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import { usePatientSelection } from "@/components/common/PatientSelectionModal/PatientSelectionProvider";
 
@@ -65,7 +65,7 @@ function TestDetail() {
     error: string;
   } | null>(null);
 
-  const related:any = relatedState?.key === relatedKey ? relatedState : null;
+  const related: any = relatedState?.key === relatedKey ? relatedState : null;
 
   useEffect(() => {
     if (productType !== "test" && productType !== "package") return;
@@ -100,7 +100,7 @@ function TestDetail() {
   }, [itemId, productType, relatedGroup, relatedKey]);
   const { openPatientModal } = usePatientSelection();
 
-  const { slidesToShow } = useResponsiveSlider({ desktop: 3, mediumLaptop: 3, smallLaptop: 2, tablet: 2, smallTablet:1, mobile: 1, });
+  const { slidesToShow } = useResponsiveSlider({ desktop: 4, mediumLaptop: 3, smallLaptop: 2, tablet: 2, smallTablet: 1, mobile: 1, });
   const popular_slider = {
     dots: true,
     arrows: false,
@@ -154,59 +154,75 @@ function TestDetail() {
     return () => controller.abort();
   }, [itemId, requestKey]);
 
-  // Sticky
+  // Sticky Header
+  const sectionIds = [
+    "overview",
+    "city-pricing",
+    productType === "package" ? "related-pkg" : "related-test",
+    "blog",
+    "feedback",
+  ];
   useEffect(() => {
-    const section = document.querySelector(".our-section");
-    if (!section) return;
-    const checkPosition = () => {
-      const sectionTop = section.getBoundingClientRect().top;
+    let observer: ResizeObserver | null = null;
+    let animationFrame = 0;
+    const handleScroll = () => {
+      const section = document.querySelector(".our-section");
       const header = document.querySelector("header");
-      const headerBottom = header ? header.getBoundingClientRect().bottom : 80;
-      const isActive = sectionTop <= headerBottom;
+      if (!section || !header) return;
+      const headerRect = header.getBoundingClientRect();
+      const sectionRect = section.getBoundingClientRect();
+      const headerBottom = headerRect.bottom;
+      document.documentElement.style.setProperty(
+        "--profile-sticky-top",
+        `${headerBottom}px`
+      );
+      const isActive = sectionRect.top <= headerBottom;
       document.body.classList.toggle("active", isActive);
-      const stickyBar = document.querySelector(".sticky-bar");
-      if (stickyBar) {
-        const stickyBottom = stickyBar.getBoundingClientRect().bottom;
-        const activationPoint = stickyBottom + 10;
-
-        const sectionIds = [
-          "overview",
-          "city-pricing",
-          "related-test",
-          "related-pkg",
-          "blog",
-          "feedback",
-        ];
-        let activeSection = "";
-        for (const id of sectionIds) {
-          const currentSection = document.getElementById(id);
-          if (
-            currentSection &&
-            currentSection.getBoundingClientRect().top <= activationPoint
-          ) {
-            activeSection = id;
-          } else if (currentSection) {
-            break;
-          }
-        }
-        document.querySelectorAll(".sticky-bar ul li").forEach((li) => {
-          li.classList.toggle(
-            "active",
-            li.getAttribute("data-section") === activeSection,
-          );
-        });
-      }
     };
-    window.addEventListener("scroll", checkPosition, { passive: true });
-    window.addEventListener("resize", checkPosition);
-    checkPosition();
+    const updatePosition = () => {
+      cancelAnimationFrame(animationFrame);
+      animationFrame = requestAnimationFrame(handleScroll);
+    };
+    // Initial check
+    updatePosition();
+    window.addEventListener("scroll", updatePosition, { passive: true });
+    window.addEventListener("resize", updatePosition);
+    observer = new ResizeObserver(updatePosition);
+    const header = document.querySelector("header");
+    if (header) observer.observe(header);
     return () => {
-      window.removeEventListener("scroll", checkPosition);
-      window.removeEventListener("resize", checkPosition);
+      cancelAnimationFrame(animationFrame);
+      window.removeEventListener("scroll", updatePosition);
+      window.removeEventListener("resize", updatePosition);
+      observer?.disconnect();
       document.body.classList.remove("active");
+      document.documentElement.style.removeProperty("--profile-sticky-top");
     };
-
-  }, [details]);
+  }, []);
+  // for ul li click thing Start
+  const [activeSection, setActiveSection] = useState("overview");
+  const stickyBarRef = useRef<HTMLDivElement>(null);
+  const handleStickyNavigation = (id: string) => {
+    const section = document.getElementById(id);
+    console.log("Clicked section:", id);
+    console.log("Found section:", section);
+    if (!section) return;
+    setActiveSection(id);
+    const stickyHeight =
+      stickyBarRef.current?.getBoundingClientRect().height ?? 0;
+    const headerHeight = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
+    const top =
+      window.scrollY +
+      section.getBoundingClientRect().top -
+      stickyHeight -
+      (document.body.classList.contains("active") ? headerHeight : 0) -
+      10;
+    window.scrollTo({
+      top,
+      behavior: "smooth",
+    });
+  };
+  // for ul li click thing End
   // Sticky
 
   const wpSlider = {
@@ -328,7 +344,7 @@ function TestDetail() {
 
   return (
     <div className="main-block">
-      <div className="sticky-bar d-none">
+      <div className="sticky-bar" ref={stickyBarRef}>
         <div className="container">
           <div className="top-wrap">
             <div className="lt-side">
@@ -365,32 +381,32 @@ function TestDetail() {
             </div>
           </div>
           <ul>
-            <li data-section="overview">
-              <Link href="#overview">Overview</Link>
+            <li className={activeSection === "overview" ? "active" : ""}>
+              <button onClick={() => handleStickyNavigation("overview")}>Overview</button>
             </li>
-            <li data-section="city-pricing">
-              <Link href="#city-pricing">City Wise Pricing</Link>
+            <li className={activeSection === "city-pricing" ? "active" : ""}>
+              <button onClick={() => handleStickyNavigation("city-pricing")}>City Wise Pricing</button>
             </li>
             {/* <li data-section="related-test">
-              <Link href="#related-test">Related Test</Link>
+              <button href="#related-test">Related Test</button>
             </li>
             <li data-section="related-pkg">
-              <Link href="#related-pkg">Related Package</Link>
+              <button href="#related-pkg">Related Package</button>
             </li> */}
             {isPackage ? (
-              <li data-section="related-pkg">
-                <Link href="#related-pkg">Popular Packages</Link>
+              <li className={activeSection === "related-pkg" ? "active" : ""}>
+                <button onClick={() => handleStickyNavigation("related-pkg")}>Popular Packages</button>
               </li>
             ) : (
-              <li data-section="related-test">
-                <Link href="#related-test">Popular Tests</Link>
+              <li className={activeSection === "related-test" ? "active" : ""}>
+                <button onClick={() => handleStickyNavigation("related-test")}>Popular Tests</button>
               </li>
             )}
-            <li data-section="blog">
-              <Link href="#blog">Blog</Link>
+            <li className={activeSection === "blog" ? "active" : ""}>
+              <button onClick={() => handleStickyNavigation("blog")}>Blog</button>
             </li>
-            <li data-section="feedback">
-              <Link href="#feedback">Feedback</Link>
+            <li className={activeSection === "feedback" ? "active" : ""}>
+              <button onClick={() => handleStickyNavigation("feedback")}>Feedback</button>
             </li>
           </ul>
         </div>
@@ -1123,7 +1139,7 @@ function TestDetail() {
               // slidesToShow={Math.min(isPackage ? 4 : 4, related.items.length)}
 
               >
-                {related.items.map((item:any) => {
+                {related.items.map((item: any) => {
                   const rawPrice =
                     item.finalAmount ?? item.offerAmount ?? item.mrpAmount;
                   const amount =
@@ -1200,7 +1216,7 @@ function TestDetail() {
                                   </div>
                                   {groups.length > 0 && (
                                     <div className="tags">
-                                      {groups.slice(0, 3).map((group:any, index:any) => (
+                                      {groups.slice(0, 3).map((group: any, index: any) => (
                                         <span className="tag" key={`${group}-${index}`}>
                                           {group}
                                         </span>

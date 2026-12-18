@@ -119,11 +119,11 @@ const investigations: Record<number, ReportInvestigation[]> = {
 };
 
 const openAuthModal = (type: "login" | "signup") => {
-    window.dispatchEvent(
-        new CustomEvent("authModal", {
-            detail: type,
-        })
-    );
+  window.dispatchEvent(
+    new CustomEvent("authModal", {
+      detail: type,
+    })
+  );
 };
 
 const sectionIds = ["information", "patient", "address", "report"];
@@ -586,17 +586,17 @@ export default function ProfilePage() {
             <h3>Please sign in</h3>
             <p>Sign in to view your profile.</p>
             <ul className="d-flex justify-content-center mt-4 gap-2">
-    <li>
-        <button className="cmn_btn" onClick={() => openAuthModal("login")}>
-            Sign In
-        </button>
-    </li>
-    <li>
-        <button className="sec_btn border-0" onClick={() => openAuthModal("signup")}>
-            Sign Up
-        </button>
-    </li>
-</ul>
+              <li>
+                <button className="cmn_btn" onClick={() => openAuthModal("login")}>
+                  Sign In
+                </button>
+              </li>
+              <li>
+                <button className="sec_btn border-0" onClick={() => openAuthModal("signup")}>
+                  Sign Up
+                </button>
+              </li>
+            </ul>
           </div>
         </div>
       </section>
