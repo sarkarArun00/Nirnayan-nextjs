@@ -53,12 +53,14 @@ type InvestigationB2CContent = {
   }[];
 };
 
+
 function TestDetail() {
   const searchParams = useSearchParams();
   const itemId = Number(
     searchParams?.get("item_id") ?? searchParams?.get("id"),
   );
   const [retryKey, setRetryKey] = useState(0);
+    const [showAllParameters, setShowAllParameters] = useState(false);
   const requestKey = `${itemId}:${retryKey}`;
   const [loadState, setLoadState] = useState<DetailLoadState | null>(null);
   const current = loadState?.requestKey === requestKey ? loadState : null;
@@ -455,6 +457,17 @@ function TestDetail() {
     });
   };
 
+
+
+
+  const parameters = Array.isArray(details?.parameters)
+    ? details.parameters
+    : [];
+
+  const visibleParameters = showAllParameters
+    ? parameters
+    : parameters.slice(0, 6);
+
   return (
     <div className="main-block">
       <div className="sticky-bar" ref={stickyBarRef}>
@@ -801,8 +814,8 @@ function TestDetail() {
                     </button>
 
                     <button
-                      className={activeTab === 2 ? "active" : ""}
-                      onClick={() => setActiveTab(2)}
+                      className={activeTab === 5 ? "active" : ""}
+                      onClick={() => setActiveTab(5)}
                     >
                       What’s Include
                     </button>
@@ -848,9 +861,9 @@ function TestDetail() {
                     {/* About this Test / Package */}
                     {activeTab === 1 && (
                       <div>
-                        <h3>
+                        {/* <h3>
                           {isPackage ? "About this package" : "About this test"}
-                        </h3>
+                        </h3> */}
 
                         {b2cLoading ? (
                           <p role="status">Loading information...</p>
@@ -870,14 +883,75 @@ function TestDetail() {
                       </div>
                     )}
 
-                    {/* {activeTab === 1 && (
-                      <div>
-                        <h3>
-                          {isPackage ? "About this package" : "About this test"}
-                        </h3>
-                        <p style={{ whiteSpace: "pre-line" }}>{fullText}</p>
+                    {activeTab === 5 && (
+                      <div className="parameters-section">
+                        {parameters.length > 0 ? (
+                          <>
+                            <h3 className="parameters-heading">
+                              {parameters.length} Test(s) Parameters
+                            </h3>
+
+                            <p className="parameters-subtitle">
+                              {details.test_name} includes {parameters.length}{" "}
+                              parameters
+                            </p>
+
+                            <div className="parameters-grid">
+                              {visibleParameters.map((parameter) => (
+                                <details
+                                  className="parameter-card"
+                                  key={parameter.id}
+                                >
+                                  <summary className="parameter-header">
+                                    <span className="parameter-icon">
+                                      <img
+                                        src="/assets/images/heart.png"
+                                        alt=""
+                                      />
+                                    </span>
+
+                                    <span className="parameter-name">
+                                      {parameter.parameter_name}
+                                    </span>
+
+                                    <span
+                                      className="parameter-arrow"
+                                      aria-hidden="true"
+                                    >
+                                      <i className="fa-solid fa-chevron-down" />
+                                    </span>
+                                  </summary>
+
+                                  <p className="parameter-description">
+                                    {parameter.description?.trim() ||
+                                      "Additional details are not available."}
+                                  </p>
+                                </details>
+                              ))}
+                            </div>
+
+                            {parameters.length > 6 && (
+                              <div className="parameters-action">
+                                <button
+                                  type="button"
+                                  className="cmn_btn"
+                                  aria-expanded={showAllParameters}
+                                  onClick={() =>
+                                    setShowAllParameters((value) => !value)
+                                  }
+                                >
+                                  {showAllParameters
+                                    ? "View Less Parameters"
+                                    : `View All ${parameters.length} Parameters`}
+                                </button>
+                              </div>
+                            )}
+                          </>
+                        ) : (
+                          <p>No parameters available.</p>
+                        )}
                       </div>
-                    )} */}
+                    )}
 
                     {activeTab === 2 && (
                       <div className="include">
@@ -1583,7 +1657,7 @@ function TestDetail() {
             </section>
           </>
         )}
-        
+
         <div id="blog" className="blog">
           <Blog />
         </div>

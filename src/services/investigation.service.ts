@@ -28,7 +28,10 @@ export type InvestigationSearchResponse = {
   };
 };
 
-
+export type Parameters = {
+  id: number;
+  parameter_name: string
+}
 
 export type InvestigationDetail = {
   id: number;
@@ -49,6 +52,7 @@ export type InvestigationDetail = {
   mrpAmount: number | string;
   offerAmount: number | string | null;
   finalAmount: number | string;
+  parameters: Parameters;
   sampleTypes: {
     id: number;
     sampleName: string;
