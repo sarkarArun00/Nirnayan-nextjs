@@ -1,10 +1,9 @@
-
 "use client";
-
 import { useState, useEffect } from "react";
 import "@fancyapps/ui/dist/fancybox/fancybox.css";
 import Slider from "react-slick";
 import Link from "next/link";
+import useResponsiveSlider from "@/hooks/useResponsiveSlider";
 import "./page.css";
 
 const awardData = [
@@ -70,8 +69,31 @@ const awardData = [
     },
 ];
 
+const galleryImages = [
+    {
+        id: 1,
+        image: "/assets/images/aw-img1.jpg",
+        title: "Award 1",
+    },
+    {
+        id: 2,
+        image: "/assets/images/aw-img1.jpg",
+        title: "Award 2",
+    },
+    {
+        id: 3,
+        image: "/assets/images/aw-img1.jpg",
+        title: "Award 3",
+    },
+    {
+        id: 4,
+        image: "/assets/images/aw-img1.jpg",
+        title: "Award 4",
+    },
+];
 
 function Page() {
+    const [showMoreText, setShowMoreText] = useState(false);
     const [activeYear, setActiveYear] = useState("All");
     const [hoverYear, setHoverYear] = useState("2025");
     const [activeAwardId, setActiveAwardId] = useState("2025-0");
@@ -123,31 +145,26 @@ function Page() {
         };
     }, []);
 
+    const { slidesToShow } = useResponsiveSlider({ desktop: 4, mediumLaptop: 3, smallLaptop: 2, tablet: 2, smallTablet: 1, mobile: 1, });
+
     const gallerySettings = {
+        dots: true,
+        arrows: false,
+        infinite: galleryImages.length > slidesToShow,
+        autoplay: true,
+        speed: 500,
+        slidesToShow,
+        slidesToScroll: 1,
+    };
+
+    const awardSliderSettings = {
         dots: true,
         arrows: false,
         infinite: false,
         speed: 500,
-        slidesToShow: 3,
+        slidesToShow: 1,
         slidesToScroll: 1,
-        autoplay: true,
-        centerMode: true,
-        centerPadding: "60px",
-        responsive: [
-            {
-                breakpoint: 991,
-                settings: {
-                    slidesToShow: 2,
-                },
-            },
-            {
-                breakpoint: 575,
-                settings: {
-                    slidesToShow: 1,
-                    arrows: false,
-                },
-            },
-        ],
+        adaptiveHeight: true,
     };
 
     return (
@@ -176,13 +193,16 @@ function Page() {
                         <img src="/assets/images/awards-banner.jpg" alt="" />
                         <div className="text-block">
                             <h1>News & Media</h1>
-                            <p>
+                            <p className={showMoreText ? "expanded" : ""}>
                                 Discover the latest updates, events, health awareness
                                 campaigns, and memorable moments from our diagnostic
                                 laboratory. Through our media gallery, we showcase our
                                 commitment to quality diagnostics, patient care, and
                                 community health.
                             </p>
+                            <button type="button" className="read-more-btn" onClick={() => setShowMoreText(!showMoreText)}>
+                                {showMoreText ? "See Less" : "See More"}
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -193,13 +213,13 @@ function Page() {
             <div className="aw-beyond">
                 <div className="container">
                     <div className="row align-items-center">
-                        <div className="col-lg-6 col-md-6 col-sm-12">
+                        <div className="col-lg-6 col-md-12 col-sm-12">
                             <div className="img-block">
                                 <img src="/assets/images/aw-img1.png" alt="" />
                             </div>
                         </div>
 
-                        <div className="col-lg-6 col-md-6 col-sm-12">
+                        <div className="col-lg-6 col-md-12 col-sm-12">
                             <div className="text-block">
                                 <h2>
                                     Explore Our Journey, Activities &{" "}
@@ -228,20 +248,42 @@ function Page() {
             <div className="aw-year">
                 <div className="container">
                     <h2 className="aw-title">Awards & Accolades</h2>
-                    <div className="aw-filter">
-                        {years.map((year) => (
-                            <button
-                                type="button"
-                                key={year}
-                                className={activeYear === year ? "active" : ""}
-                                onClick={() => handleYearFilter(year)}
-                            >
-                                <img src="/assets/images/aw-icon.png" alt="" />
-                                {year}
-                            </button>
-                        ))}
+                    <div className="aw-filter-wrap w-100">
+                        <div className="aw-filter">
+                            {years.map((year) => (
+                                <button
+                                    type="button"
+                                    key={year}
+                                    className={activeYear === year ? "active" : ""}
+                                    onClick={() => handleYearFilter(year)}
+                                >
+                                    <img src="/assets/images/aw-icon.png" alt="" />
+                                    {year}
+                                </button>
+                            ))}
+                        </div>
                     </div>
-                    <div className="row">
+                    <div className="aw-mobile-view d-block d-md-none">
+                        <Slider {...awardSliderSettings} className="is_slick_dot">
+                            {filteredAwards.flatMap((yearItem) =>
+                                yearItem.awards.map((award, index) => (
+                                    <div key={`${yearItem.year}-${index}`}>
+                                        <div className="aw-mobile-card">
+                                            <div className="aw-img-mob">
+                                                <img src={award.image} alt={award.title} />
+                                            </div>
+                                            <div className="aw-mobile-content">
+                                                <h3>{yearItem.year}</h3>
+                                                <h2>{award.title}</h2>
+                                                <p>{award.description}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))
+                            )}
+                        </Slider>
+                    </div>
+                    <div className="row d-none d-md-flex">
                         <div className="col-lg-8 col-md-8 col-sm-12">
                             <div className="timeline">
                                 <div className="timeline">
@@ -294,30 +336,19 @@ function Page() {
             <div className="our-gallery">
                 <div className="container">
                     <h2>Our Gallery</h2>
-                    <div className="cmn-right-align">
-                        <Slider {...gallerySettings} className="is_slick_dot">
-                            <div className="gallery-item cmn_padding">
-                                <a href="/assets/images/aw-img1.jpg" data-fancybox="gallery" data-caption="Award 1">
-                                    <img src="/assets/images/aw-img1.jpg" alt="Award 1" />
+                    <Slider {...gallerySettings} className="is_slick_dot" key={`${slidesToShow}`}>
+                        {galleryImages.map((item) => (
+                            <div className="gallery-item cmn_padding" key={item.id}>
+                                <a
+                                    href={item.image}
+                                    data-fancybox="gallery"
+                                    data-caption={item.title}
+                                >
+                                    <img src={item.image} alt={item.title} />
                                 </a>
                             </div>
-                            <div className="gallery-item cmn_padding">
-                                <a href="/assets/images/aw-img1.jpg" data-fancybox="gallery" data-caption="Award 2">
-                                    <img src="/assets/images/aw-img1.jpg" alt="Award 2" />
-                                </a>
-                            </div>
-                            <div className="gallery-item cmn_padding">
-                                <a href="/assets/images/aw-img1.jpg" data-fancybox="gallery" data-caption="Award 3">
-                                    <img src="/assets/images/aw-img1.jpg" alt="Award 3" />
-                                </a>
-                            </div>
-                            <div className="gallery-item cmn_padding">
-                                <a href="/assets/images/aw-img1.jpg" data-fancybox="gallery" data-caption="Award 3">
-                                    <img src="/assets/images/aw-img1.jpg" alt="Award 3" />
-                                </a>
-                            </div>
-                        </Slider>
-                    </div>
+                        ))}
+                    </Slider>
                 </div>
             </div>
             {/* Gallery End */}
