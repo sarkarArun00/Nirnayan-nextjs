@@ -300,7 +300,6 @@ function Page() {
             <div className="our-gallery">
                 <div className="container">
                     <h2>Our Gallery</h2>
-                    {/* <div className="cmn-right-align"> */}
                         <Slider {...gallerySettings} className="is_slick_dot" key={`${slidesToShow}`}>
                             {galleryImages.map((item) => (
                                 <div className="gallery-item cmn_padding" key={item.id}>
@@ -314,7 +313,6 @@ function Page() {
                                 </div>
                             ))}
                         </Slider>
-                    {/* </div> */}
                 </div>
             </div>
             {/* Gallery End */}
