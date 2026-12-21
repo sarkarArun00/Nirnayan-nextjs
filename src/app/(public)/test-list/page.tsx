@@ -906,7 +906,7 @@ const payload: {
 
       {/* Related Tests intentionally skipped until API is available */}
 
-      <div className="related-test">
+      <div className="is-related-test">
         {/* <div className="container">
           <div className="top-title">
             <div className="left-pnl">

@@ -1003,7 +1003,7 @@ export default function PackageListPage() {
         </div>
       </div>
 
-      <div className="related-test">
+      <div className="is-related-test">
         {/* <div className="container">
           <div className="top-title">
             <div className="left-pnl">

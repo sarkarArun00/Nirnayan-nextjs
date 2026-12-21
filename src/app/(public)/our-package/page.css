@@ -62,8 +62,8 @@
 
 /* ==== Search Result Css End ==== */
 
-.related-test{ padding:var(--cmngap-btm) 0; background:url("/assets/images/packagebg.jpg") 0 0 / cover no-repeat; }
-.related-test .top-title .left-pnl h2{ color:var(--up-white); }
-.related-test .top-title .left-pnl p{ color:var(--up-white); }
+.is-related-test{ padding:var(--cmngap-btm) 0; background:url("/assets/images/packagebg.jpg") 0 0 / cover no-repeat; }
+.is-related-test .top-title .left-pnl h2{ color:var(--up-white); }
+.is-related-test .top-title .left-pnl p{ color:var(--up-white); }
 
 .home-page-help{ max-width:85%; margin:0 auto 45px !important; }
