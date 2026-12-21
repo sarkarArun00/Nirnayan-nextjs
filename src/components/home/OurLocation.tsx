@@ -39,11 +39,13 @@ function OurLocation() {
     const [activeLocation, setActiveLocation] = useState(locations[0]);
     const [cityAnimating, setCityAnimating] = useState(false);
 
-    const handleAfterChange = (currentSlideIndex: any) => {
+    const handleAfterChange = (currentSlideIndex: number) => {
         const index = currentSlideIndex % locations.length;
+
         setActiveLocation(locations[index]);
 
         setCityAnimating(false);
+
         requestAnimationFrame(() => {
             setCityAnimating(true);
         });
@@ -53,14 +55,16 @@ function OurLocation() {
         window.open(item.map, '_blank', 'noopener,noreferrer');
     };
 
-    const { slidesToShow, centerPadding } = useResponsiveSlider({ desktop: 1, mediumLaptop: 1, smallLaptop: 1, tablet: 1, mobile: 1, padding: {
-      desktop: "100px",
-      mediumLaptop: "80px",
-      smallLaptop: "60px",
-      tablet: "40px",
-      smallTablet: "20px",
-      mobile: "20px",
-    }, });
+    const { slidesToShow, centerPadding } = useResponsiveSlider({
+        desktop: 1, mediumLaptop: 1, smallLaptop: 1, tablet: 1, mobile: 1, padding: {
+            desktop: "100px",
+            mediumLaptop: "80px",
+            smallLaptop: "60px",
+            tablet: "40px",
+            smallTablet: "20px",
+            mobile: "20px",
+        },
+    });
     const locationSlideConfig = {
         dots: true,
         arrows: false,
@@ -71,6 +75,7 @@ function OurLocation() {
         slidesToScroll: 1,
         centerMode: true,
         centerPadding,
+        afterChange: handleAfterChange,
     };
 
     const logoSlideConfig = {
@@ -83,7 +88,7 @@ function OurLocation() {
         speed: 500,
         cssEase: 'ease',
     };
-    
+
     return (
         <>
             <div className={styles.find_us}>
