@@ -1,10 +1,9 @@
-
 "use client";
-
 import { useState, useEffect } from "react";
 import "@fancyapps/ui/dist/fancybox/fancybox.css";
 import Slider from "react-slick";
 import Link from "next/link";
+import useResponsiveSlider from "@/hooks/useResponsiveSlider";
 import "./page.css";
 
 const awardData = [
@@ -70,6 +69,28 @@ const awardData = [
     },
 ];
 
+const galleryImages = [
+    {
+        id: 1,
+        image: "/assets/images/aw-img1.jpg",
+        title: "Award 1",
+    },
+    {
+        id: 2,
+        image: "/assets/images/aw-img1.jpg",
+        title: "Award 2",
+    },
+    {
+        id: 3,
+        image: "/assets/images/aw-img1.jpg",
+        title: "Award 3",
+    },
+    {
+        id: 4,
+        image: "/assets/images/aw-img1.jpg",
+        title: "Award 4",
+    },
+];
 
 function Page() {
     const [activeYear, setActiveYear] = useState("All");
@@ -123,31 +144,16 @@ function Page() {
         };
     }, []);
 
+    const { slidesToShow } = useResponsiveSlider({ desktop: 4, mediumLaptop: 3, smallLaptop: 2, tablet: 2, smallTablet:1, mobile: 1, });
+
     const gallerySettings = {
         dots: true,
         arrows: false,
-        infinite: false,
-        speed: 500,
-        slidesToShow: 3,
-        slidesToScroll: 1,
+        infinite: galleryImages.length > slidesToShow,
         autoplay: true,
-        centerMode: true,
-        centerPadding: "60px",
-        responsive: [
-            {
-                breakpoint: 991,
-                settings: {
-                    slidesToShow: 2,
-                },
-            },
-            {
-                breakpoint: 575,
-                settings: {
-                    slidesToShow: 1,
-                    arrows: false,
-                },
-            },
-        ],
+        speed: 500,
+        slidesToShow,
+        slidesToScroll: 1,
     };
 
     return (
@@ -294,30 +300,21 @@ function Page() {
             <div className="our-gallery">
                 <div className="container">
                     <h2>Our Gallery</h2>
-                    <div className="cmn-right-align">
-                        <Slider {...gallerySettings} className="is_slick_dot">
-                            <div className="gallery-item cmn_padding">
-                                <a href="/assets/images/aw-img1.jpg" data-fancybox="gallery" data-caption="Award 1">
-                                    <img src="/assets/images/aw-img1.jpg" alt="Award 1" />
-                                </a>
-                            </div>
-                            <div className="gallery-item cmn_padding">
-                                <a href="/assets/images/aw-img1.jpg" data-fancybox="gallery" data-caption="Award 2">
-                                    <img src="/assets/images/aw-img1.jpg" alt="Award 2" />
-                                </a>
-                            </div>
-                            <div className="gallery-item cmn_padding">
-                                <a href="/assets/images/aw-img1.jpg" data-fancybox="gallery" data-caption="Award 3">
-                                    <img src="/assets/images/aw-img1.jpg" alt="Award 3" />
-                                </a>
-                            </div>
-                            <div className="gallery-item cmn_padding">
-                                <a href="/assets/images/aw-img1.jpg" data-fancybox="gallery" data-caption="Award 3">
-                                    <img src="/assets/images/aw-img1.jpg" alt="Award 3" />
-                                </a>
-                            </div>
+                    {/* <div className="cmn-right-align"> */}
+                        <Slider {...gallerySettings} className="is_slick_dot" key={`${slidesToShow}`}>
+                            {galleryImages.map((item) => (
+                                <div className="gallery-item cmn_padding" key={item.id}>
+                                    <a
+                                        href={item.image}
+                                        data-fancybox="gallery"
+                                        data-caption={item.title}
+                                    >
+                                        <img src={item.image} alt={item.title} />
+                                    </a>
+                                </div>
+                            ))}
                         </Slider>
-                    </div>
+                    {/* </div> */}
                 </div>
             </div>
             {/* Gallery End */}
