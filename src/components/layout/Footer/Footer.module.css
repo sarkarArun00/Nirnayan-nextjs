@@ -153,7 +153,7 @@
   .up-footer .newsletter .inn{ padding:25px 20px; border-radius:15px; margin-bottom:-100px; }
   .up-footer .newsletter .inn h2{ margin-bottom:10px; }
   .up-footer .newsletter .inn h5{ font-size:15px; font-weight:400; margin-bottom:15px; }
-  .up-footer .top-block{ padding:140px 0 20px; border-color:35px 35px 0 0; }
+  .up-footer .top-block{ padding:140px 0 20px; border-radius:35px 35px 0 0; }
   .up-footer .exp-block{ border:0; }
   .feedback .top-sec .qr-wrap{ width:100%; flex-wrap:wrap; }
   .feedback .top-sec .qr-wrap .icon{ margin:0 auto 15px; }
