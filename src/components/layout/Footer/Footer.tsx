@@ -134,7 +134,7 @@ export default function Footer() {
                   </li>
 
                   <li>
-                    <a href="#">Contact Us</a>
+                    <a href="/contact-us">Contact Us</a>
                   </li>
                 </ul>
               </div>
@@ -232,7 +232,7 @@ export default function Footer() {
                   </li>
 
                   <li>
-                    <a href="/encyclopedia">Medical Encyclopedia</a>
+                    <a href="#">Medical Encyclopedia</a>
                   </li>
 
                   <li>

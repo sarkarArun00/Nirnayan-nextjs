@@ -1049,7 +1049,7 @@ export default function MyOrdersPage() {
                                 : "Track sample collection"}
                             </p>
                           </div>
-                          <div className="d-flex gap-3">
+                          <div className="d-flex gap-2">
                             <Link href="tel:+917001140151" className="call-btn"><i className="fa-solid fa-phone"></i></Link>
                             <button
                               type="button"

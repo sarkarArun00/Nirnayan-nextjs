@@ -56,6 +56,7 @@ const statsData = [
 ];
 
 function page() {
+    const [showMoreText, setShowMoreText] = useState(false);
     const [activeIndex, setActiveIndex] = useState<number>(0);
     const { slidesToShow, centerPadding } = useResponsiveSlider({ desktop: 2, mediumLaptop: 2, smallLaptop: 2, tablet: 2, mobile: 1, });
 
@@ -101,7 +102,10 @@ function page() {
                         <img src="/assets/images/association-banner.jpg" alt="" />
                         <div className="text-block">
                             <h1>Associations</h1>
-                            <p>Welcome to our association, a hub for a dynamic community committed to enhancing health and wellness. Our platform bridges healthcare professionals, patients, and health enthusiasts, united in the mission to elevate pathology standards</p>
+                            <p className={showMoreText ? "expanded" : ""}>Welcome to our association, a hub for a dynamic community committed to enhancing health and wellness. Our platform bridges healthcare professionals, patients, and health enthusiasts, united in the mission to elevate pathology standards</p>
+                            <button type="button" className="read-more-btn" onClick={() => setShowMoreText(!showMoreText)}>
+                                {showMoreText ? "See Less" : "See More"}
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -110,12 +114,12 @@ function page() {
             <div className="asso-page">
                 <div className="container">
                     <div className="row">
-                        <div className="col-lg-6 col-md-6 col-sm-12">
+                        <div className="col-lg-6 col-md-12 col-sm-12">
                             <div className="img-block">
                                 <img src="/assets/images/asso-img.png" alt="" />
                             </div>
                         </div>
-                        <div className="col-lg-6 col-md-6 col-sm-12">
+                        <div className="col-lg-6 col-md-12 col-sm-12">
                             <div className="text-block">
                                 <h2>Our Offering</h2>
                                 <p>Our vision is to make healthcare seamless for consumers in their homes by enabling doctors to treat their patients in real-time.</p>
@@ -164,17 +168,19 @@ function page() {
                     </div>
                     <div className="btm-block">
                         <h2>Uniting Forces for Growth</h2>
-                        <Slider {...logoSlideConfig} className="is_slick_dot d-block d-md-none">
-                            <div className="item w-100 text-center">
-                                <img className='m-auto' src="/assets/images/med-logo.png" alt="" />
-                            </div>
-                            <div className="item w-100 text-center">
-                                <img className='m-auto' src="/assets/images/exi-logo.png" alt="" />
-                            </div>
-                            <div className="item w-100 text-center">
-                                <img className='m-auto' src="/assets/images/health-logo.png" alt="" />
-                            </div>
-                        </Slider>
+                        <div className="is-aso-pg-slider">
+                            <Slider {...logoSlideConfig} className="is_slick_dot d-block d-md-none">
+                                <div className="item w-100 text-center">
+                                    <img className='m-auto' src="/assets/images/med-logo.png" alt="" />
+                                </div>
+                                <div className="item w-100 text-center">
+                                    <img className='m-auto' src="/assets/images/exi-logo.png" alt="" />
+                                </div>
+                                <div className="item w-100 text-center">
+                                    <img className='m-auto' src="/assets/images/health-logo.png" alt="" />
+                                </div>
+                            </Slider>
+                        </div>
                         <ul className='d-none d-md-flex'>
                             <li><img src="/assets/images/med-logo.png" alt="" /></li>
                             <li><img src="/assets/images/exi-logo.png" alt="" /></li>

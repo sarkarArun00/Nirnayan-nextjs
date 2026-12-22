@@ -14,7 +14,7 @@
 .ch-list .ch-item .ch-icon img{ width:38px; height:38px; object-fit:contain; }
 .ch-list .ch-item .why-choose-content{ flex:1; display:flex; flex-direction:column; gap:8px; }
 .ch-list .ch-item .why-choose-content h4{ color:var(--up-black); font-weight:600; margin-bottom:5px; }
-.ch-list .ch-item .why-choose-content p{ color:var(--up-gray); margin-bottom:0 !important; }
+.ch-list .ch-item .why-choose-content p{ text-align:left; color:var(--up-gray); margin-bottom:0 !important; }
 .ch-list .ch-item .ch-arrow{ width:48px; height:48px; min-width:48px; display:flex; align-items:center; justify-content:center; background:#edfff5; color:#111; border-radius:50%; font-size:17px; margin-left:15px; transition:all .3s ease; }
 .ch-list .ch-item.active .ch-arrow{ background:#d9fbe9; color:var(--up-theme); }
 .ch-list .ch-item .ch-header:hover .ch-arrow{ background:#d9fbe9; color:var(--up-theme); }
@@ -59,3 +59,63 @@
 .asso-asse .box .icon{ width:84px; height:84px; background:var(--up-secondiary); border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:15px; }
 .asso-asse .box h4{ color:var(--up-black); font-weight:600; margin-bottom:15px; }
 .asso-asse .box p{ color:var(--up-gray); font-weight:400; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; line-clamp:3; overflow:hidden; }
+
+@media screen and (max-width:1366px){
+    .asso-choose .text-block .stats-card {
+        padding-left: 20px;
+    }
+}
+
+@media screen and (max-width:991px){
+    .asso-page .text-block {
+        padding: 30px 0 0;
+    }
+    .asso-page .text-block h2{ text-align:center; }
+    .asso-page .text-block p{ text-align:center; }
+    .asso-choose .connect-section{ margin-top:30px; }
+    .asso-asse .grid_box {
+        grid-row-gap: 15px;
+        grid-column-gap: 15px;
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width:767px){
+    .ch-list .ch-item .ch-header {
+        padding:15px 15px;
+    }
+    .ch-list .ch-item .ch-icon {
+        width: 40px;
+        min-width: 40px;
+        height: 40px;
+    }
+    .ch-list .ch-item .ch-arrow {
+        width: 35px;
+        min-width: 35px;
+        height: 35px;
+        margin-left: 6px;
+        font-size: 16px;
+    }
+    .ch-list .ch-item .why-choose-content h4 {
+        font-size: 16px;
+    }
+    .slider-section::after{ display:none; }
+    .asso-choose .connect-section .connect-form-wrap {
+        padding: 30px 20px;
+    }
+    .asso-asse .grid_box {
+        grid-template-columns: repeat(1, 1fr);
+    }
+    .asso-asse .box {
+        text-align:center;
+        padding:25px 15px;
+    }
+    .asso-asse .box .icon {
+        width: 74px;
+        height: 74px;
+        margin: 0 auto 15px;
+    }
+    .asso-page .btm-block .is-aso-pg-slider{ padding-bottom:30px; }
+    .asso-page .btm-block ul{ margin-bottom: 0; }
+
+}
