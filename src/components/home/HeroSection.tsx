@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Slider from "react-slick";
-
+import Link from "next/link";
 import { getBannerContent } from "@/services/auth.service";
 
 import styles from "./HeroSection.module.css";
@@ -224,19 +224,25 @@ export default function HeroSection() {
             </div>
 
             <div className={styles.rt_side}>
-              <button type="button" className={styles.upload_btn}>
+              <Link href="/upload-prescription" className={styles.upload_btn}>
                 Upload Prescription
                 <img src="/assets/images/uppres.svg" alt="" />
-              </button>
+              </Link>
 
-              <button type="button" className={styles.report_btn}>
+              <Link href="#" className={styles.report_btn}>
                 Download Report
                 <img src="/assets/images/download.svg" alt="" />
-              </button>
+              </Link>
 
-              <a href="#" className={styles.wp_btn}>
+              <Link
+                href="https://wa.me/919147173465"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.wp_btn}
+                aria-label="Chat on WhatsApp"
+              >
                 <i className="fa-brands fa-whatsapp"></i>
-              </a>
+              </Link>
             </div>
           </div>
         </div>

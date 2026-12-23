@@ -23,5 +23,9 @@
 @media screen and (max-width:767px){
     .ac-milestone .text-block{
         padding-top:30px;
+        text-align:center;
+    }
+    .certificate-section h2{
+        text-align:center;
     }
 }

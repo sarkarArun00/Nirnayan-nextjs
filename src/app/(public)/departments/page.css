@@ -66,4 +66,12 @@
     .quality-asse .grid_box {
         grid-template-columns: repeat(1, 1fr);
     }
+    .quality-asse .box {
+        text-align:center;
+    }
+    .quality-asse .box .icon {
+        width: 74px;
+        height: 74px;
+        margin: 0 auto 15px;
+    }
 }

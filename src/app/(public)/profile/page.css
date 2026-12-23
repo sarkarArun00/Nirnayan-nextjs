@@ -223,4 +223,11 @@ body.active .sticky-bar{ opacity:1; visibility:visible; pointer-events:auto; tra
     .is-profile .info-box .title .left {
         width: 100%;
     }
+    .inv-card .inv-top .inv-user .inv-user-info .flex-dv {
+        gap: 5px 10px;
+        flex-wrap: wrap;
+    }
+    .inv-card .inv-top .inv-user .inv-user-info h4 {
+        width: 100%;
+    }
 }

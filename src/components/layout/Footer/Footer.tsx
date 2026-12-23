@@ -231,9 +231,9 @@ export default function Footer() {
                     <Link href="/our-package">Browse all Packages</Link>
                   </li>
 
-                  <li>
+                  {/* <li>
                     <a href="#">Medical Encyclopedia</a>
-                  </li>
+                  </li> */}
 
                   <li>
                     <Link href="/find-center">Find A Center</Link>

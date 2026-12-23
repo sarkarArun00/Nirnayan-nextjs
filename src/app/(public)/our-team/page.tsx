@@ -211,7 +211,7 @@ function Page() {
                     </div>
 
                     <div className="core-team-slider">
-                        <div className="cmn-right-align">
+                        {/* <div className="cmn-right-align"> */}
                             {filteredTeam.length > 0 ? (
                                 <Slider
                                     key={`${slidesToShow}`}
@@ -240,7 +240,7 @@ function Page() {
                             ) : (
                                 <p className="empty-state m-0">No team members found.</p>
                             )}
-                        </div>
+                        {/* </div> */}
                     </div>
                 </div>
             </section>
