@@ -55,12 +55,16 @@ type InvestigationB2CContent = {
 
 
 function TestDetail() {
+  const [isRequestCallOpen, setIsRequestCallOpen] = useState(false);
+  const handleCloseRequestCall = () => {
+    setIsRequestCallOpen(false);
+  };
   const searchParams = useSearchParams();
   const itemId = Number(
     searchParams?.get("item_id") ?? searchParams?.get("id"),
   );
   const [retryKey, setRetryKey] = useState(0);
-    const [showAllParameters, setShowAllParameters] = useState(false);
+  const [showAllParameters, setShowAllParameters] = useState(false);
   const requestKey = `${itemId}:${retryKey}`;
   const [loadState, setLoadState] = useState<DetailLoadState | null>(null);
   const current = loadState?.requestKey === requestKey ? loadState : null;
@@ -148,11 +152,11 @@ function TestDetail() {
           }),
           faqs: Array.isArray(content.faqs)
             ? content.faqs.map((faq) => ({
-                question: faq.question,
-                answer: DOMPurify.sanitize(faq.answer || "", {
-                  USE_PROFILES: { html: true },
-                }),
-              }))
+              question: faq.question,
+              answer: DOMPurify.sanitize(faq.answer || "", {
+                USE_PROFILES: { html: true },
+              }),
+            }))
             : [],
         };
 
@@ -341,7 +345,7 @@ function TestDetail() {
   // Sticky
 
   const wpSlider = {
-    dots: true,
+    dots: false,
     arrows: false,
     infinite: true,
     speed: 500,
@@ -349,6 +353,9 @@ function TestDetail() {
     slidesToScroll: 1,
     autoplay: true,
     autoplaySpeed: 3000,
+    draggable: true,
+    swipe: true,
+    touchMove: true,
   };
   const [isExpanded, setIsExpanded] = useState(false);
   const fullText =
@@ -700,65 +707,69 @@ function TestDetail() {
                 className="wp-slider is_slick_dot is-dtl-page"
               >
                 <div className="item">
-                  <div className="text-block">
-                    <div className="lt">
-                      <img src="/assets/images/dtl-icon2.svg" alt="" />
-                    </div>
-                    <div className="rt">
-                      <div className="inn">
-                        <h4>WhatsApp to Book Tests</h4>
-                        <p>
-                          explore Lab Tests, and schedule home <br />
-                          sample collection through WhatsApp.
-                        </p>
+                  <Link href="https://wa.me/919147173465" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" className="d-block">
+                    <div className="text-block">
+                      <div className="lt">
+                        <img src="/assets/images/dtl-icon2.svg" alt="" />
                       </div>
-                      <button className="arrow-btn">
-                        <svg
-                          width="18"
-                          height="18"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                        >
-                          <line x1="7" y1="17" x2="17" y2="7"></line>
-                          <polyline points="7 7 17 7 17 17"></polyline>
-                        </svg>
-                      </button>
+                      <div className="rt">
+                        <div className="inn">
+                          <h4>WhatsApp to Book Tests</h4>
+                          <p>
+                            explore Lab Tests, and schedule home <br />
+                            sample collection through WhatsApp.
+                          </p>
+                        </div>
+                        <button className="arrow-btn">
+                          <svg
+                            width="18"
+                            height="18"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                          >
+                            <line x1="7" y1="17" x2="17" y2="7"></line>
+                            <polyline points="7 7 17 7 17 17"></polyline>
+                          </svg>
+                        </button>
+                      </div>
                     </div>
-                  </div>
+                  </Link>
                 </div>
                 <div className="item">
-                  <div className="text-block">
-                    <div className="lt">
-                      <img src="/assets/images/dtl-icon3.svg" alt="" />
-                    </div>
-                    <div className="rt">
-                      <div className="inn">
-                        <h4>Call Us</h4>
-                        <p>
-                          Speak directly with our customer care <br />
-                          team.
-                        </p>
+                  <Link href="tel:+919147173465" className="d-block">
+                    <div className="text-block">
+                      <div className="lt">
+                        <img src="/assets/images/dtl-icon3.svg" alt="" />
                       </div>
-                      <button className="arrow-btn">
-                        <svg
-                          width="18"
-                          height="18"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                        >
-                          <line x1="7" y1="17" x2="17" y2="7"></line>
-                          <polyline points="7 7 17 7 17 17"></polyline>
-                        </svg>
-                      </button>
+                      <div className="rt">
+                        <div className="inn">
+                          <h4>Call Us</h4>
+                          <p>
+                            Speak directly with our customer care <br />
+                            team.
+                          </p>
+                        </div>
+                        <button className="arrow-btn">
+                          <svg
+                            width="18"
+                            height="18"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                          >
+                            <line x1="7" y1="17" x2="17" y2="7"></line>
+                            <polyline points="7 7 17 7 17 17"></polyline>
+                          </svg>
+                        </button>
+                      </div>
                     </div>
-                  </div>
+                  </Link>
                 </div>
                 <div className="item">
-                  <div className="text-block">
+                  <div className="text-block" onClick={() => setIsRequestCallOpen(true)}>
                     <div className="lt">
                       <img src="/assets/images/dtl-icon1.svg" alt="" />
                     </div>
@@ -1144,9 +1155,8 @@ function TestDetail() {
                                   >
                                     <button
                                       type="button"
-                                      className={`accordion-button ${
-                                        index === 0 ? "" : "collapsed"
-                                      }`}
+                                      className={`accordion-button ${index === 0 ? "" : "collapsed"
+                                        }`}
                                       data-bs-toggle="collapse"
                                       data-bs-target={`#${collapseId}`}
                                       aria-expanded={index === 0}
@@ -1158,9 +1168,8 @@ function TestDetail() {
 
                                   <div
                                     id={collapseId}
-                                    className={`accordion-collapse collapse ${
-                                      index === 0 ? "show" : ""
-                                    }`}
+                                    className={`accordion-collapse collapse ${index === 0 ? "show" : ""
+                                      }`}
                                     aria-labelledby={headingId}
                                     data-bs-parent={`#b2c-faq-${itemId}`}
                                   >
@@ -1308,7 +1317,7 @@ function TestDetail() {
                     {...popular_slider}
                     className="is_slick_dot"
                     key={`${slidesToShow}`}
-                    // slidesToShow={Math.min(isPackage ? 4 : 4, related.items.length)}
+                  // slidesToShow={Math.min(isPackage ? 4 : 4, related.items.length)}
                   >
                     {related.items.map((item: any) => {
                       const rawPrice =
@@ -1669,6 +1678,36 @@ function TestDetail() {
         </div>
         <Faq />
       </section>
+
+      {/* Request Call Back Content */}
+      <div
+        className={`cmn-backdrop request-call-back ${isRequestCallOpen ? "active" : ""}`}
+        onClick={handleCloseRequestCall}
+      >
+        <div className="inn" onClick={(e) => e.stopPropagation()}>
+          <button
+            type="button"
+            className="closeBtn"
+            onClick={handleCloseRequestCall}
+            aria-label="Close"
+          >
+            <i className="fa-solid fa-xmark"></i>
+          </button>
+          <div className="header">
+            <h4>Request a Callback</h4>
+            <p>Our health advisors will connect to understand your needs.</p>
+          </div>
+          <form>
+            <label>Enter Name</label>
+            <input type="text" placeholder="Enter Your Name" className="form-control mb-3" />
+            <label>Mobile Number</label>
+            <input type="text" placeholder="Enter 10 digit mobile number" className="form-control mb-3" />
+          </form>
+          <button className="cmn_btn w-100">Get a Callback</button>
+        </div>
+      </div>
+      {/* Request Call Back Content */}
+
     </div>
   );
 }
