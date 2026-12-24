@@ -1261,14 +1261,14 @@ export default function Header() {
               </div>
 
               <div className={styles["test-search"]} onClick={() => setIsSearch(true)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      setIsSearch(true);
-                    }
-                  }}>
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setIsSearch(true);
+                  }
+                }}>
                 <div className={styles.divider}></div>
                 <div
                   className="d-flex align-items-center flex-grow-1"
@@ -1620,6 +1620,17 @@ export default function Header() {
                     );
                   })}
                 </div>
+              </div>
+              <div className="col-xl-12 col-lg-12 col-md-12 col-sm-12 d-block d-md-none">
+                {!sessionLoading && loginSession && (
+                  <div className={styles.log_menu}>
+                    <ul>
+                      <li><Link href="/my-orders"> My Order</Link></li>
+                      <li><Link href="/upload-prescription">Prescriptions</Link></li>
+                      <li><Link href="#" onClick={handleLogout}>Logout</Link></li>
+                    </ul>
+                  </div>
+                )}
               </div>
               <div
                 className={`col-xl-4 col-lg-6 col-md-6 col-sm-12 ${styles.menu_column}`}

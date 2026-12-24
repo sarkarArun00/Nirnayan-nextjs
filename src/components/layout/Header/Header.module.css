@@ -238,7 +238,8 @@
 }
 
 @media screen and (max-width:991px){
-  .main-header .top-wrap p{ font-size:014px; }
+  .main-header .top-wrap p{ font-size:14px; }
+  .sub_menu{ padding:35px 0; }
 
 }
 
@@ -257,7 +258,7 @@
   .sub_menu h4{ display:none; }
   .sub_menu p{ display:none; }
   .sub_menu .flex_wrap{ display:none; }
-  .accordionContainer{ display:block; margin-bottom:30px; }
+  .accordionContainer{ display:block; margin-bottom:0; }
   .accordionContainer button{ position:relative; width:100%; font-size:15px; line-height:1.2; font-weight:600; color:var(--up-black); border:0; background:transparent; border-radius:10px; display:flex; align-items:center; justify-content:space-between; padding:13px 15px; margin-bottom:5px; }
   .accordionContainer button.activeHeader{ background:var(--up-black); color:var(--up-white); }
   .accordionContainer button i{ font-size:13px; transition: transform 0.3s ease; }
@@ -289,7 +290,7 @@
   .test-search-mob .mic-mob{ font-size:17px; color:var(--up-theme); border:0; background:none; padding:0; }
   .test-search-mob .mic-mob i{ color:var(--up-theme); }
   /* =================== */
-
-
+  .log_menu ul li a{ font-size:15px; line-height:1.2; font-weight:600; color:var(--up-black); display:block; border-bottom:1px solid var(--up-gray2); padding:13px 15px; margin-bottom:5px; }
+  .sub_menu .video{ margin-top:25px; }
 
 }

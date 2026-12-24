@@ -790,7 +790,7 @@ export default function CartPage() {
                       </div>
                       <div className="text">
                         <h6>{group.patient_name}</h6>
-                        <div className="d-flex gap-2">
+                        <div className="d-flex flex-wrap gap-1 gap-md-2">
                           <p>
                             <i className="fa-solid fa-venus-mars"></i>{" "}
                             {group.patient_age !== null &&
