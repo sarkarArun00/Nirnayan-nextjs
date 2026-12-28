@@ -1500,12 +1500,18 @@ export default function Header() {
           ref={menuRef}
           className={`${styles.sub_menu} ${isOpens ? styles.show : ""}`}
         >
-          <button
-            className={styles.close_btn}
-            onClick={() => setIsOpens(false)}
-          >
-            <i className="fa-solid fa-x"></i>
-          </button>
+          <div className="container d-flex align-items-center justify-content-between pb-2">
+            <div className={`${styles.moblogo} d-flex d-md-none align-items-center`}>
+              <img src="/assets/images/logo.png" alt="" />
+              <h4>Nirnayan</h4>
+            </div>
+            <button
+              className={styles.close_btn}
+              onClick={() => setIsOpens(false)}
+            >
+              <i className="fa-solid fa-x"></i>
+            </button>
+          </div>
           <div className="container">
             <div className={`row ${styles.row}`}>
               <div
