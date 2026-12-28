@@ -198,7 +198,7 @@ export default function ProfilePage() {
   // Sticky header Start
   useEffect(() => {
     if (loading || !user) return;
-    const profileSection = document.querySelector(".is-profile");
+    const profileSection = document.querySelector(".info-box");
     const header = document.querySelector("header");
     if (!profileSection || !header) {
       console.warn("Sticky header: profile section or header not found.");
