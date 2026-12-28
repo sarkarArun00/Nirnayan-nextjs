@@ -681,10 +681,10 @@ export default function ProfilePage() {
           </nav>
 
           {/* ==== PROFILE DETAILS ==== */}
-          <div className="profile-card">
+          <div className="profile-card-main">
             <div className="row">
               <div className="col-lg-7 col-md-7 col-sm-12">
-                <div className="d-flex align-items-center">
+                <div className="card-pro d-flex align-items-center">
                   <div className="profile-progress">
                     <div className="profile-progress-circle">
                       <svg className="progress-ring" viewBox="0 0 120 120">

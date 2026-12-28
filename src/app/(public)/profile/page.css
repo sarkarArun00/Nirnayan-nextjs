@@ -27,28 +27,28 @@ body.active .sticky-bar{ opacity:1; visibility:visible; pointer-events:auto; tra
 .sticky-bar ul li.active button:after{ width:100%; }
 
 /* ==== Profile Card Start ==== */
-.profile-card{ position:relative; background:url(/assets/images/profilebg.jpg) right top / cover; border-radius:25px; padding:40px 50px; margin-bottom:25px; }
-.profile-card img.hand-img{ position:absolute; right:0; bottom:0; }
+.profile-card-main{ position:relative; background:url(/assets/images/profilebg.jpg) right top / cover; border-radius:25px; overflow:hidden; padding:40px 50px; margin-bottom:25px; }
+.profile-card-main img.hand-img{ position:absolute; right:0; bottom:0; }
 .profile-progress{ position:relative; display:flex; align-items:center; justify-content:flex-start; border-radius:50%; width:max-content; }
-.profile-progress-circle{ width:120px; height:120px; position:relative; display:flex; align-items:center; justify-content:center; }
-.progress-ring{ position:absolute; width:100%; height:100%; transform:rotate(-90deg); }
-.progress-ring circle{ fill:none; stroke-width:4; }
-.progress-bg{ stroke:var(--up-white); }
-.progress-fill{ stroke:#00a957; stroke-linecap:round; stroke-dasharray:339.3; stroke-dashoffset:calc(339.3 - (339.3 * var(--progress) / 100)); transition:stroke-dashoffset .6s ease; }
-.profile-avatar{ width:96px; height:96px; border-radius:50%; overflow:hidden; display:flex; align-items:center; justify-content:center; background:#000; }
-.profile-avatar img{ width:100%; height:100%; object-fit:cover; }
-.profile-avatar span{ font-size:36px; font-weight:600; color:var(--up-white); }
-.profile-percentage{ position:absolute; bottom:0; left:50%; transform:translateX(-50%); background:#00b85a; color:var(--up-black); font-size:14px; font-weight:600; line-height:22px; padding:0 8px; border-radius:20px; z-index:2; }
-.profile-card .text-block{ width:calc(100% - 120px); padding-left:30px; }
-.profile-card .text-block h2{ font-weight:600; color:var(--up-black); display:flex; align-items:center; gap:0 10px; }
-.profile-card .text-block h2 span{ font-size:15px; line-height:1; color:var(--up-white); font-weight:400; background:var(--up-theme); border-radius:15px; display:inline-block; padding:5px 12px; }
-.profile-card .text-block p{ color:var(--up-black); font-weight:400; margin-bottom:15px; }
-.profile-card .text-block p i{ padding-right:8px; }
-.profile-card .text-block p img{ padding-left:6px; }
-.profile-card .text-block p:last-child{ margin-bottom:0; }
-.profile-card .questaions{ box-sizing:border-box; background:linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(0,166,81,0.2) 100%); border:1px solid rgba(255,255,255,0.4); border-radius:25px; padding:25px 30px; }
-.profile-card .questaions h3{ font-weight:600; color:var(--up-black); margin-bottom:15px; }
-.profile-card .questaions p{ color:var(--up-black); }
+.profile-card-main .profile-progress-circle{ width:120px; height:120px; position:relative; display:flex; align-items:center; justify-content:center; }
+.profile-card-main .progress-ring{ position:absolute; width:100%; height:100%; transform:rotate(-90deg); }
+.profile-card-main .progress-ring circle{ fill:none; stroke-width:4; }
+.profile-card-main .progress-bg{ stroke:var(--up-white); }
+.profile-card-main .progress-fill{ stroke:#00a957; stroke-linecap:round; stroke-dasharray:339.3; stroke-dashoffset:calc(339.3 - (339.3 * var(--progress) / 100)); transition:stroke-dashoffset .6s ease; }
+.profile-card-main .profile-avatar{ width:96px; height:96px; border-radius:50%; overflow:hidden; display:flex; align-items:center; justify-content:center; background:#000; }
+.profile-card-main .profile-avatar img{ width:100%; height:100%; object-fit:cover; }
+.profile-card-main .profile-avatar span{ font-size:36px; font-weight:600; color:var(--up-white); }
+.profile-card-main .profile-percentage{ position:absolute; bottom:0; left:50%; transform:translateX(-50%); background:#00b85a; color:var(--up-black); font-size:14px; font-weight:600; line-height:22px; padding:0 8px; border-radius:20px; z-index:2; }
+.profile-card-main .text-block{ width:calc(100% - 120px); padding-left:30px; }
+.profile-card-main .text-block h2{ font-weight:600; color:var(--up-black); display:flex; align-items:center; gap:0 10px; }
+.profile-card-main .text-block h2 span{ font-size:15px; line-height:1; color:var(--up-white); font-weight:400; background:var(--up-theme); border-radius:15px; display:inline-block; padding:5px 12px; }
+.profile-card-main .text-block p{ color:var(--up-black); font-weight:400; margin-bottom:15px; }
+.profile-card-main .text-block p i{ padding-right:8px; }
+.profile-card-main .text-block p img{ padding-left:6px; }
+.profile-card-main .text-block p:last-child{ margin-bottom:0; }
+.profile-card-main .questaions{ box-sizing:border-box; background:linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(0,166,81,0.2) 100%); border:1px solid rgba(255,255,255,0.4); border-radius:25px; padding:25px 30px; }
+.profile-card-main .questaions h3{ font-weight:600; color:var(--up-black); margin-bottom:15px; }
+.profile-card-main .questaions p{ color:var(--up-black); }
 /* ==== Profile Card End ==== */
 
 /* ==== Personal Information Start ==== */
@@ -133,10 +133,10 @@ body.active .sticky-bar{ opacity:1; visibility:visible; pointer-events:auto; tra
 /* ==== My Reports End ==== */
 
 @media screen and (max-width:1600px){
-    .profile-card {
+    .profile-card-main {
         padding: 30px 30px;
     }
-    .profile-card img.hand-img {
+    .profile-card-main img.hand-img {
         max-width: 200px;
     }
 
@@ -165,20 +165,29 @@ body.active .sticky-bar{ opacity:1; visibility:visible; pointer-events:auto; tra
 
 @media screen and (max-width:991px){
     .sticky-bar{ display:none; }
-    .profile-card {
+    .profile-card-main {
         padding: 20px;
     }
-    .profile-card img.hand-img {
+    .profile-card-main img.hand-img {
         display: none;
     }
-    .profile-card .text-block {
-        padding-left: 15px;
+    .profile-card-main .profile-progress-circle {
+        width: 100px;
+        height: 100px;
     }
-    .profile-card .text-block h2 {
+    .profile-card-main .profile-avatar {
+        width: 80px;
+        height: 80px;
+    }
+    .profile-card-main .text-block {
+        width: calc(100% - 100px);
+        padding-left: 10px;
+    }
+    .profile-card-main .text-block h2 {
         flex-wrap: wrap;
         gap: 7px;
     }
-    .profile-card .questaions {
+    .profile-card-main .questaions {
         padding: 20px 20px;
     }
     .is-profile .info-box {
@@ -206,8 +215,9 @@ body.active .sticky-bar{ opacity:1; visibility:visible; pointer-events:auto; tra
 }
 
 @media screen and (max-width:767px){
-    .profile-card .questaions {
+    .profile-card-main .questaions {
         margin-top: 15px;
+        text-align:center;
     }
     .subscription-checkbox {
         flex-shrink: 0;
@@ -229,5 +239,14 @@ body.active .sticky-bar{ opacity:1; visibility:visible; pointer-events:auto; tra
     }
     .inv-card .inv-top .inv-user .inv-user-info h4 {
         width: 100%;
+    }
+    .profile-card-main .card-pro{ flex-direction:column; }
+    .profile-card-main .text-block {
+        width: calc(100% - 0px);
+        padding: 15px 0 0;
+        text-align: center;
+    }
+    .profile-card-main .text-block h2 {
+        justify-content: center;
     }
 }
