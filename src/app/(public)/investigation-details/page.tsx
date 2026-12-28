@@ -860,11 +860,18 @@ function TestDetail() {
                           <p className="text-danger" role="alert">
                             {b2cError}
                           </p>
+                        ) : b2c?.overview?.trim() ? (
+                          <div
+                            className="ck-content investigation-overview"
+                            style={{ overflowX: "auto" }}
+                            dangerouslySetInnerHTML={{
+                              __html: DOMPurify.sanitize(b2c.overview, {
+                                USE_PROFILES: { html: true },
+                              }),
+                            }}
+                          />
                         ) : (
-                          <p style={{ whiteSpace: "pre-line" }}>
-                            {b2c?.overview?.trim() ||
-                              "Overview is not available."}
-                          </p>
+                          <p>Overview is not available.</p>
                         )}
                       </div>
                     )}

@@ -19,6 +19,7 @@ import {
   type CreatePatientPayload,
   type EditPatientPayload,
 } from "@/services/patient.service";
+import { useAlert } from "../Alert/AlertProvider";
 
 export type CartProduct = {
   id: number;
@@ -78,6 +79,8 @@ const [isPatientOnlyMode, setIsPatientOnlyMode] = useState(false);
     null,
   );
 
+
+
   const router = useRouter();
 
   const [selectedPatientId, setSelectedPatientId] = useState<number | null>(
@@ -112,6 +115,7 @@ const [isPatientOnlyMode, setIsPatientOnlyMode] = useState(false);
   const STATIC_SCHEMA_NAME = "nir1691144565";
   const STATIC_CENTRE_ID = 13;
 
+    const { showAlert } = useAlert();
 
   const [cartToast, setCartToast] = useState<{ message: string } | null>(null);
 
@@ -197,35 +201,46 @@ const [isPatientOnlyMode, setIsPatientOnlyMode] = useState(false);
     setEditingPatient(null);
     setPatientFormError("");
     setIsPatientOnlyMode(false);
+    
+
     try {
       const user = await getLoggedInUser();
 
-      if (user?.id) {
-        const defaultPatientKey = `nirnayan_default_patient_${user.id}`;
+      if (!user?.id) {
+        showAlert({
+          type: "warning",
+          title: "Login Required",
+          message: "Please log in to add tests or packages to your cart.",
+          buttonText: "OK",
+        });
 
-        const savedDefaultPatient = localStorage.getItem(defaultPatientKey);
-
-        if (savedDefaultPatient) {
-          const defaultPatient = JSON.parse(savedDefaultPatient) as TempPatient;
-
-          console.log("Using Default Patient:", defaultPatient);
-
-          await savePatientCart(defaultPatient, product);
-
-          return;
-        }
+        return;
       }
-    } catch (error) {
-      console.error("Unable to read default patient:", error);
+
+      const defaultPatientKey = `nirnayan_default_patient_${user.id}`;
+      const savedDefaultPatient = localStorage.getItem(defaultPatientKey);
+
+      if (savedDefaultPatient) {
+        const defaultPatient = JSON.parse(savedDefaultPatient) as TempPatient;
+
+        await savePatientCart(defaultPatient, product);
+        return;
+      }
+    } catch {
+      showAlert({
+        type: "error",
+        title: "Unable to Continue",
+        message: "Unable to process your request. Please try again.",
+        buttonText: "OK",
+      });
+
+      return;
     }
 
-    // No default patient → open modal normally
+    // Logged in, but no default patient: open patient selection.
     setSelectedProduct(product);
-
     setMode("choose");
-
     setSelectedPatientId(null);
-
     setMakeDefaultPatient(false);
 
     setNewPatient({
@@ -1082,3 +1097,7 @@ export function usePatientSelection() {
 
   return context;
 }
+function showAlert(arg0: { type: string; title: string; message: string; buttonText: string; }) {
+  throw new Error("Function not implemented.");
+}
+
