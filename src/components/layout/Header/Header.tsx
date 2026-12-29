@@ -1403,22 +1403,36 @@ export default function Header() {
                           <img src="/assets/images/profile.svg" alt="" />
                           My Profile
                         </Link>
-                        <Link href="/my-orders">
-                          <img src="/assets/images/orders.svg" alt="" /> My
-                          Order
+
+                        <Link
+                          href="/my-orders"
+                          onClick={() => setIsAccountMenuOpen(false)}
+                        >
+                          <img src="/assets/images/orders.svg" alt="" />
+                          My Order
                         </Link>
-                        <Link href="/upload-prescription">
-                          <img src="/assets/images/rx.svg" alt="" />{" "}
+
+                        <Link
+                          href="/upload-prescription"
+                          onClick={() => setIsAccountMenuOpen(false)}
+                        >
+                          <img src="/assets/images/rx.svg" alt="" />
                           Prescriptions
                         </Link>
-                        <Link href="#" onClick={handleLogout}>
-                          <img src="/assets/images/logout.svg" alt="" /> Logout
+
+                        <Link
+                          href="#"
+                          onClick={() => {
+                            setIsAccountMenuOpen(false);
+                            handleLogout();
+                          }}
+                        >
+                          <img src="/assets/images/logout.svg" alt="" />
+                          Logout
                         </Link>
                       </>
                     ) : (
                       <>
-                        {/* GUEST: SIGN IN */}
-
                         <button
                           type="button"
                           className={styles.accountMenuButton}
@@ -1431,8 +1445,6 @@ export default function Header() {
                           <img src="/assets/images/sign-in.svg" alt="" />
                           <span>Sign In</span>
                         </button>
-
-                        {/* GUEST: SIGN UP */}
 
                         <button
                           type="button"
@@ -1563,6 +1575,7 @@ export default function Header() {
                         >
                           <Link
                             href={linkItem.link}
+                            onClick={() => setIsOpens(false)}
                             className={`${styles.navLink} ${isActive ? styles.active : ""}`}
                           >
                             {linkItem.label}
@@ -1609,6 +1622,10 @@ export default function Header() {
                             <li key={i} className={styles.mobileLinkRow}>
                               <a
                                 href={linkItem.link}
+                                onClick={() => {
+                                  setIsOpens(false);
+                                  setMobileOpenIndex(null);
+                                }}
                                 className={styles.mobileNavLink}
                               >
                                 {linkItem.label}
@@ -1631,9 +1648,43 @@ export default function Header() {
                 {!sessionLoading && loginSession && (
                   <div className={styles.log_menu}>
                     <ul>
-                      <li><Link href="/my-orders"> My Order</Link></li>
-                      <li><Link href="/upload-prescription">Prescriptions</Link></li>
-                      <li><Link href="#" onClick={handleLogout}>Logout</Link></li>
+                      <li>
+                        <Link
+                          href="/my-orders"
+                          onClick={() => {
+                            setIsOpens(false);
+                            setMobileOpenIndex(null);
+                          }}
+                        >
+                          My Order
+                        </Link>
+                      </li>
+
+                      <li>
+                        <Link
+                          href="/upload-prescription"
+                          onClick={() => {
+                            setIsOpens(false);
+                            setMobileOpenIndex(null);
+                          }}
+                        >
+                          Prescriptions
+                        </Link>
+                      </li>
+
+                      <li>
+                        <Link
+                          href="#"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            setIsOpens(false);
+                            setMobileOpenIndex(null);
+                            handleLogout();
+                          }}
+                        >
+                          Logout
+                        </Link>
+                      </li>
                     </ul>
                   </div>
                 )}

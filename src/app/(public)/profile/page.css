@@ -217,7 +217,7 @@ body.active .sticky-bar{ opacity:1; visibility:visible; pointer-events:auto; tra
 @media screen and (max-width:767px){
     .profile-card-main .questaions {
         margin-top: 15px;
-        text-align:center;
+        text-align:center ;
     }
     .subscription-checkbox {
         flex-shrink: 0;

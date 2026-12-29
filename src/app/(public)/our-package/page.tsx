@@ -523,7 +523,7 @@ export default function PackageListPage() {
     (filterType === "organ" ||
       filterType === "condition" ||
       filterType === "department") &&
-    selectedFilter?.icon
+      selectedFilter?.icon
       ? getImageUrl(selectedFilter.icon)
       : "";
 
@@ -700,9 +700,8 @@ export default function PackageListPage() {
                           >
                             <button
                               type="button"
-                              className={`organ-item ${
-                                selectedFilter?.id === item.id ? "active" : ""
-                              }`}
+                              className={`organ-item ${selectedFilter?.id === item.id ? "active" : ""
+                                }`}
                               onClick={() => handleFilterItemClick(item)}
                               aria-pressed={selectedFilter?.id === item.id}
                             >
@@ -920,15 +919,13 @@ export default function PackageListPage() {
                         <div className="price-section">
                           <div className="flex-wrap">
                             <div className="pr-sec">
-                              <h3 className="price">
+                              <h5 className="price">
                                 ₹{finalPrice.toFixed(2)}
-                              </h3>
-
-                              {hasDiscount && (
-                                <h6 className="old-price">₹{mrp.toFixed(2)}</h6>
-                              )}
+                                {hasDiscount && (
+                                  <del className="old-price">₹{mrp.toFixed(2)}</del>
+                                )}
+                              </h5>
                             </div>
-
                             {discount > 0 && (
                               <span className="discount">Save {discount}%</span>
                             )}
@@ -1024,7 +1021,7 @@ export default function PackageListPage() {
          
           </div>
         </div> */}
-        <PopularPackage section={1}/>
+        <PopularPackage section={1} />
       </div>
 
       <BookWith />

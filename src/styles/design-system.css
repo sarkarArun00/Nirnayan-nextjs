@@ -261,7 +261,7 @@ label span{ color:#FF0000; }
 .pack-card .price-section button.cmn_btn i{ padding-right:7px; }
 .pack-card .price-section .flex-wrap{ flex:1; padding-right:5px; }
 .pack-card .price-section .flex-wrap .pr-sec h5{ font-weight:600; color:var(--up-black); margin:0; }
-.pack-card .price-section .flex-wrap .pr-sec h5 del{ font-weight:400; color:var(--up-gray); text-decoration:line-through; margin:5px 0 0; }
+.pack-card .price-section .flex-wrap .pr-sec h5 del{ font-weight:400; color:var(--up-gray); text-decoration:line-through; margin:5px 0 0; padding-left:4px; }
 .pack-card .price-section .flex-wrap .discount{ font-size:12px; line-height:1.2; font-weight:500; color:var(--up-black); background:linear-gradient(90deg, #FAC801 0%, #FFFFFF 50%, #FAC801 100%); border-radius:25px; padding:5px 8px; margin-top:3px; display:inline-block; }
 /* Popular Test End */
 
