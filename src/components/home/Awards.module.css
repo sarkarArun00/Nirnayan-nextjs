@@ -32,7 +32,7 @@
 .path_lab h2{ font-size:40px; line-height:1.2; font-weight:600; color:var(--up-white); }
 /* .path_lab h2 span{ color:var(--up-theme); } */
 .path_lab .textSection{ width:80%; margin:0 auto 25px; }
-.path_lab .textSection span{ font-size:25px; line-height:1.2; font-weight:600; color:#808080; transition: color 0.8s ease; }
+.path_lab .textSection span{ font-size:30px; line-height:1.4; font-weight:600; color:#808080; transition: color 0.8s ease; }
 .path_lab .textSection span.active{ color:var(--up-white); }
 .path_lab .exp_block{ border-top:1px solid #808080; border-bottom:1px solid #808080; padding:25px 0; margin:30px 0 0; }
 .path_lab .exp_block .feature_card{ display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.1); backdrop-filter: blur(12px);-webkit-backdrop-filter: blur(12px); border-radius:15px; min-height:90px; transition:all 0.4s; padding:10px 25px; }

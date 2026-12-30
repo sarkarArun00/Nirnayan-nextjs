@@ -8,7 +8,12 @@ import {
   type AwardItem,
 } from "@/services/master.service";
 import useResponsiveSlider from "@/hooks/useResponsiveSlider";
-const text = "We offer comprehensive tests like Urine Culture tests, routine blood tests, Gene Sequencing analysis, TSH, Blood Sugar Panel Tests, and packages with the shortest TAT for timely and better patient treatment ";
+const lines = [
+  "We offer comprehensive tests like Urine Culture tests,",
+  "routine blood tests, Gene Sequencing analysis, TSH,",
+  "Blood Sugar Panel Tests, and packages with the",
+  "shortest TAT for timely and better patient treatment",
+];
 
 type AwardsProps = {
   section?: "all" | 1 | 2 | 3;
@@ -61,7 +66,7 @@ function Awards({ section = "all", pageClass = "" }: AwardsProps) {
     };
   }, []);
 
-  const words = text.split(" ");
+  const totalWords = lines.join(" ").split(" ").length;
   const { slidesToShow, centerPadding } = useResponsiveSlider({
     desktop: 1,
     mediumLaptop: 1,
@@ -220,21 +225,35 @@ function Awards({ section = "all", pageClass = "" }: AwardsProps) {
             <div className="position-relative z-3">
               <div className="text-center">
                 <h2>
-                   Nirnayan is the best lab chain <br/>across Kolkata
+                  Nirnayan is the best lab chain <br />across Kolkata
                 </h2>
                 <section ref={sectionRef} className={styles.textSection}>
                   <div className={styles.text}>
-                    {words.map((word, index) => {
-                      const wordProgress = index / words.length;
-                      const active = progress >= wordProgress;
+                    {lines.map((line, lineIndex) => {
+                      const previousWords = lines
+                        .slice(0, lineIndex)
+                        .join(" ")
+                        .split(" ")
+                        .filter(Boolean).length;
+
                       return (
-                        <span
-                          key={index}
-                          className={`${styles.word} ${active ? styles.active : ""
-                            }`}
-                        >
-                          {word}{" "}
-                        </span>
+                        <div className={styles.line} key={lineIndex}>
+                          {line.split(" ").map((word, index) => {
+                            const wordIndex = previousWords + index;
+                            const wordProgress = wordIndex / totalWords;
+                            const active = progress >= wordProgress;
+
+                            return (
+                              <span
+                                key={index}
+                                className={`${styles.word} ${active ? styles.active : ""
+                                  }`}
+                              >
+                                {word}{" "}
+                              </span>
+                            );
+                          })}
+                        </div>
                       );
                     })}
                   </div>
