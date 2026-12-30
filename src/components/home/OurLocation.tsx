@@ -94,7 +94,7 @@ function OurLocation() {
             <div className={styles.find_us}>
                 <div className="container">
                     <div className={styles.top_block}>
-                        <h2>Uniting Forces for Growth</h2>
+                        <h2>Strategic Healthcare Partnerships</h2>
                         <Slider {...logoSlideConfig} className={`is_slick_dot d-block d-md-none ${styles.carousel}`}>
                             <div className="item w-100 text-center">
                                 <img className='m-auto' src="/assets/images/med-logo.png" alt="" />
@@ -111,9 +111,7 @@ function OurLocation() {
                             <li><img src="/assets/images/exi-logo.png" alt="" /></li>
                             <li><img src="/assets/images/health-logo.png" alt="" /></li>
                         </ul>
-                        <p>Nirnayan turns its vision to the larger than reality. We are committed to being a trusted partner to achieve
-                            business growth and goals. Ensure the highest quality standard Nirnayan extends its sphere to worldwide with
-                            continuous improvement and development.</p>
+                        <p>We build strategic partnerships with leading organisations to deliver advanced healthcare services, ensure quality healthcare and drive sustainable business growth</p>
                     </div>
                     <div className={styles.btm_block}>
                         <div className="row align-items-center">

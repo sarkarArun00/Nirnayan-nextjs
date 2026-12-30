@@ -8,7 +8,7 @@ import {
   type AwardItem,
 } from "@/services/master.service";
 import useResponsiveSlider from "@/hooks/useResponsiveSlider";
-const text = "We provide comprehensive test lists like culture tests, routine tests, Gene sequencing analysis, TSH, Blood Sugar tests, and antibody tests with the shortest TAT for timely and better patient treatment";
+const text = "We offer comprehensive tests like Urine Culture tests, routine blood tests, Gene Sequencing analysis, TSH, Blood Sugar Panel Tests, and packages with the shortest TAT for timely and better patient treatment ";
 
 type AwardsProps = {
   section?: "all" | 1 | 2 | 3;
@@ -121,11 +121,9 @@ function Awards({ section = "all", pageClass = "" }: AwardsProps) {
         <div className={`accolades ${styles.accolades}`}>
           <div className="container">
             <div className={styles.title}>
-              <h2>Rewards & Recognition</h2>
+              <h2>Awards, Achievements, & Recognition</h2>
               <p>
-                Recognized for excellence in healthcare services and patient
-                care. Honoured for maintaining high standards in quality,
-                safety, and innovation.
+                Appreciating outstanding talent, dedication and professional accomplishments
               </p>
             </div>
             {loadingAwards ? (
@@ -194,9 +192,9 @@ function Awards({ section = "all", pageClass = "" }: AwardsProps) {
                     </div>
                     <div className={styles.rt_side}>
                       <h2>
-                        We Are Here To Help, Say “<span>Hi</span>”
+                        Skip the Ring, Just Ping!
                       </h2>
-                      <p>Start a WhatsApp Chat</p>
+                      <p>From test bookings to health package queries, we're just a WhatsApp away</p>
                     </div>
                   </div>
                   <button className="cmn_btn">Book Now</button>
@@ -222,8 +220,7 @@ function Awards({ section = "all", pageClass = "" }: AwardsProps) {
             <div className="position-relative z-3">
               <div className="text-center">
                 <h2>
-                  Nirnayan is the best <br />
-                  Pathology lab in <span>Kolkata</span>
+                   Nirnayan is the best lab chain <br/>across Kolkata
                 </h2>
                 <section ref={sectionRef} className={styles.textSection}>
                   <div className={styles.text}>
@@ -291,7 +288,7 @@ function Awards({ section = "all", pageClass = "" }: AwardsProps) {
                       </div>
                       <div className={styles.feature_text}>
                         <h5>
-                          8 Years of <span>Trusted Healthcare</span>
+                          8 Years of <span>Unwavering Trust</span>
                         </h5>
                       </div>
                     </div>

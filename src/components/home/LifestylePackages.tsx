@@ -57,8 +57,8 @@ function LifestylePackages() {
       <div className="container">
         <div className="top-title">
           <div className="left-pnl">
-            <h2>Explore By Lifestyle Packages</h2>
-            <p>A complete health checkup designed to monitor your everyday wellness, detect early health risks, and help you maintain a healthier lifestyle.</p>
+            <h2>Age-wise popular tests & packages</h2>
+            <p>Prioritise your well-being with age-specific pathology tests & packages</p>
           </div>
           <button className="expand-btn">
             <span className="icon">

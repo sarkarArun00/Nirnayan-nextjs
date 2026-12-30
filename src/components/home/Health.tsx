@@ -92,10 +92,9 @@ function Health() {
         <div className="container">
           <div className="top-title">
             <div className="left-pnl">
-              <h2>Your Guide to Health & Medicine</h2>
+              <h2>Combining Our Specialised Departments</h2>
               <p>
-                India’s fastest AI powered & temperature - controlled supply
-                chain to collect and test your blood in freshest state.
+                Explore deep health insights through specialised genetic testing and genomic studies
               </p>
             </div>
             <button className="expand-btn">

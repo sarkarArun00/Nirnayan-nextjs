@@ -198,7 +198,9 @@ export default function Header() {
         { label: "Book Appointment", link: "#" },
         { label: "Download Reports", link: "#" },
         { label: "FAQs", link: "/faq" },
-        { label: "Our Media", link: "/our-media" },
+        { label: "Media", link: "/our-media" },
+        { label: "Events", link: "/events" },
+        { label: "Blog", link: "https://blog.nirnayanhealthcare.com/", },
       ],
     },
     {

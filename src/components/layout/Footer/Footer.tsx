@@ -280,7 +280,7 @@ export default function Footer() {
                       <img src="/assets/images/shield.png" alt="" />
                     </div>
                     <div className={styles['feature-text']}>
-                      <h5>8 Years of <span>Trusted Healthcare</span></h5>
+                      <h5>8 Years of <span>Unwavering Trust</span></h5>
                     </div>
                   </div>
                 </div>

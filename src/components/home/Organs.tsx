@@ -155,11 +155,9 @@ function Organs() {
         <div className="container">
           <div className="top-title">
             <div className="left-pnl">
-              <h2>Explore by Body organs</h2>
+              <h2>Popular Pathology Tests by Organs</h2>
               <p>
-                A comprehensive health screening designed to evaluate the
-                functioning of vital organs such as the heart, liver,
-                kidneys, lungs, and pancreas.
+                We offer a wide range of pathology tests, including genetics & genomics examinations
               </p>
             </div>
 

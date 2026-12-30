@@ -118,7 +118,7 @@ function PopularTest({ section = "all", hideButton = false, removeBg = false }: 
       icon: '/assets/images/ch-icon.svg',
       chIcon: '/assets/images/ch-icon01.png',
       number: '5000+',
-      label: 'Collection',
+      label: 'Collection Points',
     },
     {
       icon: '/assets/images/ch-icon1.svg',
@@ -129,14 +129,14 @@ function PopularTest({ section = "all", hideButton = false, removeBg = false }: 
     {
       icon: '/assets/images/ch-icon2.svg',
       chIcon: '/assets/images/ch-icon03.png',
-      number: '400+',
+      number: '3000+',
       label: 'Logistic Strengths',
     },
     {
       icon: '/assets/images/ch-icon3.svg',
       chIcon: '/assets/images/ch-icon04.png',
       number: '4000+',
-      label: 'Lab Tests & Packages',
+      label: 'Tests & Packages',
     },
   ];
   // Why Choose mobile Slider End
@@ -407,12 +407,10 @@ function PopularTest({ section = "all", hideButton = false, removeBg = false }: 
                 <div className="col-xl-5 col-lg-12 col-md-12 col-sm-12">
                   <div className={styles.text_block}>
                     <h2>
-                      Why Choose <span>Nirnayan</span>
+                      Why Nirnayan Healthcare
                     </h2>
                     <p>
-                      Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                      Cras dapibus ullamcorper mi, non vestibulum magna dapibus
-                      vitae. Nulla id efficitur neque
+                      Nirnayan brings together advanced technology & stringent quality checks to provide excellent healthcare services from routine tests to specialised tests across India
                     </p>
                     {!hideButton && (
                       <ul>
@@ -423,7 +421,7 @@ function PopularTest({ section = "all", hideButton = false, removeBg = false }: 
                         </li>
                         <li>
                           <a href="/our-package" className="sec_btn">
-                            See More Packages
+                            See More Test Packages
                           </a>
                         </li>
                       </ul>
@@ -493,11 +491,10 @@ function PopularTest({ section = "all", hideButton = false, removeBg = false }: 
               <div className="top-title">
                 <div className="left-pnl">
                   <h2>
-                    Our popular tests
+                    Our Popular Tests
                   </h2>
                   <p>
-                    Contact us for routine tests to specialized blood tests and
-                    make your tomorrow healthy
+                    Choose your popular required pathology tests & parameters
                   </p>
                 </div>
                 <button className="expand-btn">

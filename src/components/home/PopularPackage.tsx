@@ -332,10 +332,9 @@ function PopularPackage({ section = 1 }: PopularPackageProps) {
         <div className="container">
           <div className={`top-title ${styles.top_title}`}>
             <div className="left-pnl">
-              <h2>Our popular packages</h2>
+              <h2> Popular Packages at a Glance</h2>
               <p>
-                Contact us for routine tests to specialized blood tests and make
-                your tomorrow healthy
+                Select from our wide range of customised test packages & health checkups
               </p>
             </div>
             <button className="expand-btn is_white">

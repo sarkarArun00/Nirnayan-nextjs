@@ -56,8 +56,8 @@ function Checkups() {
                 <div className="container">
                     <div className="top-title">
                         <div className="left-pnl">
-                            <h2>Most Booked Checkups</h2>
-                            <p>A complete health checkup designed to monitor your everyday wellness, detect early health risks, and help you maintain a healthier lifestyle.</p>
+                            <h2>Frequently Booked Health Checkups</h2>
+                            <p>Find the right health packages, from routine checkups to cancer screenings</p>
                         </div>
                         <button className="expand-btn">
                             <span className="icon">
